@@ -17,6 +17,11 @@ import {
   LayoutDashboard,
   Sparkles,
   FolderKanban,
+  QrCode,
+  KeyRound,
+  Braces,
+  FileSignature,
+  Palette,
 } from "lucide-react";
 
 const menuItems = [
@@ -26,6 +31,11 @@ const menuItems = [
   { href: "/word-to-pdf", label: "Word to PDF", icon: FileText },
   { href: "/image-optimizer", label: "Image Optimizer", icon: ImageIcon },
   { href: "/ai-image-enhancer", label: "AI Image Enhancer", icon: Sparkles },
+  { href: "/qr-code-generator", label: "QR Code Generator", icon: QrCode },
+  { href: "/password-generator", label: "Password Generator", icon: KeyRound },
+  { href: "/json-formatter", label: "JSON Formatter", icon: Braces },
+  { href: "/markdown-previewer", label: "Markdown Previewer", icon: FileSignature },
+  { href: "/color-picker", label: "Color Picker", icon: Palette },
 ];
 
 export default function Navigation() {

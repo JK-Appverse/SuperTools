@@ -11,6 +11,11 @@ import {
   FileText,
   Image as ImageIcon,
   Sparkles,
+  QrCode,
+  KeyRound,
+  Braces,
+  FileSignature,
+  Palette,
 } from "lucide-react";
 
 const tools = [
@@ -53,6 +58,46 @@ const tools = [
     icon: Sparkles,
     color: "text-purple-500",
     bgColor: "bg-purple-500/10",
+  },
+  {
+    href: "/qr-code-generator",
+    title: "QR Code Generator",
+    description: "Create QR codes for URLs, text, and more.",
+    icon: QrCode,
+    color: "text-indigo-500",
+    bgColor: "bg-indigo-500/10",
+  },
+  {
+    href: "/password-generator",
+    title: "Password Generator",
+    description: "Generate strong, secure, and random passwords.",
+    icon: KeyRound,
+    color: "text-pink-500",
+    bgColor: "bg-pink-500/10",
+  },
+  {
+    href: "/json-formatter",
+    title: "JSON Formatter",
+    description: "Format and validate your JSON data.",
+    icon: Braces,
+    color: "text-orange-500",
+    bgColor: "bg-orange-500/10",
+  },
+  {
+    href: "/markdown-previewer",
+    title: "Markdown Previewer",
+    description: "Write and preview Markdown in real-time.",
+    icon: FileSignature,
+    color: "text-teal-500",
+    bgColor: "bg-teal-500/10",
+  },
+  {
+    href: "/color-picker",
+    title: "Color Picker",
+    description: "Select and copy colors with ease.",
+    icon: Palette,
+    color: "text-cyan-500",
+    bgColor: "bg-cyan-500/10",
   },
 ];
 
