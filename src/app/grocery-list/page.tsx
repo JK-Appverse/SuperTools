@@ -261,7 +261,7 @@ export default function GroceryListPage() {
           <Button
             onClick={handleGetSuggestions}
             className="w-full"
-            disabled={isSuggesting}
+            disabled={isSuggesting || items.length === 0}
           >
             {isSuggesting ? (
               <>
