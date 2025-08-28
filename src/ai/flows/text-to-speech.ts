@@ -4,17 +4,12 @@
  * @fileOverview A Genkit flow for converting text to speech.
  *
  * @exports textToSpeech - The main function for TTS conversion.
- * @exports TextToSpeechOutput - The output type for the textToSpeech function.
  */
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import wav from 'wav';
-
-export const TextToSpeechOutputSchema = z.object({
-  audioDataUri: z.string().describe('The generated audio as a data URI.'),
-});
-export type TextToSpeechOutput = z.infer<typeof TextToSpeechOutputSchema>;
+import { TextToSpeechOutput, TextToSpeechOutputSchema } from './text-to-speech.schema';
 
 async function toWav(
   pcmData: Buffer,
