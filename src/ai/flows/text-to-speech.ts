@@ -55,7 +55,7 @@ const textToSpeechFlow = ai.defineFlow(
           },
         },
       },
-      prompt: [{ text }],
+      prompt: text,
     });
 
     if (!media) {
