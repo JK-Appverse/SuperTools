@@ -20,6 +20,7 @@ import {
   Quote,
   Smile,
   Gamepad2,
+  Bot,
 } from "lucide-react";
 
 const tools = [
@@ -134,6 +135,14 @@ const tools = [
     icon: Gamepad2,
     color: "text-emerald-500",
     bgColor: "bg-emerald-500/10",
+  },
+  {
+    href: "/chatbot",
+    title: "AI Chatbot",
+    description: "Chat with an intelligent AI assistant.",
+    icon: Bot,
+    color: "text-sky-500",
+    bgColor: "bg-sky-500/10",
   },
 ];
 

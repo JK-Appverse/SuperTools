@@ -26,6 +26,7 @@ import {
   Quote,
   Smile,
   Gamepad2,
+  Bot,
 } from "lucide-react";
 
 const menuItems = [
@@ -44,6 +45,7 @@ const menuItems = [
   { href: "/quote-generator", label: "Quote Generator", icon: Quote },
   { href: "/joke-generator", label: "Joke Generator", icon: Smile },
   { href: "/tic-tac-toe", label: "Tic-Tac-Toe", icon: Gamepad2 },
+  { href: "/chatbot", label: "AI Chatbot", icon: Bot },
 ];
 
 export default function Navigation() {
