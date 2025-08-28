@@ -38,11 +38,14 @@ export async function enhanceImage(input: EnhanceImageInput): Promise<EnhanceIma
 
 const enhanceImagePrompt = ai.definePrompt({
   name: 'enhanceImagePrompt',
-  input: {schema: EnhanceImageInputSchema},
+  input: {schema: z.object({ 
+    imageUri: EnhanceImageInputSchema.shape.imageUri,
+    contentType: z.string().describe('The content type of the image.'),
+  })},
   output: {schema: EnhanceImageOutputSchema},
   prompt: [
     {
-      media: {url: '{{imageUri}}'},
+      media: {url: '{{imageUri}}', contentType: '{{contentType}}'},
     },
     {
       text: 'Enhance this image, increasing its resolution and sharpness. The result should be a clear and detailed image.'
@@ -61,7 +64,15 @@ const enhanceImageFlow = ai.defineFlow(
     outputSchema: EnhanceImageOutputSchema,
   },
   async input => {
-    const {media} = await enhanceImagePrompt(input);
+    const contentType = input.imageUri.match(/data:(.*);base64,/)?.[1];
+    if (!contentType) {
+      throw new Error('Could not determine content type from image URI.');
+    }
+    
+    const {media} = await enhanceImagePrompt({
+        ...input,
+        contentType
+    });
     return {enhancedImageUri: media.url!};
   }
 );
