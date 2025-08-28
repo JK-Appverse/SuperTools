@@ -37,7 +37,6 @@ export default function GroceryListPage() {
   const [items, setItems] = useState<GroceryItem[]>([]);
   const [newItemName, setNewItemName] = useState("");
   const [newItemPrice, setNewItemPrice] = useState("");
-  const [suggestionTopic, setSuggestionTopic] = useState("");
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [isSuggesting, setIsSuggesting] = useState(false);
   const [editingItem, setEditingItem] = useState<EditingItem>(null);
@@ -97,20 +96,10 @@ export default function GroceryListPage() {
   };
 
   const handleGetSuggestions = async () => {
-    if (!suggestionTopic.trim()) {
-      toast({
-        variant: "destructive",
-        title: "Topic Required",
-        description:
-          "Please enter a topic for suggestions (e.g., 'Taco Night').",
-      });
-      return;
-    }
     setIsSuggesting(true);
     setSuggestions([]);
     try {
       const result = await suggestGroceryItems({
-        topic: suggestionTopic,
         existingItems: items.map((item) => item.name),
       });
 
@@ -118,7 +107,7 @@ export default function GroceryListPage() {
 
       toast({
         title: "Suggestions Ready!",
-        description: `Here are some ideas for ${suggestionTopic}.`,
+        description: `Here are some ideas based on your list.`,
       });
     } catch (error) {
       console.error("Failed to get suggestions:", error);
@@ -175,7 +164,7 @@ export default function GroceryListPage() {
               />
               <Button onClick={handleAddItem} className="w-full sm:w-auto" aria-label="Add item">
                 <Plus className="h-4 w-4 sm:mr-2" />
-                <span className="sm:hidden">Add Item</span>
+                <span className="hidden sm:inline">Add Item</span>
               </Button>
             </div>
             <div className="space-y-2 max-h-96 overflow-y-auto pr-2">
@@ -246,16 +235,10 @@ export default function GroceryListPage() {
             <Wand2 className="w-6 h-6" /> AI Suggestions
           </CardTitle>
           <CardDescription>
-            Get AI-powered ideas for your list.
+            Get smart ideas based on your current list.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <Input
-            value={suggestionTopic}
-            onChange={(e) => setSuggestionTopic(e.target.value)}
-            placeholder="e.g., 'Weekly shopping'"
-            disabled={isSuggesting}
-          />
           <Button
             onClick={handleGetSuggestions}
             className="w-full"

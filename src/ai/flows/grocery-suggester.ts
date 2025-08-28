@@ -2,7 +2,7 @@
 'use server';
 
 /**
- * @fileOverview A Genkit flow for suggesting grocery items.
+ * @fileOverview A Genkit flow for suggesting grocery items based on an existing list.
  */
 
 import { ai } from '@/ai/genkit';
@@ -21,18 +21,18 @@ const grocerySuggesterFlow = ai.defineFlow(
   },
   async (input) => {
     const prompt = `
-      You are an expert shopping assistant. A user is creating a grocery list for "{{topic}}".
+      You are an expert shopping assistant. A user is creating a grocery list.
       Their current list contains: {{#if existingItems}}{{join existingItems ", "}}{{else}}nothing{{/if}}.
 
-      Based on the topic, suggest 5-7 additional, common grocery items they might need.
+      Based on the items on their list, deduce the theme or meal they might be preparing (e.g., "Pasta Night", "Baking a Cake", "Salad Ingredients").
+      Then, suggest 5-7 additional, common grocery items they might need to complete their shopping.
       Do not suggest items they already have on their list.
-      Only return the suggested items.
+      Only return the suggested items. If the list is empty, suggest some common weekly essentials.
     `;
 
     const { output } = await ai.generate({
       prompt: prompt,
       input: {
-        topic: input.topic,
         existingItems: input.existingItems
       },
       output: {
