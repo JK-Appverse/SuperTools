@@ -51,6 +51,9 @@ export default function ToolSuiteLayout({ children }: { children: ReactNode }) {
         <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
           {children}
         </main>
+        <footer className="p-4 text-center text-sm text-muted-foreground">
+          Made by Jatin
+        </footer>
       </SidebarInset>
     </SidebarProvider>
   );
