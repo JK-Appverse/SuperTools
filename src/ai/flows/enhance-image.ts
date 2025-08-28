@@ -36,43 +36,35 @@ export async function enhanceImage(input: EnhanceImageInput): Promise<EnhanceIma
   return enhanceImageFlow(input);
 }
 
-const enhanceImagePrompt = ai.definePrompt({
-  name: 'enhanceImagePrompt',
-  input: {schema: z.object({ 
-    imageUri: EnhanceImageInputSchema.shape.imageUri,
-    contentType: z.string().describe('The content type of the image.'),
-  })},
-  output: {schema: EnhanceImageOutputSchema},
-  prompt: [
-    {
-      media: {url: '{{imageUri}}', contentType: '{{contentType}}'},
-    },
-    {
-      text: 'Enhance this image, increasing its resolution and sharpness. The result should be a clear and detailed image.'
-    }
-  ],
-  model: 'googleai/gemini-2.0-flash-preview-image-generation',
-  config: {
-    responseModalities: ['TEXT', 'IMAGE'], // MUST provide both TEXT and IMAGE, IMAGE only won't work
-  },
-});
-
 const enhanceImageFlow = ai.defineFlow(
   {
     name: 'enhanceImageFlow',
     inputSchema: EnhanceImageInputSchema,
     outputSchema: EnhanceImageOutputSchema,
   },
-  async input => {
+  async (input) => {
     const contentType = input.imageUri.match(/data:(.*);base64,/)?.[1];
     if (!contentType) {
       throw new Error('Could not determine content type from image URI.');
     }
-    
-    const {media} = await enhanceImagePrompt({
-        ...input,
-        contentType
+
+    const { media } = await ai.generate({
+      prompt: [
+        { media: { url: input.imageUri, contentType } },
+        {
+          text: 'Enhance this image, increasing its resolution and sharpness. The result should be a clear and detailed image.',
+        },
+      ],
+      model: 'googleai/gemini-2.0-flash-preview-image-generation',
+      config: {
+        responseModalities: ['TEXT', 'IMAGE'],
+      },
     });
-    return {enhancedImageUri: media.url!};
+
+    if (!media?.url) {
+      throw new Error('Image enhancement failed to return an image.');
+    }
+
+    return { enhancedImageUri: media.url };
   }
 );
