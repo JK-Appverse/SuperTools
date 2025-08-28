@@ -37,6 +37,7 @@ import {
   BookText,
   Link2,
   ChefHat,
+  PartyPopper,
 } from "lucide-react";
 import { suggestTool } from "@/ai/flows/tool-suggester";
 import { useToast } from "@/hooks/use-toast";
@@ -196,6 +197,14 @@ const tools = [
     icon: ChefHat,
     color: "text-orange-600",
     bgColor: "bg-orange-600/10",
+  },
+  {
+    href: "/wish-enhancer",
+    title: "AI Wish Enhancer",
+    description: "Turn simple wishes into memorable messages.",
+    icon: PartyPopper,
+    color: "text-fuchsia-500",
+    bgColor: "bg-fuchsia-500/10",
   },
 ];
 

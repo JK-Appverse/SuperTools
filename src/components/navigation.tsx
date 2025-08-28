@@ -32,6 +32,7 @@ import {
   BookText,
   Link2,
   ChefHat,
+  PartyPopper,
 } from "lucide-react";
 
 const menuItems = [
@@ -55,6 +56,7 @@ const menuItems = [
   { href: "/daily-diary", label: "Daily Diary", icon: BookText },
   { href: "/link-saver", label: "Link Saver", icon: Link2 },
   { href: "/recipe-suggester", label: "AI Chef", icon: ChefHat },
+  { href: "/wish-enhancer", label: "Wish Enhancer", icon: PartyPopper },
 ];
 
 export default function Navigation() {

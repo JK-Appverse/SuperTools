@@ -9,3 +9,4 @@ import '@/ai/flows/joke-generator.ts';
 import '@/ai/flows/grocery-suggester.ts';
 import '@/ai/flows/tool-suggester.ts';
 import '@/ai/flows/recipe-suggester.ts';
+import '@/ai/flows/wish-enhancer.ts';
