@@ -20,8 +20,8 @@ import {
   QrCode,
   KeyRound,
   Braces,
-  FileSignature,
   Palette,
+  AudioLines,
 } from "lucide-react";
 
 const menuItems = [
@@ -34,7 +34,7 @@ const menuItems = [
   { href: "/qr-code-generator", label: "QR Code Generator", icon: QrCode },
   { href: "/password-generator", label: "Password Generator", icon: KeyRound },
   { href: "/json-formatter", label: "JSON Formatter", icon: Braces },
-  { href: "/markdown-previewer", label: "Markdown Previewer", icon: FileSignature },
+  { href: "/text-to-speech", label: "Text-to-Speech", icon: AudioLines },
   { href: "/color-picker", label: "Color Picker", icon: Palette },
 ];
 

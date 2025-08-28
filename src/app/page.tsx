@@ -14,8 +14,9 @@ import {
   QrCode,
   KeyRound,
   Braces,
-  FileSignature,
   Palette,
+  FileSignature,
+  AudioLines,
 } from "lucide-react";
 
 const tools = [
@@ -84,10 +85,10 @@ const tools = [
     bgColor: "bg-orange-500/10",
   },
   {
-    href: "/markdown-previewer",
-    title: "Markdown Previewer",
-    description: "Write and preview Markdown in real-time.",
-    icon: FileSignature,
+    href: "/text-to-speech",
+    title: "Text-to-Speech",
+    description: "Convert written text into spoken audio.",
+    icon: AudioLines,
     color: "text-teal-500",
     bgColor: "bg-teal-500/10",
   },
