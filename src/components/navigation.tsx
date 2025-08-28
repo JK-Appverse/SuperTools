@@ -1,3 +1,4 @@
+
 "use client";
 
 import { usePathname } from "next/navigation";
@@ -29,6 +30,7 @@ import {
   ShoppingCart,
   BellRing,
   BookText,
+  Link2,
 } from "lucide-react";
 
 const menuItems = [
@@ -50,6 +52,7 @@ const menuItems = [
   { href: "/grocery-list", label: "AI Grocery List", icon: ShoppingCart },
   { href: "/alarm", label: "Alarm & Timer", icon: BellRing },
   { href: "/daily-diary", label: "Daily Diary", icon: BookText },
+  { href: "/link-saver", label: "Link Saver", icon: Link2 },
 ];
 
 export default function Navigation() {

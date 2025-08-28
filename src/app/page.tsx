@@ -35,6 +35,7 @@ import {
   Heart,
   Star,
   BookText,
+  Link2,
 } from "lucide-react";
 import { suggestTool } from "@/ai/flows/tool-suggester";
 import { useToast } from "@/hooks/use-toast";
@@ -178,6 +179,14 @@ const tools = [
     icon: BookText,
     color: "text-stone-500",
     bgColor: "bg-stone-500/10",
+  },
+  {
+    href: "/link-saver",
+    title: "Link Saver",
+    description: "Save and organize your important links.",
+    icon: Link2,
+    color: "text-violet-500",
+    bgColor: "bg-violet-500/10",
   },
 ];
 
@@ -333,7 +342,7 @@ export default function DashboardPage() {
           placeholder="Search for a tool"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full pl-12 py-6 text-base text-white placeholder:text-white/90 bg-gradient-to-r from-primary to-accent shadow-lg border-0 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-white/80"
+          className="w-full pl-12 py-6 text-base text-white placeholder:text-white/80 bg-gradient-to-r from-primary to-accent shadow-lg border-0 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-white/80"
         />
       </div>
       
