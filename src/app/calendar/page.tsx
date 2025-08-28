@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { DateRange } from "react-day-picker";
 import { add, format } from "date-fns";
 import {
@@ -21,9 +21,13 @@ type Event = {
 };
 
 export default function CalendarPage() {
-  const [date, setDate] = useState<Date | undefined>(new Date());
+  const [date, setDate] = useState<Date | undefined>(undefined);
   const [events, setEvents] = useState<Record<string, Event[]>>({});
   const [newEventText, setNewEventText] = useState("");
+  
+  useEffect(() => {
+    setDate(new Date());
+  }, []);
 
   const selectedDateKey = date ? format(date, "yyyy-MM-dd") : "";
   const selectedDayEvents = events[selectedDateKey] || [];
