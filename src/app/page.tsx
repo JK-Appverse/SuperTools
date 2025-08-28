@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import {
   Card,
@@ -32,10 +32,14 @@ import {
   Search,
   Wand2,
   Loader2,
+  Heart,
+  Star,
 } from "lucide-react";
 import { suggestTool } from "@/ai/flows/tool-suggester";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
 
 const tools = [
   {
@@ -240,14 +244,51 @@ const AiSuggestion = ({ query }: { query: string }) => {
 
 export default function DashboardPage() {
   const [searchTerm, setSearchTerm] = useState("");
+  const [activeTab, setActiveTab] = useState("all");
+  const [favorites, setFavorites] = useState<string[]>([]);
+  
+  useEffect(() => {
+    try {
+      const savedFavorites = localStorage.getItem("favoriteTools");
+      if (savedFavorites) {
+        setFavorites(JSON.parse(savedFavorites));
+      }
+    } catch (error) {
+      console.error("Failed to load favorites:", error);
+    }
+  }, []);
+
+  const handleToggleFavorite = (toolHref: string) => {
+    setFavorites(prev => {
+        const newFavorites = prev.includes(toolHref)
+            ? prev.filter(href => href !== toolHref)
+            : [...prev, toolHref];
+        
+        try {
+          localStorage.setItem("favoriteTools", JSON.stringify(newFavorites));
+        } catch (error) {
+           console.error("Failed to save favorites:", error);
+        }
+        return newFavorites;
+    });
+  };
+
 
   const filteredTools = useMemo(() => {
-    return tools.filter(
-      (tool) =>
-        tool.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        tool.description.toLowerCase().includes(searchTerm.toLowerCase())
-    );
-  }, [searchTerm]);
+    let toolsToShow = activeTab === 'favorites' 
+        ? tools.filter(tool => favorites.includes(tool.href))
+        : tools;
+
+    if (searchTerm) {
+        return toolsToShow.filter(
+          (tool) =>
+            tool.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            tool.description.toLowerCase().includes(searchTerm.toLowerCase())
+        );
+    }
+    return toolsToShow;
+
+  }, [searchTerm, activeTab, favorites]);
 
   return (
     <div className="flex flex-col gap-8">
@@ -267,15 +308,37 @@ export default function DashboardPage() {
           placeholder="Search for a tool"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full pl-12 py-6 text-base text-background placeholder:text-background/80 bg-gradient-to-r from-primary to-accent shadow-lg border-0 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-background/80"
+          className="w-full pl-12 py-6 text-base text-white placeholder:text-white/80 bg-gradient-to-r from-primary to-accent shadow-lg border-0 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-white/80"
         />
       </div>
+      
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+        <TabsList className="grid w-full grid-cols-2 max-w-sm mx-auto">
+          <TabsTrigger value="all">All Tools</TabsTrigger>
+          <TabsTrigger value="favorites">
+            <Star className="mr-2 h-4 w-4 text-yellow-400"/>
+            Favorites
+          </TabsTrigger>
+        </TabsList>
+      </Tabs>
+
 
       {filteredTools.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredTools.map((tool) => (
-            <Link href={tool.href} key={tool.href} className="group">
-              <Card className="h-full transform transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:shadow-xl group-hover:border-primary">
+            <Card key={tool.href} className="group relative transform transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-xl hover:border-primary">
+               <Button 
+                size="icon" 
+                variant="ghost" 
+                className="absolute top-2 right-2 z-10 rounded-full h-8 w-8 hover:bg-rose-500/20"
+                onClick={(e) => {
+                    e.preventDefault();
+                    handleToggleFavorite(tool.href);
+                }}
+               >
+                 <Heart className={cn("h-5 w-5 text-gray-400 transition-all", favorites.includes(tool.href) && "fill-rose-500 text-rose-500")}/>
+               </Button>
+               <Link href={tool.href} className="block h-full">
                 <CardHeader>
                   <div className="flex items-center gap-4">
                     <div className={`${tool.bgColor} p-3 rounded-lg`}>
@@ -289,13 +352,22 @@ export default function DashboardPage() {
                     </div>
                   </div>
                 </CardHeader>
-              </Card>
-            </Link>
+              </Link>
+            </Card>
           ))}
         </div>
       ) : (
-        searchTerm && <AiSuggestion query={searchTerm} />
+        searchTerm ? <AiSuggestion query={searchTerm} /> : (
+            <Card className="text-center py-12">
+                <CardHeader>
+                    <CardTitle>No Favorites Yet!</CardTitle>
+                    <CardDescription>Click the heart icon on any tool to add it to your favorites.</CardDescription>
+                </CardHeader>
+            </Card>
+        )
       )}
     </div>
   );
 }
+
+    
