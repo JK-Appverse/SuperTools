@@ -24,10 +24,23 @@ import { textToSpeech } from "@/ai/flows/text-to-speech";
 
 const languages = [
     { value: 'English', label: 'English' },
+    { value: 'Hindi', label: 'Hindi' },
+    { value: 'Bengali', label: 'Bengali' },
+    { value: 'Marathi', label: 'Marathi' },
+    { value: 'Telugu', label: 'Telugu' },
+    { value: 'Tamil', label: 'Tamil' },
+    { value: 'Gujarati', label: 'Gujarati' },
+    { value: 'Urdu', label: 'Urdu' },
+    { value: 'Kannada', label: 'Kannada' },
+    { value: 'Odia', label: 'Odia' },
+    { value: 'Malayalam', label: 'Malayalam' },
+    { value: 'Punjabi', label: 'Punjabi' },
+    { value: 'Assamese', label: 'Assamese' },
+    { value: 'Maithili', label: 'Maithili' },
+    { value: 'Sanskrit', label: 'Sanskrit' },
     { value: 'Spanish', label: 'Spanish' },
     { value: 'French', label: 'French' },
     { value: 'German', label: 'German' },
-    { value: 'Hindi', label: 'Hindi' },
     { value: 'Arabic', label: 'Arabic' },
     { value: 'Portuguese', label: 'Portuguese' },
     { value: 'Russian', label: 'Russian' },
@@ -38,7 +51,7 @@ const languages = [
 export default function LanguageTranslatorPage() {
   const [inputText, setInputText] = useState("");
   const [translatedText, setTranslatedText] = useState("");
-  const [targetLanguage, setTargetLanguage] = useState("Spanish");
+  const [targetLanguage, setTargetLanguage] = useState("Hindi");
   const [isTranslating, setIsTranslating] = useState(false);
   const [isListening, setIsListening] = useState(false);
   const [audioDataUri, setAudioDataUri] = useState<string | null>(null);
