@@ -14,43 +14,48 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Trash2, Bell, TimerIcon, Play, Pause, RefreshCw } from "lucide-react";
+import { Trash2, Bell, TimerIcon, Play, Pause, RefreshCw, Upload } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 
 type Alarm = {
   id: string;
   time: string;
   label: string;
+  sound: string; // URL for the sound, can be object URL or default
 };
+
+const defaultSound = "data:audio/mp3;base64,SUQzBAAAAAABEVRYWFgAAAASAAADbWFmbGFnaGVsbG8gd29ybGQgBAAAAAP/4/toAAAAgAAAAAQEBHNdbYADgAAAAEuYwAEaAAAAgAAABpYWZpbmYAAAADAAAAGmFkZAAAAAMAAAAIAExNU0YAAAABAAAAAgAAAP/4/toAQAAVkAAACAAADSAAAANHYysWn2+9Xp9Wy2VimlN5fVq/Wa+yrNbr3PQAbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm...k";
 
 export default function AlarmPage() {
   const [alarms, setAlarms] = useState<Alarm[]>([]);
   const [alarmTime, setAlarmTime] = useState("07:00");
   const [alarmLabel, setAlarmLabel] = useState("");
+  const [alarmSoundFile, setAlarmSoundFile] = useState<File | null>(null);
 
-  const [timerDuration, setTimerDuration] = useState(300); // 5 minutes in seconds
-  const [timerInput, setTimerInput] = useState("5"); // 5 minutes
+  const [timerInputs, setTimerInputs] = useState({ hours: 0, minutes: 5, seconds: 0 });
+  const [timerDuration, setTimerDuration] = useState(300);
   const [timerRemaining, setTimerRemaining] = useState(300);
   const [isTimerActive, setIsTimerActive] = useState(false);
-  
+
   const timerIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const { toast } = useToast();
-  
-  // Create audio element on client
+
   useEffect(() => {
     if (typeof window !== "undefined") {
-      audioRef.current = new Audio('data:audio/mp3;base64,SUQzBAAAAAABEVRYWFgAAAASAAADbWFmbGFnaGVsbG8gd29ybGQgBAAAAAP/4/toAAAAgAAAAAQEBHNdbYADgAAAAEuYwAEaAAAAgAAABpYWZpbmYAAAADAAAAGmFkZAAAAAMAAAAIAExNU0YAAAABAAAAAgAAAP/4/toAQAAVkAAACAAADSAAAANHYysWn2+9Xp9Wy2VimlN5fVq/Wa+yrNbr3PQAbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm-');
+      audioRef.current = new Audio();
     }
   }, []);
 
-  const playSound = () => {
+  const playSound = (soundSrc: string) => {
     if (audioRef.current) {
-        audioRef.current.play().catch(e => console.error("Error playing sound:", e));
+      audioRef.current.src = soundSrc;
+      audioRef.current.play().catch(e => console.error("Error playing sound:", e));
     }
   };
 
@@ -64,36 +69,43 @@ export default function AlarmPage() {
 
       alarms.forEach((alarm) => {
         if (alarm.time === currentTime) {
-          playSound();
+          playSound(alarm.sound);
           toast({
             title: "Alarm!",
             description: alarm.label || `It's ${alarm.time}`,
           });
-          // To prevent continuous triggering for the same minute
           // In a real app, you'd disable/remove the alarm after it rings
         }
       });
-    }, 1000); // Check every second
+    }, 1000);
 
     return () => clearInterval(interval);
   }, [alarms, toast]);
 
   const handleSetAlarm = () => {
     if (alarmTime) {
+      const soundUrl = alarmSoundFile ? URL.createObjectURL(alarmSoundFile) : defaultSound;
       const newAlarm: Alarm = {
         id: crypto.randomUUID(),
         time: alarmTime,
         label: alarmLabel,
+        sound: soundUrl,
       };
       setAlarms([...alarms, newAlarm]);
       toast({
         title: "Alarm Set",
         description: `Your alarm for ${alarmTime} is set.`,
       });
+      setAlarmLabel("");
+      setAlarmSoundFile(null);
     }
   };
 
   const handleDeleteAlarm = (id: string) => {
+    const alarmToDelete = alarms.find(alarm => alarm.id === id);
+    if (alarmToDelete && alarmToDelete.sound !== defaultSound) {
+      URL.revokeObjectURL(alarmToDelete.sound);
+    }
     setAlarms(alarms.filter((alarm) => alarm.id !== id));
   };
   
@@ -105,10 +117,10 @@ export default function AlarmPage() {
       }, 1000);
     } else if (timerRemaining === 0 && isTimerActive) {
       setIsTimerActive(false);
-      playSound();
+      playSound(defaultSound);
       toast({
-          title: "Timer Finished!",
-          description: "Your countdown has ended."
+        title: "Timer Finished!",
+        description: "Your countdown has ended."
       });
     }
 
@@ -118,19 +130,25 @@ export default function AlarmPage() {
       }
     };
   }, [isTimerActive, timerRemaining, toast]);
+
+  const handleTimerInputChange = (unit: 'hours' | 'minutes' | 'seconds', value: string) => {
+    const numValue = parseInt(value, 10);
+    setTimerInputs(prev => ({ ...prev, [unit]: isNaN(numValue) ? 0 : numValue }));
+  };
   
   const handleStartTimer = () => {
-    const durationInSeconds = parseInt(timerInput, 10) * 60;
-    if (!isNaN(durationInSeconds) && durationInSeconds > 0) {
-        setTimerDuration(durationInSeconds);
-        setTimerRemaining(durationInSeconds);
-        setIsTimerActive(true);
+    const { hours, minutes, seconds } = timerInputs;
+    const durationInSeconds = (hours * 3600) + (minutes * 60) + seconds;
+    if (durationInSeconds > 0) {
+      setTimerDuration(durationInSeconds);
+      setTimerRemaining(durationInSeconds);
+      setIsTimerActive(true);
     } else {
-        toast({
-            variant: "destructive",
-            title: "Invalid Duration",
-            description: "Please enter a valid number of minutes."
-        });
+      toast({
+        variant: "destructive",
+        title: "Invalid Duration",
+        description: "Please enter a time greater than zero.",
+      });
     }
   };
 
@@ -143,19 +161,19 @@ export default function AlarmPage() {
     setTimerRemaining(timerDuration);
   };
 
-  const formatTime = (seconds: number) => {
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
+  const formatTime = (totalSeconds: number) => {
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    return `${hours.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
   };
-
 
   return (
     <Card className="max-w-2xl mx-auto">
       <CardHeader>
         <CardTitle>Alarm & Timer</CardTitle>
         <CardDescription>
-          Manage your alarms and countdowns.
+          Manage your alarms and countdowns with custom sounds.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -171,48 +189,83 @@ export default function AlarmPage() {
           
           <TabsContent value="alarm" className="mt-6">
             <div className="space-y-4">
-                <div className="flex flex-col sm:flex-row gap-4 items-end">
-                    <div className="grid w-full gap-1.5">
-                      <Label htmlFor="alarm-time">Alarm Time</Label>
-                      <Input id="alarm-time" type="time" value={alarmTime} onChange={(e) => setAlarmTime(e.target.value)} />
-                    </div>
-                    <div className="grid w-full gap-1.5">
-                      <Label htmlFor="alarm-label">Label (optional)</Label>
-                      <Input id="alarm-label" type="text" placeholder="e.g., Wake up" value={alarmLabel} onChange={(e) => setAlarmLabel(e.target.value)} />
-                    </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid w-full gap-1.5">
+                  <Label htmlFor="alarm-time">Alarm Time</Label>
+                  <Input id="alarm-time" type="time" value={alarmTime} onChange={(e) => setAlarmTime(e.target.value)} />
                 </div>
-                <Button onClick={handleSetAlarm} className="w-full">Set Alarm</Button>
-                
-                <div className="space-y-2 pt-4">
-                    <h3 className="font-semibold text-lg">Active Alarms</h3>
-                    {alarms.length > 0 ? (
-                        alarms.map(alarm => (
-                            <div key={alarm.id} className="flex items-center justify-between p-3 bg-muted rounded-md">
-                                <div>
-                                    <p className="font-mono text-xl">{alarm.time}</p>
-                                    <p className="text-sm text-muted-foreground">{alarm.label || "Alarm"}</p>
-                                </div>
-                                <Button variant="ghost" size="icon" onClick={() => handleDeleteAlarm(alarm.id)}>
-                                    <Trash2 className="h-4 w-4 text-destructive" />
-                                </Button>
-                            </div>
-                        ))
-                    ) : (
-                        <p className="text-sm text-muted-foreground text-center pt-4">No alarms set.</p>
-                    )}
+                <div className="grid w-full gap-1.5">
+                  <Label htmlFor="alarm-label">Label (optional)</Label>
+                  <Input id="alarm-label" type="text" placeholder="e.g., Wake up" value={alarmLabel} onChange={(e) => setAlarmLabel(e.target.value)} />
                 </div>
+              </div>
+              <div className="grid w-full gap-1.5">
+                <Label htmlFor="alarm-sound">Custom Sound (optional)</Label>
+                <div className="flex items-center gap-2">
+                  <Input 
+                    id="alarm-sound" 
+                    type="file" 
+                    accept="audio/*"
+                    onChange={(e) => setAlarmSoundFile(e.target.files ? e.target.files[0] : null)}
+                    className="hidden"
+                  />
+                  <label htmlFor="alarm-sound" className={cn(buttonVariants({ variant: "outline" }), "w-full cursor-pointer")}>
+                     <Upload className="mr-2 h-4 w-4"/> 
+                     {alarmSoundFile ? alarmSoundFile.name : "Upload Audio"}
+                  </label>
+                  {alarmSoundFile && (
+                    <Button variant="ghost" size="icon" onClick={() => setAlarmSoundFile(null)}>
+                      <Trash2 className="h-4 w-4 text-destructive" />
+                    </Button>
+                  )}
+                </div>
+                <p className="text-xs text-muted-foreground">If no file is selected, a default sound will be used.</p>
+              </div>
+              <Button onClick={handleSetAlarm} className="w-full">Set Alarm</Button>
+              
+              <div className="space-y-2 pt-4">
+                <h3 className="font-semibold text-lg">Active Alarms</h3>
+                {alarms.length > 0 ? (
+                  alarms.map(alarm => (
+                    <div key={alarm.id} className="flex items-center justify-between p-3 bg-muted rounded-md">
+                      <div>
+                        <p className="font-mono text-xl">{alarm.time}</p>
+                        <p className="text-sm text-muted-foreground">{alarm.label || "Alarm"}</p>
+                      </div>
+                      <Button variant="ghost" size="icon" onClick={() => handleDeleteAlarm(alarm.id)}>
+                        <Trash2 className="h-4 w-4 text-destructive" />
+                      </Button>
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-sm text-muted-foreground text-center pt-4">No alarms set.</p>
+                )}
+              </div>
             </div>
           </TabsContent>
           
           <TabsContent value="timer" className="mt-6">
              <div className="flex flex-col items-center space-y-6">
-                <div className="text-8xl font-mono font-bold text-primary tabular-nums">
+                <div className="text-6xl sm:text-8xl font-mono font-bold text-primary tabular-nums">
                     {formatTime(timerRemaining)}
                 </div>
                 {!isTimerActive && timerRemaining === timerDuration ? (
-                    <div className="flex w-full max-w-sm items-center space-x-2">
-                        <Input type="number" placeholder="Minutes" value={timerInput} onChange={(e) => setTimerInput(e.target.value)} />
-                        <Button onClick={handleStartTimer}>Start Timer</Button>
+                    <div className="w-full max-w-md space-y-4">
+                      <div className="flex justify-center gap-2 sm:gap-4">
+                          <div className="grid w-full gap-1.5 text-center">
+                            <Label htmlFor="hours">Hours</Label>
+                            <Input id="hours" type="number" min="0" value={timerInputs.hours} onChange={(e) => handleTimerInputChange('hours', e.target.value)} className="text-center"/>
+                          </div>
+                           <div className="grid w-full gap-1.5 text-center">
+                            <Label htmlFor="minutes">Minutes</Label>
+                            <Input id="minutes" type="number" min="0" max="59" value={timerInputs.minutes} onChange={(e) => handleTimerInputChange('minutes', e.target.value)} className="text-center"/>
+                          </div>
+                           <div className="grid w-full gap-1.5 text-center">
+                            <Label htmlFor="seconds">Seconds</Label>
+                            <Input id="seconds" type="number" min="0" max="59" value={timerInputs.seconds} onChange={(e) => handleTimerInputChange('seconds', e.target.value)} className="text-center"/>
+                          </div>
+                      </div>
+                      <Button onClick={handleStartTimer} className="w-full">Start Timer</Button>
                     </div>
                 ) : (
                      <div className="flex space-x-4">
