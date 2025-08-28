@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, FolderKanban } from "lucide-react";
 
@@ -14,24 +14,29 @@ import {
 import Navigation from "@/components/navigation";
 
 function MobileHeader() {
-    const { isMobile } = useSidebar();
-  
-    if (!isMobile) {
-      return null;
-    }
-  
-    return (
-      <header className="flex h-14 items-center justify-between border-b bg-background px-4 md:hidden">
-        <Link href="/" className="flex items-center gap-2 font-bold">
-          <FolderKanban className="h-6 w-6 text-primary" />
-          <span>ToolSuite</span>
-        </Link>
-        <SidebarTrigger>
-          <Menu className="h-6 w-6" />
-          <span className="sr-only">Toggle Sidebar</span>
-        </SidebarTrigger>
-      </header>
-    );
+  const { isMobile } = useSidebar();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  if (!isClient || !isMobile) {
+    return null;
+  }
+
+  return (
+    <header className="flex h-14 items-center justify-between border-b bg-background px-4 md:hidden">
+      <Link href="/" className="flex items-center gap-2 font-bold">
+        <FolderKanban className="h-6 w-6 text-primary" />
+        <span>ToolSuite</span>
+      </Link>
+      <SidebarTrigger>
+        <Menu className="h-6 w-6" />
+        <span className="sr-only">Toggle Sidebar</span>
+      </SidebarTrigger>
+    </header>
+  );
 }
 
 export default function ToolSuiteLayout({ children }: { children: ReactNode }) {
