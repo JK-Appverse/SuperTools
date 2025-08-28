@@ -18,6 +18,7 @@ import {
   ChefHat,
   Loader2,
   UtensilsCrossed,
+  Search,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
@@ -30,6 +31,7 @@ import { Separator } from "@/components/ui/separator";
 export default function RecipeSuggesterPage() {
   const [ingredients, setIngredients] = useState<string[]>([]);
   const [newIngredient, setNewIngredient] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
   const [suggestedRecipes, setSuggestedRecipes] = useState<Recipe[]>([]);
   const [isSuggesting, setIsSuggesting] = useState(false);
   const { toast } = useToast();
@@ -46,23 +48,31 @@ export default function RecipeSuggesterPage() {
   };
 
   const handleGetRecipes = async () => {
-    if (ingredients.length < 2) {
+    if (ingredients.length < 1 && !searchQuery) {
       toast({
         variant: "destructive",
-        title: "More Ingredients Needed",
-        description: "Please add at least two ingredients to get suggestions.",
+        title: "Input Needed",
+        description: "Please add ingredients or enter a recipe name to search.",
       });
       return;
     }
     setIsSuggesting(true);
     setSuggestedRecipes([]);
     try {
-      const result = await suggestRecipes({ ingredients });
-      setSuggestedRecipes(result.recipes);
-      toast({
-        title: "Recipes Ready!",
-        description: `Your delicious suggestions are here.`,
-      });
+      const result = await suggestRecipes({ ingredients, query: searchQuery });
+      
+      if (result.recipes.length === 0) {
+        toast({
+          title: "No Recipes Found",
+          description: "Our AI Chef couldn't find any recipes. Try different ingredients or search terms.",
+        });
+      } else {
+        setSuggestedRecipes(result.recipes);
+        toast({
+          title: "Recipes Ready!",
+          description: `Your delicious suggestions are here.`,
+        });
+      }
     } catch (error) {
       console.error("Failed to get recipe suggestions:", error);
       toast({
@@ -76,59 +86,87 @@ export default function RecipeSuggesterPage() {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-      <Card className="lg:col-span-1">
+    <div className="space-y-8">
+      <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <ChefHat className="w-6 h-6" /> Your Ingredients
-          </CardTitle>
-          <CardDescription>
-            Add what you have in your fridge, and let AI do the magic.
-          </CardDescription>
+            <CardTitle className="flex items-center gap-2">
+                <Search className="w-6 h-6"/> Search for a Recipe
+            </CardTitle>
+            <CardDescription>
+                Or, add ingredients below to get suggestions.
+            </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="flex gap-2 mb-4">
-            <Input
-              value={newIngredient}
-              onChange={(e) => setNewIngredient(e.target.value)}
-              placeholder="e.g., Paneer, Onion..."
-              onKeyDown={(e) => e.key === "Enter" && handleAddIngredient()}
-            />
-            <Button onClick={handleAddIngredient} size="icon" aria-label="Add ingredient">
-              <Plus className="h-4 w-4" />
-            </Button>
-          </div>
-          <div className="space-y-2">
-            {ingredients.length > 0 ? (
-              ingredients.map((ing, index) => (
-                <div
-                  key={index}
-                  className="flex items-center justify-between p-2 bg-muted rounded-md"
-                >
-                  <p className="text-sm font-medium">{ing}</p>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => handleDeleteIngredient(ing)}
-                    aria-label={`Delete ${ing}`}
-                  >
-                    <Trash2 className="h-4 w-4 text-destructive" />
-                  </Button>
-                </div>
-              ))
-            ) : (
-              <p className="text-sm text-muted-foreground text-center py-8">
-                Your ingredient list is empty.
-              </p>
-            )}
-          </div>
+            <div className="flex gap-2">
+                <Input
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="e.g., 'Shahi Paneer' or 'easy chicken curry'"
+                  onKeyDown={(e) => e.key === "Enter" && handleGetRecipes()}
+                />
+                <Button onClick={handleGetRecipes} disabled={isSuggesting}>
+                  {isSuggesting ? (
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  ) : (
+                    "Search"
+                  )}
+                </Button>
+            </div>
         </CardContent>
-        {ingredients.length > 0 && (
+      </Card>
+      
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        <Card className="lg:col-span-1">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <ChefHat className="w-6 h-6" /> Your Ingredients
+            </CardTitle>
+            <CardDescription>
+              Add what you have and click "Find Recipes".
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="flex gap-2 mb-4">
+              <Input
+                value={newIngredient}
+                onChange={(e) => setNewIngredient(e.target.value)}
+                placeholder="e.g., Paneer, Onion..."
+                onKeyDown={(e) => e.key === "Enter" && handleAddIngredient()}
+              />
+              <Button onClick={handleAddIngredient} size="icon" aria-label="Add ingredient">
+                <Plus className="h-4 w-4" />
+              </Button>
+            </div>
+            <div className="space-y-2">
+              {ingredients.length > 0 ? (
+                ingredients.map((ing, index) => (
+                  <div
+                    key={index}
+                    className="flex items-center justify-between p-2 bg-muted rounded-md"
+                  >
+                    <p className="text-sm font-medium">{ing}</p>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => handleDeleteIngredient(ing)}
+                      aria-label={`Delete ${ing}`}
+                    >
+                      <Trash2 className="h-4 w-4 text-destructive" />
+                    </Button>
+                  </div>
+                ))
+              ) : (
+                <p className="text-sm text-muted-foreground text-center py-8">
+                  Your ingredient list is empty.
+                </p>
+              )}
+            </div>
+          </CardContent>
           <CardFooter>
             <Button
               onClick={handleGetRecipes}
               className="w-full"
-              disabled={isSuggesting || ingredients.length < 2}
+              disabled={isSuggesting}
             >
               {isSuggesting ? (
                 <>
@@ -136,55 +174,55 @@ export default function RecipeSuggesterPage() {
                   Finding Recipes...
                 </>
               ) : (
-                "Find Recipes"
+                "Find Recipes From Ingredients"
               )}
             </Button>
           </CardFooter>
-        )}
-      </Card>
+        </Card>
 
-      <div className="lg:col-span-2 space-y-6">
-        {isSuggesting && (
-           <Card className="flex flex-col items-center justify-center p-12">
-               <Loader2 className="w-12 h-12 animate-spin text-primary mb-4" />
-               <p className="text-muted-foreground">Our AI Chef is cooking up ideas...</p>
-           </Card>
-        )}
-        
-        {!isSuggesting && suggestedRecipes.length === 0 && (
-             <Card className="flex flex-col items-center justify-center p-12 text-center">
-               <UtensilsCrossed className="w-12 h-12 text-muted-foreground mb-4" />
-               <CardTitle>Ready for delicious ideas?</CardTitle>
-               <CardDescription>Your recipe suggestions will appear here.</CardDescription>
-           </Card>
-        )}
+        <div className="lg:col-span-2 space-y-6">
+          {isSuggesting && (
+            <Card className="flex flex-col items-center justify-center p-12">
+              <Loader2 className="w-12 h-12 animate-spin text-primary mb-4" />
+              <p className="text-muted-foreground">Our AI Chef is cooking up ideas...</p>
+            </Card>
+          )}
 
-        {suggestedRecipes.map((recipe, index) => (
-          <Card key={index}>
-            <CardHeader>
-              <CardTitle>{recipe.name}</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div>
-                <h3 className="font-semibold mb-2">Ingredients:</h3>
-                <div className="flex flex-wrap gap-2">
-                  {recipe.ingredients.map((ing) => (
-                    <Badge key={ing} variant="secondary">
-                      {ing}
-                    </Badge>
-                  ))}
+          {!isSuggesting && suggestedRecipes.length === 0 && (
+            <Card className="flex flex-col items-center justify-center p-12 text-center">
+              <UtensilsCrossed className="w-12 h-12 text-muted-foreground mb-4" />
+              <CardTitle>Ready for delicious ideas?</CardTitle>
+              <CardDescription>Your recipe suggestions will appear here.</CardDescription>
+            </Card>
+          )}
+
+          {suggestedRecipes.map((recipe, index) => (
+            <Card key={index}>
+              <CardHeader>
+                <CardTitle>{recipe.name}</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <h3 className="font-semibold mb-2">Ingredients:</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {recipe.ingredients.map((ing) => (
+                      <Badge key={ing} variant="secondary">
+                        {ing}
+                      </Badge>
+                    ))}
+                  </div>
                 </div>
-              </div>
-              <Separator/>
-              <div>
-                <h3 className="font-semibold mb-2">Instructions:</h3>
-                <div className="prose prose-sm text-foreground max-w-none whitespace-pre-wrap">
-                  {recipe.instructions}
+                <Separator />
+                <div>
+                  <h3 className="font-semibold mb-2">Instructions:</h3>
+                  <div className="prose prose-sm text-foreground max-w-none whitespace-pre-wrap">
+                    {recipe.instructions}
+                  </div>
                 </div>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
+              </CardContent>
+            </Card>
+          ))}
+        </div>
       </div>
     </div>
   );
