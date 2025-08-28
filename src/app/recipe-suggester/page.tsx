@@ -34,6 +34,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Terminal } from "lucide-react";
 
 
 export default function RecipeSuggesterPage() {
@@ -130,6 +132,13 @@ export default function RecipeSuggesterPage() {
                   )}
                 </Button>
             </div>
+            <Alert>
+              <Terminal className="h-4 w-4" />
+              <AlertTitle>Heads up!</AlertTitle>
+              <AlertDescription>
+                This tool is powered by AI and is still experimental. Please double-check the recipes, as they may not be perfect.
+              </AlertDescription>
+            </Alert>
         </CardContent>
       </Card>
       
