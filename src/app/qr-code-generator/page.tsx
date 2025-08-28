@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import {
   Card,
@@ -17,6 +17,11 @@ import { Download, QrCode } from "lucide-react";
 export default function QrCodeGeneratorPage() {
   const [text, setText] = useState("");
   const [qrCodeUrl, setQrCodeUrl] = useState("");
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const generateQrCode = () => {
     if (text) {
@@ -70,7 +75,7 @@ export default function QrCodeGeneratorPage() {
           </Button>
         </div>
 
-        {qrCodeUrl && (
+        {isClient && qrCodeUrl && (
           <div className="flex flex-col items-center gap-4 p-8 bg-muted rounded-lg">
             <Image
               src={qrCodeUrl}
