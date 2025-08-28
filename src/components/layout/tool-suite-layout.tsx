@@ -52,7 +52,7 @@ export default function ToolSuiteLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <footer className="p-4 text-center text-sm text-muted-foreground">
-          Made by jk
+          Made by JK
         </footer>
       </SidebarInset>
     </SidebarProvider>
