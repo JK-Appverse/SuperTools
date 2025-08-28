@@ -28,6 +28,7 @@ import {
   Gamepad2,
   ShoppingCart,
   BellRing,
+  BookText,
 } from "lucide-react";
 
 const menuItems = [
@@ -48,6 +49,7 @@ const menuItems = [
   { href: "/tic-tac-toe", label: "Tic-Tac-Toe", icon: Gamepad2 },
   { href: "/grocery-list", label: "AI Grocery List", icon: ShoppingCart },
   { href: "/alarm", label: "Alarm & Timer", icon: BellRing },
+  { href: "/daily-diary", label: "Daily Diary", icon: BookText },
 ];
 
 export default function Navigation() {

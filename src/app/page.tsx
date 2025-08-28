@@ -34,6 +34,7 @@ import {
   Loader2,
   Heart,
   Star,
+  BookText,
 } from "lucide-react";
 import { suggestTool } from "@/ai/flows/tool-suggester";
 import { useToast } from "@/hooks/use-toast";
@@ -169,6 +170,14 @@ const tools = [
     icon: BellRing,
     color: "text-red-600",
     bgColor: "bg-red-600/10",
+  },
+  {
+    href: "/daily-diary",
+    title: "Daily Diary",
+    description: "Keep a private journal of your thoughts.",
+    icon: BookText,
+    color: "text-stone-500",
+    bgColor: "bg-stone-500/10",
   },
 ];
 
