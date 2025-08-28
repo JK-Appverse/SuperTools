@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import {
   Card,
   CardContent,
@@ -41,6 +41,25 @@ export default function GroceryListPage() {
   const [isSuggesting, setIsSuggesting] = useState(false);
   const [editingItem, setEditingItem] = useState<EditingItem>(null);
   const { toast } = useToast();
+
+  useEffect(() => {
+    try {
+      const savedItems = localStorage.getItem("groceryList");
+      if (savedItems) {
+        setItems(JSON.parse(savedItems));
+      }
+    } catch (error) {
+      console.error("Failed to load grocery items from localStorage", error);
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("groceryList", JSON.stringify(items));
+    } catch (error) {
+      console.error("Failed to save grocery items to localStorage", error);
+    }
+  }, [items]);
 
   const totalCost = useMemo(() => {
     return items.reduce((total, item) => total + item.price, 0);
@@ -144,7 +163,7 @@ export default function GroceryListPage() {
               <ShoppingCart className="w-6 h-6" /> My Grocery List
             </CardTitle>
             <CardDescription>
-              Add, edit, and manage your shopping items.
+              Add, edit, and manage your shopping items. Your list is saved automatically.
             </CardDescription>
           </CardHeader>
           <CardContent>
