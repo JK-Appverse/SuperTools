@@ -1,3 +1,6 @@
+"use client";
+
+import { useState, useMemo } from "react";
 import Link from "next/link";
 import {
   Card,
@@ -5,6 +8,8 @@ import {
   CardTitle,
   CardDescription,
 } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import {
   Calculator,
   Calendar,
@@ -22,7 +27,13 @@ import {
   Gamepad2,
   ShoppingCart,
   BellRing,
+  Search,
+  Wand2,
+  Loader2,
 } from "lucide-react";
+import { suggestTool } from "@/ai/flows/tool-suggester";
+import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 
 const tools = [
   {
@@ -155,7 +166,87 @@ const tools = [
   },
 ];
 
+const AiSuggestion = ({ query }: { query: string }) => {
+  const [suggestion, setSuggestion] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
+
+  const handleSuggestion = async () => {
+    setIsLoading(true);
+    setSuggestion(null);
+    try {
+      const toolNames = tools.map(t => t.title);
+      const result = await suggestTool({ query, availableTools: toolNames });
+      if (result.suggestion) {
+        setSuggestion(result.suggestion);
+      }
+    } catch (error) {
+      console.error("Failed to get AI suggestion:", error);
+      toast({
+        variant: "destructive",
+        title: "Suggestion Failed",
+        description: "Could not get an AI suggestion. Please try again.",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const suggestedTool = useMemo(() => {
+    return tools.find(tool => tool.title === suggestion);
+  }, [suggestion]);
+
+  return (
+    <Card className="bg-muted/50 text-center">
+      <CardHeader>
+        <CardTitle>No Tools Found</CardTitle>
+        <CardDescription>
+          We couldn't find a tool matching your search. Maybe AI can help?
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        {!suggestion && (
+          <Button onClick={handleSuggestion} disabled={isLoading}>
+            {isLoading ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Thinking...
+              </>
+            ) : (
+              <>
+                <Wand2 className="mr-2 h-4 w-4" />
+                Suggest a tool for "{query}"
+              </>
+            )}
+          </Button>
+        )}
+        {suggestedTool && (
+          <div className="flex flex-col items-center gap-4">
+            <p className="text-sm">Based on your search, we suggest:</p>
+            <Link href={suggestedTool.href} className="w-full sm:w-auto">
+              <Button variant="outline" className="w-full border-primary border-2 shadow-lg">
+                <suggestedTool.icon className={`mr-2 h-5 w-5 ${suggestedTool.color}`} />
+                {suggestedTool.title}
+              </Button>
+            </Link>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+};
+
 export default function DashboardPage() {
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const filteredTools = useMemo(() => {
+    return tools.filter(
+      (tool) =>
+        tool.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        tool.description.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  }, [searchTerm]);
+
   return (
     <div className="flex flex-col gap-8">
       <div>
@@ -166,27 +257,43 @@ export default function DashboardPage() {
           Your all-in-one toolkit for everyday tasks.
         </p>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {tools.map((tool) => (
-          <Link href={tool.href} key={tool.href} className="group">
-            <Card className="h-full transform transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:shadow-xl group-hover:border-primary">
-              <CardHeader>
-                <div className="flex items-center gap-4">
-                  <div className={`${tool.bgColor} p-3 rounded-lg`}>
-                    <tool.icon className={`w-6 h-6 ${tool.color}`} />
-                  </div>
-                  <div className="flex-1">
-                    <CardTitle className="text-lg">{tool.title}</CardTitle>
-                    <CardDescription className="mt-1">
-                      {tool.description}
-                    </CardDescription>
-                  </div>
-                </div>
-              </CardHeader>
-            </Card>
-          </Link>
-        ))}
+
+      <div className="relative">
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+        <Input
+          type="search"
+          placeholder="Search for a tool (e.g., 'password' or 'convert image')"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          className="w-full pl-10 py-6 text-base focus-visible:ring-0 focus-visible:ring-offset-0 animated-gradient-border"
+        />
       </div>
+
+      {filteredTools.length > 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredTools.map((tool) => (
+            <Link href={tool.href} key={tool.href} className="group">
+              <Card className="h-full transform transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:shadow-xl group-hover:border-primary">
+                <CardHeader>
+                  <div className="flex items-center gap-4">
+                    <div className={`${tool.bgColor} p-3 rounded-lg`}>
+                      <tool.icon className={`w-6 h-6 ${tool.color}`} />
+                    </div>
+                    <div className="flex-1">
+                      <CardTitle className="text-lg">{tool.title}</CardTitle>
+                      <CardDescription className="mt-1">
+                        {tool.description}
+                      </CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+              </Card>
+            </Link>
+          ))}
+        </div>
+      ) : (
+        searchTerm && <AiSuggestion query={searchTerm} />
+      )}
     </div>
   );
 }
