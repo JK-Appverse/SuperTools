@@ -33,6 +33,7 @@ import {
   Link2,
   ChefHat,
   PartyPopper,
+  Share2,
 } from "lucide-react";
 
 const menuItems = [
