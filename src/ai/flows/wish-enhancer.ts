@@ -21,11 +21,11 @@ const wishEnhancerFlow = ai.defineFlow(
   async (input) => {
     const prompt = `
       You are a creative writer who specializes in crafting beautiful and impactful messages.
-      A user wants to say "{{wishText}}" but in a better way.
+      A user wants to say "${input.wishText}" but in a better way.
 
       Your task is to generate 3 to 5 creative, original, and heart-touching alternative messages for the user's wish.
-      The tone of the messages should be: {{tone}}.
-      The language of the messages must be: {{language}}.
+      The tone of the messages should be: ${input.tone}.
+      The language of the messages must be: ${input.language}.
 
       Do not add any introductory text or explanations. Only return the suggestions.
       Format the response according to the provided schema.
@@ -33,11 +33,6 @@ const wishEnhancerFlow = ai.defineFlow(
 
     const { output } = await ai.generate({
       prompt: prompt,
-      input: {
-        wishText: input.wishText,
-        tone: input.tone,
-        language: input.language,
-      },
       output: {
         schema: WishEnhancerOutputSchema,
       },
