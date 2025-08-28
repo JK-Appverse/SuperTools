@@ -19,30 +19,40 @@ const tools = [
     title: "Calculator",
     description: "For all your basic arithmetic needs.",
     icon: Calculator,
+    color: "text-blue-500",
+    bgColor: "bg-blue-500/10",
   },
   {
     href: "/calendar",
     title: "Calendar",
     description: "Keep track of your schedule and events.",
     icon: Calendar,
+    color: "text-red-500",
+    bgColor: "bg-red-500/10",
   },
   {
     href: "/word-to-pdf",
     title: "Word to PDF",
     description: "Effortlessly convert Word documents to PDF.",
     icon: FileText,
+    color: "text-green-500",
+    bgColor: "bg-green-500/10",
   },
   {
     href: "/image-optimizer",
     title: "Image Optimizer",
     description: "Reduce image file sizes without losing quality.",
     icon: ImageIcon,
+    color: "text-yellow-500",
+    bgColor: "bg-yellow-500/10",
   },
   {
     href: "/ai-image-enhancer",
     title: "AI Image Enhancer",
     description: "Upgrade your images with the power of AI.",
     icon: Sparkles,
+    color: "text-purple-500",
+    bgColor: "bg-purple-500/10",
   },
 ];
 
@@ -63,8 +73,8 @@ export default function DashboardPage() {
             <Card className="h-full transform transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:shadow-xl group-hover:border-primary">
               <CardHeader>
                 <div className="flex items-center gap-4">
-                  <div className="bg-primary/10 p-3 rounded-lg">
-                    <tool.icon className="w-6 h-6 text-primary" />
+                  <div className={`${tool.bgColor} p-3 rounded-lg`}>
+                    <tool.icon className={`w-6 h-6 ${tool.color}`} />
                   </div>
                   <div className="flex-1">
                     <CardTitle className="text-lg">{tool.title}</CardTitle>
