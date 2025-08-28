@@ -21,7 +21,7 @@ const recipeSuggesterFlow = ai.defineFlow(
   },
   async (input) => {
     const prompt = `
-      You are an expert home chef.
+      You are an expert home chef. Your response must be in ${input.language || 'English'}.
       
       {{#if query}}
       A user is searching for a recipe with the query: "{{query}}".

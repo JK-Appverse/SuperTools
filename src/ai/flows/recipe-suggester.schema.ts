@@ -7,6 +7,7 @@ import { z } from 'genkit';
 export const RecipeSuggesterInputSchema = z.object({
   ingredients: z.array(z.string()).optional().describe('A list of available ingredients.'),
   query: z.string().optional().describe('A specific recipe name or query to search for.'),
+  language: z.string().optional().describe('The language for the recipe (e.g., "English", "Hindi"). Defaults to English if not provided.'),
 });
 export type RecipeSuggesterInput = z.infer<typeof RecipeSuggesterInputSchema>;
 

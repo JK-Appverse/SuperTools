@@ -27,11 +27,20 @@ import {
   Recipe,
 } from "@/ai/flows/recipe-suggester";
 import { Separator } from "@/components/ui/separator";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
 
 export default function RecipeSuggesterPage() {
   const [ingredients, setIngredients] = useState<string[]>([]);
   const [newIngredient, setNewIngredient] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
+  const [language, setLanguage] = useState("English");
   const [suggestedRecipes, setSuggestedRecipes] = useState<Recipe[]>([]);
   const [isSuggesting, setIsSuggesting] = useState(false);
   const { toast } = useToast();
@@ -59,7 +68,7 @@ export default function RecipeSuggesterPage() {
     setIsSuggesting(true);
     setSuggestedRecipes([]);
     try {
-      const result = await suggestRecipes({ ingredients, query: searchQuery });
+      const result = await suggestRecipes({ ingredients, query: searchQuery, language });
       
       if (result.recipes.length === 0) {
         toast({
@@ -93,18 +102,27 @@ export default function RecipeSuggesterPage() {
                 <Search className="w-6 h-6"/> Search for a Recipe
             </CardTitle>
             <CardDescription>
-                Or, add ingredients below to get suggestions.
+                Or, add ingredients below to get suggestions. Select your preferred language.
             </CardDescription>
         </CardHeader>
-        <CardContent>
-            <div className="flex gap-2">
+        <CardContent className="space-y-4">
+            <div className="flex flex-col sm:flex-row gap-2">
                 <Input
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="e.g., 'Shahi Paneer' or 'easy chicken curry'"
                   onKeyDown={(e) => e.key === "Enter" && handleGetRecipes()}
                 />
-                <Button onClick={handleGetRecipes} disabled={isSuggesting}>
+                <Select onValueChange={setLanguage} defaultValue={language}>
+                    <SelectTrigger className="w-full sm:w-48">
+                        <SelectValue placeholder="Select Language" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="English">English</SelectItem>
+                        <SelectItem value="Hindi">Hindi</SelectItem>
+                    </SelectContent>
+                </Select>
+                <Button onClick={handleGetRecipes} disabled={isSuggesting} className="w-full sm:w-auto">
                   {isSuggesting ? (
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                   ) : (
