@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -18,7 +19,7 @@ export const chat = ai.defineFlow(
     outputSchema: z.string(),
   },
   async (input) => {
-    const { stream } = await ai.generate({
+    const { stream } = ai.generate({
       prompt: input.message,
       history: input.history,
       stream: true,
@@ -33,7 +34,7 @@ export const chat = ai.defineFlow(
 );
 
 export async function* streamChat(input: ChatInput) {
-  const { stream } = await ai.generate({
+  const { stream } = ai.generate({
     prompt: input.message,
     history: input.history,
     stream: true,
