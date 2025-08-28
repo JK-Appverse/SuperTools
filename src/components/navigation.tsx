@@ -1,0 +1,70 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import Link from "next/link";
+import {
+  SidebarContent,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+} from "@/components/ui/sidebar";
+import {
+  Calculator,
+  Calendar,
+  FileText,
+  Image as ImageIcon,
+  LayoutDashboard,
+  Sparkles,
+  FolderKanban,
+} from "lucide-react";
+
+const menuItems = [
+  { href: "/", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/calculator", label: "Calculator", icon: Calculator },
+  { href: "/calendar", label: "Calendar", icon: Calendar },
+  { href: "/word-to-pdf", label: "Word to PDF", icon: FileText },
+  { href: "/image-optimizer", label: "Image Optimizer", icon: ImageIcon },
+  { href: "/ai-image-enhancer", label: "AI Image Enhancer", icon: Sparkles },
+];
+
+export default function Navigation() {
+  const pathname = usePathname();
+
+  return (
+    <>
+      <SidebarHeader className="p-4">
+        <Link
+          href="/"
+          className="flex items-center gap-2.5"
+          aria-label="ToolSuite Home"
+        >
+          <FolderKanban className="h-7 w-7 text-primary" />
+          <div className="group-data-[collapsible=icon]:hidden">
+            <h2 className="text-lg font-bold tracking-tighter text-foreground">
+              ToolSuite
+            </h2>
+          </div>
+        </Link>
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarMenu>
+          {menuItems.map((item) => (
+            <SidebarMenuItem key={item.href}>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === item.href}
+                tooltip={{ children: item.label, side: "right" }}
+              >
+                <Link href={item.href}>
+                  <item.icon />
+                  <span>{item.label}</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+      </SidebarContent>
+    </>
+  );
+}
