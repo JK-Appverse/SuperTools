@@ -8,6 +8,7 @@
  */
 
 import { ai } from '@/ai/genkit';
+import { z } from 'genkit';
 import { ChatInputSchema } from './chat.schema';
 
 export const chat = ai.defineFlow(
