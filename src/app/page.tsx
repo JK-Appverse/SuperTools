@@ -246,6 +246,7 @@ export default function DashboardPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [activeTab, setActiveTab] = useState("all");
   const [favorites, setFavorites] = useState<string[]>([]);
+  const { toast } = useToast();
   
   useEffect(() => {
     try {
@@ -259,18 +260,33 @@ export default function DashboardPage() {
   }, []);
 
   const handleToggleFavorite = (toolHref: string) => {
-    setFavorites(prev => {
-        const newFavorites = prev.includes(toolHref)
-            ? prev.filter(href => href !== toolHref)
-            : [...prev, toolHref];
-        
-        try {
-          localStorage.setItem("favoriteTools", JSON.stringify(newFavorites));
-        } catch (error) {
-           console.error("Failed to save favorites:", error);
-        }
-        return newFavorites;
-    });
+    const tool = tools.find(t => t.href === toolHref);
+    if (!tool) return;
+
+    const isFavorite = favorites.includes(toolHref);
+    const newFavorites = isFavorite
+        ? favorites.filter(href => href !== toolHref)
+        : [...favorites, toolHref];
+
+    setFavorites(newFavorites);
+    
+    try {
+      localStorage.setItem("favoriteTools", JSON.stringify(newFavorites));
+    } catch (error) {
+       console.error("Failed to save favorites:", error);
+    }
+
+    if (isFavorite) {
+      toast({
+          title: "Removed from Favorites",
+          description: `${tool.title} has been removed from your favorites.`,
+      });
+    } else {
+      toast({
+          title: "Added to Favorites!",
+          description: `${tool.title} has been added to your favorites.`,
+      });
+    }
   };
 
 
@@ -302,13 +318,13 @@ export default function DashboardPage() {
       </div>
 
       <div className="relative">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-background/80" />
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-white/80" />
         <Input
           type="search"
           placeholder="Search for a tool"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full pl-12 py-6 text-base text-white placeholder:text-white/80 bg-gradient-to-r from-primary to-accent shadow-lg border-0 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-white/80"
+          className="w-full pl-12 py-6 text-base text-white placeholder:text-white/90 bg-gradient-to-r from-primary to-accent shadow-lg border-0 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-white/80"
         />
       </div>
       
@@ -369,5 +385,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    
