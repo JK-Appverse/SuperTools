@@ -20,7 +20,7 @@ import {
   Quote,
   Smile,
   Gamepad2,
-  Video,
+  ShoppingCart,
 } from "lucide-react";
 
 const tools = [
@@ -137,10 +137,10 @@ const tools = [
     bgColor: "bg-emerald-500/10",
   },
   {
-    href: "/video-generator",
-    title: "AI Video Generator",
-    description: "Create videos from text prompts.",
-    icon: Video,
+    href: "/grocery-list",
+    title: "AI Grocery List",
+    description: "Plan your shopping with AI-powered suggestions.",
+    icon: ShoppingCart,
     color: "text-sky-500",
     bgColor: "bg-sky-500/10",
   },

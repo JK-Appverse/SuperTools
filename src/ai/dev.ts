@@ -6,4 +6,4 @@ import '@/ai/flows/text-to-speech.ts';
 import '@/ai/flows/translate-text.ts';
 import '@/ai/flows/quote-generator.ts';
 import '@/ai/flows/joke-generator.ts';
-import '@/ai/flows/video-generator.ts';
+import '@/ai/flows/grocery-suggester.ts';
