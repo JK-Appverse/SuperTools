@@ -17,9 +17,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Loader2, Languages, ArrowRightLeft } from "lucide-react";
+import { Loader2, Languages, Copy, Volume2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { translateText } from "@/ai/flows/translate-text";
+import { textToSpeech } from "@/ai/flows/text-to-speech";
 
 const languages = [
     { value: 'English', label: 'English' },
@@ -39,6 +40,8 @@ export default function LanguageTranslatorPage() {
   const [translatedText, setTranslatedText] = useState("");
   const [targetLanguage, setTargetLanguage] = useState("Spanish");
   const [isTranslating, setIsTranslating] = useState(false);
+  const [isListening, setIsListening] = useState(false);
+  const [audioDataUri, setAudioDataUri] = useState<string | null>(null);
   const { toast } = useToast();
 
   const handleTranslate = async () => {
@@ -53,6 +56,7 @@ export default function LanguageTranslatorPage() {
 
     setIsTranslating(true);
     setTranslatedText("");
+    setAudioDataUri(null);
 
     try {
       const result = await translateText({ text: inputText, targetLanguage });
@@ -73,6 +77,36 @@ export default function LanguageTranslatorPage() {
     }
   };
 
+  const handleCopyToClipboard = () => {
+    if (translatedText) {
+      navigator.clipboard.writeText(translatedText);
+      toast({
+        title: "Copied!",
+        description: "Translated text has been copied to your clipboard.",
+      });
+    }
+  };
+
+  const handleListen = async () => {
+    if (!translatedText) return;
+
+    setIsListening(true);
+    setAudioDataUri(null);
+    try {
+      const result = await textToSpeech(translatedText);
+      setAudioDataUri(result.audioDataUri);
+    } catch (error) {
+      console.error("Text-to-speech failed:", error);
+      toast({
+        variant: "destructive",
+        title: "Speech Failed",
+        description: "Could not generate audio for the translated text.",
+      });
+    } finally {
+      setIsListening(false);
+    }
+  };
+
   return (
     <Card className="max-w-4xl mx-auto">
       <CardHeader>
@@ -90,12 +124,24 @@ export default function LanguageTranslatorPage() {
             className="h-48"
             disabled={isTranslating}
           />
-          <Textarea
-            value={translatedText}
-            readOnly
-            placeholder="Translation will appear here..."
-            className="h-48 bg-muted"
-          />
+          <div className="relative">
+            <Textarea
+              value={translatedText}
+              readOnly
+              placeholder="Translation will appear here..."
+              className="h-48 bg-muted pr-20"
+            />
+            {translatedText && (
+              <div className="absolute top-2 right-2 flex flex-col gap-2">
+                <Button onClick={handleCopyToClipboard} variant="ghost" size="icon" aria-label="Copy text">
+                  <Copy className="h-4 w-4" />
+                </Button>
+                <Button onClick={handleListen} variant="ghost" size="icon" disabled={isListening} aria-label="Listen to text">
+                  {isListening ? <Loader2 className="h-4 w-4 animate-spin" /> : <Volume2 className="h-4 w-4" />}
+                </Button>
+              </div>
+            )}
+          </div>
         </div>
 
         <div className="flex flex-col sm:flex-row items-center gap-4">
@@ -130,6 +176,13 @@ export default function LanguageTranslatorPage() {
             )}
           </Button>
         </div>
+        {audioDataUri && (
+          <div className="pt-2">
+             <audio controls autoPlay src={audioDataUri} className="w-full">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+        )}
       </CardContent>
     </Card>
   );
