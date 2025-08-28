@@ -42,7 +42,7 @@ const menuItems = [
   { href: "/color-picker", label: "Color Picker", icon: Palette },
   { href: "/language-translator", label: "Language Translator", icon: Languages },
   { href: "/quote-generator", label: "Quote Generator", icon: Quote },
-  { href: "/meme-creator", label: "Meme Creator", icon: Smile },
+  { href: "/joke-generator", label: "Joke Generator", icon: Smile },
   { href: "/tic-tac-toe", label: "Tic-Tac-Toe", icon: Gamepad2 },
 ];
 

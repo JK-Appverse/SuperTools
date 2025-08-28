@@ -120,9 +120,9 @@ const tools = [
     bgColor: "bg-rose-500/10",
   },
   {
-    href: "/meme-creator",
-    title: "Meme Creator",
-    description: "Create your own memes with AI-generated images.",
+    href: "/joke-generator",
+    title: "Joke Generator",
+    description: "Get a random AI-generated joke.",
     icon: Smile,
     color: "text-amber-500",
     bgColor: "bg-amber-500/10",
