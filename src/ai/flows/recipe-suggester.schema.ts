@@ -1,0 +1,22 @@
+
+/**
+ * @fileOverview Schema and types for the AI Chef recipe suggester flow.
+ */
+import { z } from 'genkit';
+
+export const RecipeSuggesterInputSchema = z.object({
+  ingredients: z.array(z.string()).describe('A list of available ingredients.'),
+});
+export type RecipeSuggesterInput = z.infer<typeof RecipeSuggesterInputSchema>;
+
+export const RecipeSchema = z.object({
+    name: z.string().describe("The name of the recipe."),
+    ingredients: z.array(z.string()).describe("A list of ingredients required for this recipe, taken from the user's provided list."),
+    instructions: z.string().describe("The step-by-step instructions to prepare the dish."),
+});
+export type Recipe = z.infer<typeof RecipeSchema>;
+
+export const RecipeSuggesterOutputSchema = z.object({
+  recipes: z.array(RecipeSchema).describe('A list of 1 to 2 suggested recipes.'),
+});
+export type RecipeSuggesterOutput = z.infer<typeof RecipeSuggesterOutputSchema>;

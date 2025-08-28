@@ -36,6 +36,7 @@ import {
   Star,
   BookText,
   Link2,
+  ChefHat,
 } from "lucide-react";
 import { suggestTool } from "@/ai/flows/tool-suggester";
 import { useToast } from "@/hooks/use-toast";
@@ -187,6 +188,14 @@ const tools = [
     icon: Link2,
     color: "text-violet-500",
     bgColor: "bg-violet-500/10",
+  },
+  {
+    href: "/recipe-suggester",
+    title: "AI Chef: Recipe Suggester",
+    description: "Get recipe ideas based on your ingredients.",
+    icon: ChefHat,
+    color: "text-orange-600",
+    bgColor: "bg-orange-600/10",
   },
 ];
 
