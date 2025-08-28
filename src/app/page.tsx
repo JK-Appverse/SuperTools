@@ -264,10 +264,10 @@ export default function DashboardPage() {
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-background/80" />
         <Input
           type="search"
-          placeholder="Search for a tool (e.g., 'password' or 'convert image')"
+          placeholder="Search for a tool"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full pl-12 py-6 text-base text-background placeholder:text-background/70 bg-gradient-to-r from-primary to-accent shadow-lg border-0 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-background/80"
+          className="w-full pl-12 py-6 text-base text-background placeholder:text-background/80 bg-gradient-to-r from-primary to-accent shadow-lg border-0 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-background/80"
         />
       </div>
 
