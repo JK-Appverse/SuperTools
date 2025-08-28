@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   Card,
   CardContent,
@@ -35,11 +35,6 @@ const Square = ({ value, onSquareClick, isWinning }: { value: SquareValue; onSqu
 export default function TicTacToePage() {
   const [squares, setSquares] = useState<SquareValue[]>(Array(9).fill(null));
   const [xIsNext, setXIsNext] = useState(true);
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   const winnerInfo = calculateWinner(squares);
   const winner = winnerInfo ? winnerInfo.winner : null;
@@ -68,8 +63,6 @@ export default function TicTacToePage() {
   } else {
     status = "Next player: " + (xIsNext ? "X" : "O");
   }
-
-  if (!isClient) return null;
 
   return (
     <Card className="max-w-md mx-auto">

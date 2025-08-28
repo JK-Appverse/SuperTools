@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { format } from "date-fns";
 import {
   Card,
@@ -13,14 +13,13 @@ import { Calendar } from "@/components/ui/calendar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Trash2, Plus } from "lucide-react";
-import { Skeleton } from "@/components/ui/skeleton";
 
 type Event = {
   id: string;
   text: string;
 };
 
-function CalendarClient() {
+export default function CalendarPage() {
   const [date, setDate] = useState<Date | undefined>(new Date());
   const [events, setEvents] = useState<Record<string, Event[]>>({});
   const [newEventText, setNewEventText] = useState("");
@@ -115,45 +114,4 @@ function CalendarClient() {
       </Card>
     </div>
   )
-}
-
-
-export default function CalendarPage() {
-  const [isClient, setIsClient] = useState(false)
-
-  useEffect(() => {
-    setIsClient(true)
-  }, [])
-  
-  return isClient ? <CalendarClient /> : (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-      <Card className="lg:col-span-2">
-        <CardHeader>
-          <CardTitle>Calendar</CardTitle>
-           <CardDescription>
-            Select a day to view or add events.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="flex justify-center p-6">
-            <Skeleton className="w-full h-[290px]"/>
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader>
-          <CardTitle>
-             <Skeleton className="w-48 h-6" />
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="flex gap-2 mb-4">
-            <Skeleton className="h-10 flex-grow" />
-            <Skeleton className="h-10 w-10" />
-          </div>
-          <div className="space-y-2 text-sm text-muted-foreground text-center pt-4">
-             <p>No events for this day.</p>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
-  );
 }
