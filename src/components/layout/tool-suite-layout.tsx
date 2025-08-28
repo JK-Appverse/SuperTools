@@ -12,7 +12,6 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import Navigation from "@/components/navigation";
-import { Skeleton } from "@/components/ui/skeleton";
 
 function MobileHeader() {
     const { isMobile } = useSidebar();
