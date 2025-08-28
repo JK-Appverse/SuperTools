@@ -22,6 +22,7 @@ import {
   Braces,
   Palette,
   AudioLines,
+  Languages,
 } from "lucide-react";
 
 const menuItems = [
@@ -36,6 +37,7 @@ const menuItems = [
   { href: "/json-formatter", label: "JSON Formatter", icon: Braces },
   { href: "/text-to-speech", label: "Text-to-Speech", icon: AudioLines },
   { href: "/color-picker", label: "Color Picker", icon: Palette },
+  { href: "/language-translator", label: "Language Translator", icon: Languages },
 ];
 
 export default function Navigation() {

@@ -15,8 +15,8 @@ import {
   KeyRound,
   Braces,
   Palette,
-  FileSignature,
   AudioLines,
+  Languages,
 } from "lucide-react";
 
 const tools = [
@@ -99,6 +99,14 @@ const tools = [
     icon: Palette,
     color: "text-cyan-500",
     bgColor: "bg-cyan-500/10",
+  },
+  {
+    href: "/language-translator",
+    title: "Language Translator",
+    description: "Translate text between different languages.",
+    icon: Languages,
+    color: "text-lime-500",
+    bgColor: "bg-lime-500/10",
   },
 ];
 
