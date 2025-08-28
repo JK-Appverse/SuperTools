@@ -24,11 +24,9 @@ export default function ToolSuiteLayout({ children }: { children: ReactNode }) {
             <FolderKanban className="h-6 w-6 text-primary" />
             <span>ToolSuite</span>
           </Link>
-          <SidebarTrigger asChild>
-            <button>
-              <Menu className="h-6 w-6" />
-              <span className="sr-only">Toggle Sidebar</span>
-            </button>
+          <SidebarTrigger>
+            <Menu className="h-6 w-6" />
+            <span className="sr-only">Toggle Sidebar</span>
           </SidebarTrigger>
         </header>
         <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
