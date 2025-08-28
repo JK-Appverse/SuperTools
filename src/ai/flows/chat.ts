@@ -33,14 +33,12 @@ export const chat = ai.defineFlow(
   }
 );
 
-export async function* streamChat(input: ChatInput) {
+export async function streamChat(input: ChatInput) {
   const { stream } = ai.generate({
     prompt: input.message,
     history: input.history,
     stream: true,
   });
 
-  for await (const chunk of stream) {
-    yield chunk.text;
-  }
+  return stream;
 }
