@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -24,17 +25,27 @@ export default function QrCodeGeneratorPage() {
           text
         )}`
       );
+    } else {
+      setQrCodeUrl("");
     }
   };
   
-  const handleDownload = () => {
+  const handleDownload = async () => {
     if(qrCodeUrl) {
+      try {
+        const response = await fetch(qrCodeUrl);
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
         const link = document.createElement('a');
-        link.href = qrCodeUrl;
-        link.download = `qrcode.png`;
+        link.href = url;
+        link.download = "qrcode.png";
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
+        window.URL.revokeObjectURL(url);
+      } catch (error) {
+        console.error("Failed to download QR code", error);
+      }
     }
   }
 
@@ -55,7 +66,7 @@ export default function QrCodeGeneratorPage() {
             onKeyDown={(e) => e.key === 'Enter' && generateQrCode()}
           />
           <Button onClick={generateQrCode}>
-            <QrCode className="mr-2" /> Generate
+            <QrCode className="mr-2 h-4 w-4" /> Generate
           </Button>
         </div>
 
@@ -69,7 +80,7 @@ export default function QrCodeGeneratorPage() {
               className="rounded-md border"
             />
             <Button onClick={handleDownload} variant="outline">
-                <Download className="mr-2" />
+                <Download className="mr-2 h-4 w-4" />
                 Download QR Code
             </Button>
           </div>
