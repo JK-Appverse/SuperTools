@@ -19,7 +19,7 @@ const quoteGeneratorFlow = ai.defineFlow(
     outputSchema: QuoteGeneratorOutputSchema,
   },
   async (input) => {
-    const prompt = `Generate a short, impactful quote about ${input.topic}. The quote should be original. Also, provide a fictional author name.`;
+    const prompt = `Generate a short, impactful quote about ${input.topic} in ${input.language || 'English'}. The quote should be original. Also, provide a fictional author name and a single emoji that represents the theme of the quote.`;
 
     const { output } = await ai.generate({
       prompt: prompt,
