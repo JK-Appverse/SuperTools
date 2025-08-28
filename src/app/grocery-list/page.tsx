@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
@@ -56,7 +55,7 @@ export default function GroceryListPage() {
   useEffect(() => {
     try {
       localStorage.setItem("groceryList", JSON.stringify(items));
-    } catch (error) {
+    } catch (error)      {
       console.error("Failed to save grocery items to localStorage", error);
     }
   }, [items]);
