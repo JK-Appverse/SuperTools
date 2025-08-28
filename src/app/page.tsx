@@ -21,6 +21,7 @@ import {
   Smile,
   Gamepad2,
   ShoppingCart,
+  BellRing,
 } from "lucide-react";
 
 const tools = [
@@ -143,6 +144,14 @@ const tools = [
     icon: ShoppingCart,
     color: "text-sky-500",
     bgColor: "bg-sky-500/10",
+  },
+  {
+    href: "/alarm",
+    title: "Alarm & Timer",
+    description: "Set alarms and run countdown timers.",
+    icon: BellRing,
+    color: "text-red-600",
+    bgColor: "bg-red-600/10",
   },
 ];
 
