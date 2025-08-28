@@ -344,12 +344,12 @@ export default function DashboardPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight text-foreground">
-          Welcome to ToolSuite
-        </h1>
-        <p className="text-muted-foreground">
-          Your all-in-one toolkit for everyday tasks.
+       <div className="text-center py-4">
+        <div className="text-4xl font-extrabold tracking-tight lg:text-5xl bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent animate-gradient">
+          20+ AI & Daily Use Tools
+        </div>
+        <p className="text-muted-foreground mt-2 text-lg">
+          Completely Free. Built for You.
         </p>
       </div>
 
