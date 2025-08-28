@@ -9,7 +9,7 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
-import { ChatInputSchema } from './chat.schema';
+import { ChatInput, ChatInputSchema } from './chat.schema';
 
 export const chat = ai.defineFlow(
   {
@@ -32,7 +32,7 @@ export const chat = ai.defineFlow(
   }
 );
 
-export async function* streamChat(input: z.infer<typeof ChatInputSchema>) {
+export async function* streamChat(input: ChatInput) {
   const { stream } = await ai.generate({
     prompt: input.message,
     history: input.history,
