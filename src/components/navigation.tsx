@@ -23,6 +23,9 @@ import {
   Palette,
   AudioLines,
   Languages,
+  Quote,
+  Smile,
+  Gamepad2,
 } from "lucide-react";
 
 const menuItems = [
@@ -38,6 +41,9 @@ const menuItems = [
   { href: "/text-to-speech", label: "Text-to-Speech", icon: AudioLines },
   { href: "/color-picker", label: "Color Picker", icon: Palette },
   { href: "/language-translator", label: "Language Translator", icon: Languages },
+  { href: "/quote-generator", label: "Quote Generator", icon: Quote },
+  { href: "/meme-creator", label: "Meme Creator", icon: Smile },
+  { href: "/tic-tac-toe", label: "Tic-Tac-Toe", icon: Gamepad2 },
 ];
 
 export default function Navigation() {

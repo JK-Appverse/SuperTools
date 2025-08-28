@@ -17,6 +17,9 @@ import {
   Palette,
   AudioLines,
   Languages,
+  Quote,
+  Smile,
+  Gamepad2,
 } from "lucide-react";
 
 const tools = [
@@ -107,6 +110,30 @@ const tools = [
     icon: Languages,
     color: "text-lime-500",
     bgColor: "bg-lime-500/10",
+  },
+   {
+    href: "/quote-generator",
+    title: "Quote Generator",
+    description: "Get inspired with random AI-generated quotes.",
+    icon: Quote,
+    color: "text-rose-500",
+    bgColor: "bg-rose-500/10",
+  },
+  {
+    href: "/meme-creator",
+    title: "Meme Creator",
+    description: "Create your own memes with AI-generated images.",
+    icon: Smile,
+    color: "text-amber-500",
+    bgColor: "bg-amber-500/10",
+  },
+  {
+    href: "/tic-tac-toe",
+    title: "Tic-Tac-Toe",
+    description: "Play a classic game of Tic-Tac-Toe.",
+    icon: Gamepad2,
+    color: "text-emerald-500",
+    bgColor: "bg-emerald-500/10",
   },
 ];
 
