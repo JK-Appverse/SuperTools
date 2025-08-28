@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
@@ -32,25 +33,27 @@ type GroceryItem = {
 
 type EditingItem = GroceryItem | null;
 
+const getInitialItems = (): GroceryItem[] => {
+  if (typeof window === 'undefined') {
+    return [];
+  }
+  try {
+    const savedItems = localStorage.getItem("groceryList");
+    return savedItems ? JSON.parse(savedItems) : [];
+  } catch (error) {
+    console.error("Failed to load grocery items from localStorage", error);
+    return [];
+  }
+};
+
 export default function GroceryListPage() {
-  const [items, setItems] = useState<GroceryItem[]>([]);
+  const [items, setItems] = useState<GroceryItem[]>(getInitialItems);
   const [newItemName, setNewItemName] = useState("");
   const [newItemPrice, setNewItemPrice] = useState("");
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [isSuggesting, setIsSuggesting] = useState(false);
   const [editingItem, setEditingItem] = useState<EditingItem>(null);
   const { toast } = useToast();
-
-  useEffect(() => {
-    try {
-      const savedItems = localStorage.getItem("groceryList");
-      if (savedItems) {
-        setItems(JSON.parse(savedItems));
-      }
-    } catch (error) {
-      console.error("Failed to load grocery items from localStorage", error);
-    }
-  }, []);
 
   useEffect(() => {
     try {
@@ -297,3 +300,5 @@ export default function GroceryListPage() {
     </div>
   );
 }
+
+    
