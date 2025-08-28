@@ -14,12 +14,13 @@ import { Loader2, Video, Wand2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { generateVideo } from '@/ai/flows/video-generator';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Terminal } from 'lucide-react';
+import { Terminal, AlertCircle } from 'lucide-react';
 
 export default function VideoGeneratorPage() {
   const [prompt, setPrompt] = useState('');
   const [videoDataUri, setVideoDataUri] = useState<string | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
 
   const handleGenerateVideo = async () => {
@@ -34,6 +35,7 @@ export default function VideoGeneratorPage() {
 
     setIsGenerating(true);
     setVideoDataUri(null);
+    setError(null);
 
     try {
       const result = await generateVideo({ prompt });
@@ -42,13 +44,18 @@ export default function VideoGeneratorPage() {
         title: 'Success!',
         description: 'Your video has been generated.',
       });
-    } catch (error) {
-      console.error('Video generation failed:', error);
+    } catch (e: any) {
+      console.error('Video generation failed:', e);
+      // Check for billing-related error message
+      if (e.message?.includes('billing')) {
+         setError('Video generation requires a Google Cloud Platform account with billing enabled.');
+      } else {
+         setError('An unexpected error occurred. This can happen due to high demand. Please try again later.');
+      }
       toast({
         variant: 'destructive',
         title: 'Generation Failed',
-        description:
-          'Something went wrong. This can happen due to high demand. Please try again later.',
+        description: error || 'An unexpected error occurred.',
       });
     } finally {
       setIsGenerating(false);
@@ -90,6 +97,16 @@ export default function VideoGeneratorPage() {
             )}
           </Button>
         </div>
+        
+        {error && (
+            <Alert variant="destructive">
+                <AlertCircle className="h-4 w-4" />
+                <AlertTitle>Error</AlertTitle>
+                <AlertDescription>
+                    {error}
+                </AlertDescription>
+            </Alert>
+        )}
 
         <div className="relative w-full aspect-video rounded-lg overflow-hidden border bg-muted flex items-center justify-center">
           {isGenerating ? (
@@ -116,9 +133,9 @@ export default function VideoGeneratorPage() {
         </div>
         <Alert>
             <Terminal className="h-4 w-4" />
-            <AlertTitle>Experimental Feature</AlertTitle>
+            <AlertTitle>Billing Required</AlertTitle>
             <AlertDescription>
-                Video generation is a resource-intensive task. If you encounter errors, please wait a few moments and try again.
+                The AI video generation model (Veo) is an advanced feature that requires a Google Cloud Platform account with billing enabled to use.
             </AlertDescription>
         </Alert>
       </CardContent>
