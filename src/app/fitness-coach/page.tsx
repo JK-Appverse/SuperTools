@@ -20,7 +20,8 @@ import {
 } from "@/components/ui/select";
 import { Loader2, Sparkles, Dumbbell } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { generateWorkoutPlan, FitnessCoachOutput } from "@/ai/flows/fitness-coach";
+import { generateWorkoutPlan } from "@/ai/flows/fitness-coach";
+import { FitnessCoachOutput } from "@/ai/flows/fitness-coach.schema";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 
