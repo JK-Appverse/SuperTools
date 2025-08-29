@@ -62,6 +62,7 @@ import {
   BrainCircuit,
   SpellCheck,
   BookOpen,
+  Flag,
 } from "lucide-react";
 import { suggestTool } from "@/ai/flows/tool-suggester";
 import { useToast } from "@/hooks/use-toast";
@@ -88,13 +89,13 @@ const tools: Tool[] = [
     bgColor: "bg-purple-500/10",
     category: "AI Tools",
   },
-    {
-    href: "/ai-story-generator",
-    title: "AI Story Generator",
-    description: "Generate creative stories from a simple prompt.",
-    icon: BookOpen,
-    color: "text-cyan-500",
-    bgColor: "bg-cyan-500/10",
+  {
+    href: "/goal-achiever",
+    title: "Goal Achiever",
+    description: "Let AI create a step-by-step plan for your goals.",
+    icon: Flag,
+    color: "text-blue-500",
+    bgColor: "bg-blue-500/10",
     category: "AI Tools",
   },
   {
@@ -652,3 +653,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    

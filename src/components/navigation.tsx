@@ -51,12 +51,12 @@ import {
   BrainCircuit,
   SpellCheck,
   BookOpen,
+  Flag,
 } from "lucide-react";
 
 const menuItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
   { href: "/ai-image-enhancer", label: "AI Image Enhancer", icon: Sparkles },
-  { href: "/ai-story-generator", label: "AI Story Generator", icon: BookOpen },
   { href: "/age-calculator", label: "Age Calculator", icon: CakeSlice },
   { href: "/alarm", label: "Alarm & Timer", icon: BellRing },
   { href: "/bmi-calculator", label: "BMI Calculator", icon: ScanSearch },
@@ -68,6 +68,7 @@ const menuItems = [
   { href: "/drawing-pad", label: "Drawing Pad", icon: Paintbrush },
   { href: "/expense-tracker", label: "Expense Tracker", icon: Wallet },
   { href: "/fitness-coach", label: "AI Fitness Coach", icon: HeartPulse },
+  { href: "/goal-achiever", label: "Goal Achiever", icon: Flag },
   { href: "/grocery-list", label: "AI Grocery List", icon: ShoppingCart },
   { href: "/guess-the-number", label: "Guess The Number", icon: Target },
   { href: "/image-optimizer", label: "Image Optimizer", icon: ImageIcon },
@@ -141,3 +142,5 @@ export default function Navigation() {
     </>
   );
 }
+
+    
