@@ -19,7 +19,7 @@ const EnhanceImageInputSchema = z.object({
   imageUri: z
     .string()
     .describe(
-      "The image to enhance, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
+      "The image to enhance, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'"
     ),
   isDocument: z.boolean().optional().describe('A flag to indicate if the image is a document, to apply specific enhancements like cropping.')
 });

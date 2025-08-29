@@ -38,7 +38,9 @@ import {
   Link2,
   ChefHat,
   PartyPopper,
-  ScanLine,
+  HeartPulse,
+  Wallet,
+  Scale,
 } from "lucide-react";
 import { suggestTool } from "@/ai/flows/tool-suggester";
 import { useToast } from "@/hooks/use-toast";
@@ -208,12 +210,28 @@ const tools = [
     bgColor: "bg-fuchsia-500/10",
   },
   {
-    href: "/doc-scanner",
-    title: "Doc Scanner",
-    description: "Scan and enhance documents with AI.",
-    icon: ScanLine,
-    color: "text-gray-600",
-    bgColor: "bg-gray-600/10",
+    href: "/fitness-coach",
+    title: "AI Fitness Coach",
+    description: "Get personalized workout plans from AI.",
+    icon: HeartPulse,
+    color: "text-red-500",
+    bgColor: "bg-red-500/10",
+  },
+  {
+    href: "/expense-tracker",
+    title: "Expense Tracker",
+    description: "Track your daily expenses and manage budget.",
+    icon: Wallet,
+    color: "text-green-500",
+    bgColor: "bg-green-500/10",
+  },
+  {
+    href: "/unit-converter",
+    title: "Unit Converter",
+    description: "Convert units for length, weight, and more.",
+    icon: Scale,
+    color: "text-blue-500",
+    bgColor: "bg-blue-500/10",
   },
 ];
 

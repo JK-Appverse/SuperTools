@@ -34,7 +34,9 @@ import {
   ChefHat,
   PartyPopper,
   Share2,
-  ScanLine,
+  HeartPulse,
+  Wallet,
+  Scale,
 } from "lucide-react";
 
 const menuItems = [
@@ -44,7 +46,6 @@ const menuItems = [
   { href: "/word-to-pdf", label: "Word to PDF", icon: FileText },
   { href: "/image-optimizer", label: "Image Optimizer", icon: ImageIcon },
   { href: "/ai-image-enhancer", label: "AI Image Enhancer", icon: Sparkles },
-  { href: "/doc-scanner", label: "Doc Scanner", icon: ScanLine },
   { href: "/qr-code-generator", label: "QR Code Generator", icon: QrCode },
   { href: "/password-generator", label: "Password Generator", icon: KeyRound },
   { href: "/json-formatter", label: "JSON Formatter", icon: Braces },
@@ -60,6 +61,9 @@ const menuItems = [
   { href: "/link-saver", label: "Link Saver", icon: Link2 },
   { href: "/recipe-suggester", label: "AI Chef", icon: ChefHat },
   { href: "/wish-enhancer", label: "Wish Enhancer", icon: PartyPopper },
+  { href: "/fitness-coach", label: "AI Fitness Coach", icon: HeartPulse },
+  { href: "/expense-tracker", label: "Expense Tracker", icon: Wallet },
+  { href: "/unit-converter", label: "Unit Converter", icon: Scale },
 ];
 
 export default function Navigation() {
