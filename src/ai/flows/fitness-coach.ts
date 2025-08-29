@@ -23,6 +23,7 @@ const fitnessCoachFlow = ai.defineFlow(
   async (input) => {
     const prompt = `
       You are an expert fitness coach. A user needs a personalized weekly workout plan.
+      The entire response MUST be in the following language: {{language}}.
       Their goal is: {{goal}}.
       Their fitness level is: {{fitnessLevel}}.
       They can work out {{daysPerWeek}} days per week.
@@ -31,8 +32,8 @@ const fitnessCoachFlow = ai.defineFlow(
       The plan should include a mix of strength training, cardio, and rest days, appropriate for their fitness level.
       For each workout day, provide a clear focus (e.g., "Upper Body", "Leg Day") and a list of 4-6 exercises with sets and reps.
       If days are less than 7, include "Rest Day" for the other days.
-      Ensure the response is structured according to the provided JSON schema.
-      Give the plan a motivational title and a brief description.
+      Ensure the response, including all text, is structured according to the provided JSON schema and is written in {{language}}.
+      Give the plan a motivational title and a brief description, also in {{language}}.
       For beginners, focus on compound movements and proper form.
       For intermediate/advanced, you can include more complex exercises and techniques.
     `;
@@ -43,6 +44,7 @@ const fitnessCoachFlow = ai.defineFlow(
         goal: input.goal,
         fitnessLevel: input.fitnessLevel,
         daysPerWeek: input.daysPerWeek.toString(),
+        language: input.language,
       },
       output: {
         schema: FitnessCoachOutputSchema,

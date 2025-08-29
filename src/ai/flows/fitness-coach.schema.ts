@@ -10,6 +10,7 @@ export const FitnessCoachInputSchema = z.object({
   goal: z.string().describe('The user\'s primary fitness goal (e.g., "weight_loss", "muscle_gain", "general_fitness").'),
   fitnessLevel: z.string().describe('The user\'s current fitness level (e.g., "beginner", "intermediate", "advanced").'),
   daysPerWeek: z.number().int().min(1).max(7).describe('The number of days the user can work out per week.'),
+  language: z.string().describe('The language for the workout plan (e.g., "English", "Hindi").'),
 });
 export type FitnessCoachInput = z.infer<typeof FitnessCoachInputSchema>;
 
