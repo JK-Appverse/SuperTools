@@ -113,6 +113,11 @@ export default function GroceryListPage() {
         setItems(items.map(i => i.id === itemId ? { ...i, checked: false, price: undefined } : i));
     }
   }
+  
+  const closePriceDialog = () => {
+    setItemToPrice(null);
+    setCurrentPrice('');
+  }
 
   const handleSavePrice = () => {
     if (!itemToPrice) return;
@@ -133,14 +138,13 @@ export default function GroceryListPage() {
     closePriceDialog();
   }
   
-  const closePriceDialog = () => {
-    if (itemToPrice && !items.find(i => i.id === itemToPrice.id)?.price) {
-        // If user closes dialog without saving a price, mark as checked but no price
-         setItems(items.map(i => i.id === itemToPrice.id ? { ...i, checked: true } : i));
-    }
-    setItemToPrice(null);
-    setCurrentPrice('');
+  const handleCancelPrice = () => {
+    if (!itemToPrice) return;
+    // Mark as checked, but don't set a price.
+    setItems(items.map(i => i.id === itemToPrice.id ? { ...i, checked: true, price: undefined } : i));
+    closePriceDialog();
   }
+
 
   const handleGetSuggestions = async () => {
     setIsSuggesting(true);
@@ -320,10 +324,11 @@ export default function GroceryListPage() {
                     onChange={(e) => setCurrentPrice(e.target.value)}
                     placeholder="Enter price..."
                     autoFocus
+                    onKeyDown={(e) => e.key === "Enter" && handleSavePrice()}
                 />
             </div>
             <AlertDialogFooter>
-                <AlertDialogCancel onClick={closePriceDialog}>No, Thanks</AlertDialogCancel>
+                <AlertDialogCancel onClick={handleCancelPrice}>No, Thanks</AlertDialogCancel>
                 <AlertDialogAction onClick={handleSavePrice}>Save Price</AlertDialogAction>
             </AlertDialogFooter>
         </AlertDialogContent>
