@@ -132,7 +132,7 @@ export default function DrawingPadPage() {
     while(pixelStack.length){
         const newPos = pixelStack.pop()!;
         const x = newPos[0];
-        const y = newPos[1];
+        let y = newPos[1];
 
         let pixelPos = (y * canvas.width + x) * 4;
         
@@ -276,4 +276,3 @@ export default function DrawingPadPage() {
     </Card>
   );
 }
-
