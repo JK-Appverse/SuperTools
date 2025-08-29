@@ -529,7 +529,7 @@ export default function DashboardPage() {
           />
         </div>
         <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-          <SelectTrigger className="w-full sm:w-64 mx-auto">
+          <SelectTrigger className="w-full sm:w-64 mx-auto text-white bg-gradient-to-r from-primary to-accent shadow-lg border-0 focus:ring-2 focus:ring-offset-2 focus:ring-white/80">
             <SelectValue placeholder="Filter by category" />
           </SelectTrigger>
           <SelectContent>
