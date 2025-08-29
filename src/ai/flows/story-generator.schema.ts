@@ -5,9 +5,7 @@
 import { z } from 'genkit';
 
 export const StoryGeneratorInputSchema = z.object({
-  prompt: z.string().describe('The user\'s prompt or starting idea for the story.'),
-  genre: z.string().describe('The genre of the story (e.g., "Fantasy", "Sci-Fi", "Mystery").'),
-  length: z.string().describe('The desired length of the story (e.g., "Short", "Medium", "Long").'),
+  prompt: z.string().describe("The user's word or starting idea for the story."),
   language: z.string().optional().describe('The language for the story (e.g., "English", "Hindi"). Defaults to English.'),
 });
 export type StoryGeneratorInput = z.infer<typeof StoryGeneratorInputSchema>;

@@ -11,7 +11,7 @@ import {
   CardFooter,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -24,24 +24,24 @@ import { useToast } from "@/hooks/use-toast";
 import { generateStory } from "@/ai/flows/story-generator";
 import { Label } from "@/components/ui/label";
 
-const genres = ["Fantasy", "Sci-Fi", "Mystery", "Adventure", "Humor", "Thriller"];
-const lengths = ["Short (2-3 paragraphs)", "Medium (4-6 paragraphs)", "Long (7+ paragraphs)"];
 const languages = ["English", "Hindi", "Spanish", "French"];
 
 export default function AiStoryGeneratorPage() {
-  const [prompt, setPrompt] = useState("A brave knight and a wise dragon on a quest to find a hidden treasure.");
-  const [genre, setGenre] = useState("Fantasy");
-  const [length, setLength] = useState("Short (2-3 paragraphs)");
-  const [language, setLanguage] = useState("English");
+  const [prompt, setPrompt] = useState("Chand");
+  const [language, setLanguage] = useState("Hindi");
   const [result, setResult] = useState<{title: string, story: string} | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const { toast } = useToast();
 
   const handleGenerate = async () => {
+    if (!prompt.trim()) {
+        toast({ variant: "destructive", title: "Input Required", description: "Please enter a word to generate a story." });
+        return;
+    }
     setIsGenerating(true);
     setResult(null);
     try {
-      const generatedResult = await generateStory({ prompt, genre, length, language });
+      const generatedResult = await generateStory({ prompt, language });
       setResult(generatedResult);
     } catch (error) {
       console.error("Story generation failed:", error);
@@ -63,34 +63,19 @@ export default function AiStoryGeneratorPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2"><BookOpen/> AI Story Generator</CardTitle>
           <CardDescription>
-            Craft unique stories from your ideas with the power of AI.
+            Enter a single word and select a language to generate a short story.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div>
-            <Label htmlFor="prompt">Your Story Idea</Label>
-            <Textarea
-              id="prompt"
-              value={prompt}
-              onChange={(e) => setPrompt(e.target.value)}
-              placeholder="e.g., A robot who discovers music for the first time."
-              className="h-24"
-            />
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
              <div>
-                <Label htmlFor="genre">Genre</Label>
-                <Select onValueChange={setGenre} defaultValue={genre}>
-                  <SelectTrigger id="genre"><SelectValue /></SelectTrigger>
-                  <SelectContent>{genres.map(g => <SelectItem key={g} value={g}>{g}</SelectItem>)}</SelectContent>
-                </Select>
-            </div>
-             <div>
-                <Label htmlFor="length">Length</Label>
-                <Select onValueChange={setLength} defaultValue={length}>
-                  <SelectTrigger id="length"><SelectValue /></SelectTrigger>
-                  <SelectContent>{lengths.map(l => <SelectItem key={l} value={l}>{l}</SelectItem>)}</SelectContent>
-                </Select>
+                <Label htmlFor="prompt">Enter a Word</Label>
+                <Input
+                  id="prompt"
+                  value={prompt}
+                  onChange={(e) => setPrompt(e.target.value)}
+                  placeholder="e.g., Robot, Jungle, Magic..."
+                />
             </div>
             <div>
                 <Label htmlFor="language">Language</Label>
