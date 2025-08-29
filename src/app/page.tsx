@@ -35,20 +35,38 @@ import {
   Heart,
   Star,
   BookText,
-  Link2,
+  Link as LinkIcon,
   ChefHat,
   PartyPopper,
   HeartPulse,
   Wallet,
   Scale,
+  BookOpen,
+  type LucideIcon,
+  Clock,
+  CaseSensitive,
+  ScanSearch,
+  Pilcrow,
+  FileAxis3d,
+  Birthday,
+  Link2,
+  Paintbrush,
 } from "lucide-react";
 import { suggestTool } from "@/ai/flows/tool-suggester";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
+interface Tool {
+  href: string;
+  title: string;
+  description: string;
+  icon: LucideIcon;
+  color: string;
+  bgColor: string;
+}
 
-const tools = [
+const tools: Tool[] = [
   {
     href: "/calculator",
     title: "Calculator",
@@ -137,7 +155,7 @@ const tools = [
     color: "text-lime-500",
     bgColor: "bg-lime-500/10",
   },
-   {
+  {
     href: "/quote-generator",
     title: "Quote Generator",
     description: "Get inspired with random AI-generated quotes.",
@@ -189,7 +207,7 @@ const tools = [
     href: "/link-saver",
     title: "Link Saver",
     description: "Save and organize your important links.",
-    icon: Link2,
+    icon: LinkIcon,
     color: "text-violet-500",
     bgColor: "bg-violet-500/10",
   },
@@ -232,6 +250,86 @@ const tools = [
     icon: Scale,
     color: "text-blue-500",
     bgColor: "bg-blue-500/10",
+  },
+  {
+    href: "/ai-story-generator",
+    title: "AI Story Generator",
+    description: "Generate short stories from a simple prompt.",
+    icon: BookOpen,
+    color: "text-yellow-600",
+    bgColor: "bg-yellow-600/10",
+  },
+  {
+    href: "/markdown-editor",
+    title: "Markdown Editor",
+    description: "Write and preview Markdown text in real-time.",
+    icon: FileAxis3d,
+    color: "text-gray-600",
+    bgColor: "bg-gray-600/10",
+  },
+  {
+    href: "/pomodoro-timer",
+    title: "Pomodoro Timer",
+    description: "Boost your focus with this classic timer.",
+    icon: Clock,
+    color: "text-red-500",
+    bgColor: "bg-red-500/10",
+  },
+  {
+    href: "/word-counter",
+    title: "Word Counter",
+    description: "Count words and characters in your text.",
+    icon: Pilcrow,
+    color: "text-indigo-500",
+    bgColor: "bg-indigo-500/10",
+  },
+  {
+    href: "/case-converter",
+    title: "Case Converter",
+    description: "Switch text between different letter cases.",
+    icon: CaseSensitive,
+    color: "text-green-600",
+    bgColor: "bg-green-600/10",
+  },
+  {
+    href: "/bmi-calculator",
+    title: "BMI Calculator",
+    description: "Calculate your Body Mass Index.",
+    icon: ScanSearch,
+    color: "text-blue-600",
+    bgColor: "bg-blue-600/10",
+  },
+  {
+    href: "/age-calculator",
+    title: "Age Calculator",
+    description: "Find out your exact age from your birth date.",
+    icon: Birthday,
+    color: "text-pink-500",
+    bgColor: "bg-pink-500/10",
+  },
+  {
+    href: "/url-shortener",
+    title: "URL Shortener",
+    description: "Shorten long web links (UI mockup).",
+    icon: Link2,
+    color: "text-cyan-500",
+    bgColor: "bg-cyan-500/10",
+  },
+  {
+    href: "/random-number-generator",
+    title: "Random Number Generator",
+    description: "Generate random numbers in a custom range.",
+    icon: Gamepad2,
+    color: "text-purple-500",
+    bgColor: "bg-purple-500/10",
+  },
+  {
+    href: "/drawing-pad",
+    title: "Drawing Pad",
+    description: "A simple canvas to sketch your ideas.",
+    icon: Paintbrush,
+    color: "text-orange-500",
+    bgColor: "bg-orange-500/10",
   },
 ];
 
@@ -373,7 +471,7 @@ export default function DashboardPage() {
     <div className="flex flex-col gap-8">
        <div className="text-center py-4">
         <div className="text-4xl font-extrabold tracking-tight lg:text-5xl bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent animate-gradient">
-          20+ AI & Daily Use Tools
+          30+ AI & Daily Use Tools
         </div>
         <p className="text-muted-foreground mt-2 text-lg">
           Completely Free. Built for You.
