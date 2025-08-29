@@ -38,6 +38,7 @@ import {
   Link2,
   ChefHat,
   PartyPopper,
+  ScanLine,
 } from "lucide-react";
 import { suggestTool } from "@/ai/flows/tool-suggester";
 import { useToast } from "@/hooks/use-toast";
@@ -205,6 +206,14 @@ const tools = [
     icon: PartyPopper,
     color: "text-fuchsia-500",
     bgColor: "bg-fuchsia-500/10",
+  },
+  {
+    href: "/doc-scanner",
+    title: "Doc Scanner",
+    description: "Scan and enhance documents with AI.",
+    icon: ScanLine,
+    color: "text-gray-600",
+    bgColor: "bg-gray-600/10",
   },
 ];
 
