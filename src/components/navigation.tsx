@@ -67,7 +67,7 @@ const menuItems = [
   { href: "/grocery-list", label: "AI Grocery List", icon: ShoppingCart },
   { href: "/alarm", label: "Alarm & Timer", icon: BellRing },
   { href: "/daily-diary", label: "Daily Diary", icon: BookText },
-  { href: "/link-saver", label: "Link Saver", icon: LinkIcon },
+  { href: "/link-saver", label: "Link Saver", icon: Link2 },
   { href: "/recipe-suggester", label: "AI Chef", icon: ChefHat },
   { href: "/wish-enhancer", label: "Wish Enhancer", icon: PartyPopper },
   { href: "/fitness-coach", label: "AI Fitness Coach", icon: HeartPulse },
@@ -80,8 +80,6 @@ const menuItems = [
   { href: "/case-converter", label: "Case Converter", icon: CaseSensitive },
   { href: "/bmi-calculator", label: "BMI Calculator", icon: ScanSearch },
   { href: "/age-calculator", label: "Age Calculator", icon: CakeSlice },
-  { href: "/url-shortener", label: "URL Shortener", icon: Link2 },
-  { href: "/random-number-generator", label: "Random Number Gen", icon: Gamepad2 },
   { href: "/drawing-pad", label: "Drawing Pad", icon: Paintbrush },
 ];
 
@@ -125,5 +123,3 @@ export default function Navigation() {
     </>
   );
 }
-
-    
