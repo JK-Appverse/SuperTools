@@ -13,6 +13,13 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
   Calculator,
   Calendar,
   FileText,
@@ -35,7 +42,7 @@ import {
   Heart,
   Star,
   BookText,
-  Link as LinkIcon,
+  Link2,
   ChefHat,
   PartyPopper,
   HeartPulse,
@@ -48,7 +55,6 @@ import {
   Pilcrow,
   FileAxis3d,
   CakeSlice,
-  Link2,
   Paintbrush,
   ListTodo,
 } from "lucide-react";
@@ -64,41 +70,10 @@ interface Tool {
   icon: LucideIcon;
   color: string;
   bgColor: string;
+  category: string;
 }
 
 const tools: Tool[] = [
-  {
-    href: "/calculator",
-    title: "Calculator",
-    description: "For all your basic arithmetic needs.",
-    icon: Calculator,
-    color: "text-blue-500",
-    bgColor: "bg-blue-500/10",
-  },
-  {
-    href: "/calendar",
-    title: "Calendar",
-    description: "Keep track of your schedule and events.",
-    icon: Calendar,
-    color: "text-red-500",
-    bgColor: "bg-red-500/10",
-  },
-  {
-    href: "/word-to-pdf",
-    title: "Word to PDF",
-    description: "Effortlessly convert Word documents to PDF.",
-    icon: FileText,
-    color: "text-green-500",
-    bgColor: "bg-green-500/10",
-  },
-  {
-    href: "/image-optimizer",
-    title: "Image Optimizer",
-    description: "Reduce image file sizes without losing quality.",
-    icon: ImageIcon,
-    color: "text-yellow-500",
-    bgColor: "bg-yellow-500/10",
-  },
   {
     href: "/ai-image-enhancer",
     title: "AI Image Enhancer",
@@ -106,78 +81,7 @@ const tools: Tool[] = [
     icon: Sparkles,
     color: "text-purple-500",
     bgColor: "bg-purple-500/10",
-  },
-  {
-    href: "/qr-code-generator",
-    title: "QR Code Generator",
-    description: "Create QR codes for URLs, text, and more.",
-    icon: QrCode,
-    color: "text-indigo-500",
-    bgColor: "bg-indigo-500/10",
-  },
-  {
-    href: "/password-generator",
-    title: "Password Generator",
-    description: "Generate strong, secure, and random passwords.",
-    icon: KeyRound,
-    color: "text-pink-500",
-    bgColor: "bg-pink-500/10",
-  },
-  {
-    href: "/json-formatter",
-    title: "JSON Formatter",
-    description: "Format and validate your JSON data.",
-    icon: Braces,
-    color: "text-orange-500",
-    bgColor: "bg-orange-500/10",
-  },
-  {
-    href: "/text-to-speech",
-    title: "Text-to-Speech",
-    description: "Convert written text into spoken audio.",
-    icon: AudioLines,
-    color: "text-teal-500",
-    bgColor: "bg-teal-500/10",
-  },
-  {
-    href: "/color-picker",
-    title: "Color Picker",
-    description: "Select and copy colors with ease.",
-    icon: Palette,
-    color: "text-cyan-500",
-    bgColor: "bg-cyan-500/10",
-  },
-  {
-    href: "/language-translator",
-    title: "Language Translator",
-    description: "Translate text between different languages.",
-    icon: Languages,
-    color: "text-lime-500",
-    bgColor: "bg-lime-500/10",
-  },
-  {
-    href: "/quote-generator",
-    title: "Quote Generator",
-    description: "Get inspired with random AI-generated quotes.",
-    icon: Quote,
-    color: "text-rose-500",
-    bgColor: "bg-rose-500/10",
-  },
-  {
-    href: "/joke-generator",
-    title: "Joke Generator",
-    description: "Get a random AI-generated joke.",
-    icon: Smile,
-    color: "text-amber-500",
-    bgColor: "bg-amber-500/10",
-  },
-  {
-    href: "/tic-tac-toe",
-    title: "Tic-Tac-Toe",
-    description: "Play a classic game of Tic-Tac-Toe.",
-    icon: Gamepad2,
-    color: "text-emerald-500",
-    bgColor: "bg-emerald-500/10",
+    category: "AI Tools",
   },
   {
     href: "/grocery-list",
@@ -186,30 +90,7 @@ const tools: Tool[] = [
     icon: ShoppingCart,
     color: "text-sky-500",
     bgColor: "bg-sky-500/10",
-  },
-  {
-    href: "/alarm",
-    title: "Alarm & Timer",
-    description: "Set alarms and run countdown timers.",
-    icon: BellRing,
-    color: "text-red-600",
-    bgColor: "bg-red-600/10",
-  },
-  {
-    href: "/daily-diary",
-    title: "Daily Diary",
-    description: "Keep a private journal of your thoughts.",
-    icon: BookText,
-    color: "text-stone-500",
-    bgColor: "bg-stone-500/10",
-  },
-  {
-    href: "/link-saver",
-    title: "Link Saver",
-    description: "Save and organize your important links.",
-    icon: Link2,
-    color: "text-violet-500",
-    bgColor: "bg-violet-500/10",
+    category: "AI Tools",
   },
   {
     href: "/recipe-suggester",
@@ -218,6 +99,7 @@ const tools: Tool[] = [
     icon: ChefHat,
     color: "text-orange-600",
     bgColor: "bg-orange-600/10",
+    category: "AI Tools",
   },
   {
     href: "/wish-enhancer",
@@ -226,6 +108,7 @@ const tools: Tool[] = [
     icon: PartyPopper,
     color: "text-fuchsia-500",
     bgColor: "bg-fuchsia-500/10",
+    category: "AI Tools",
   },
   {
     href: "/fitness-coach",
@@ -234,14 +117,34 @@ const tools: Tool[] = [
     icon: HeartPulse,
     color: "text-red-500",
     bgColor: "bg-red-500/10",
+    category: "AI Tools",
   },
   {
-    href: "/expense-tracker",
-    title: "Expense Tracker",
-    description: "Track your daily expenses and manage budget.",
-    icon: Wallet,
-    color: "text-green-500",
-    bgColor: "bg-green-500/10",
+    href: "/quote-generator",
+    title: "Quote Generator",
+    description: "Get inspired with random AI-generated quotes.",
+    icon: Quote,
+    color: "text-rose-500",
+    bgColor: "bg-rose-500/10",
+    category: "AI Tools",
+  },
+  {
+    href: "/joke-generator",
+    title: "Joke Generator",
+    description: "Get a random AI-generated joke.",
+    icon: Smile,
+    color: "text-amber-500",
+    bgColor: "bg-amber-500/10",
+    category: "AI Tools",
+  },
+  {
+    href: "/calculator",
+    title: "Calculator",
+    description: "For all your basic arithmetic needs.",
+    icon: Calculator,
+    color: "text-blue-500",
+    bgColor: "bg-blue-500/10",
+    category: "Calculators & Converters",
   },
   {
     href: "/unit-converter",
@@ -250,38 +153,7 @@ const tools: Tool[] = [
     icon: Scale,
     color: "text-blue-500",
     bgColor: "bg-blue-500/10",
-  },
-  {
-    href: "/markdown-editor",
-    title: "Markdown Editor",
-    description: "Write and preview Markdown text in real-time.",
-    icon: FileAxis3d,
-    color: "text-gray-600",
-    bgColor: "bg-gray-600/10",
-  },
-  {
-    href: "/pomodoro-timer",
-    title: "Pomodoro Timer",
-    description: "Boost your focus with this classic timer.",
-    icon: Clock,
-    color: "text-red-500",
-    bgColor: "bg-red-500/10",
-  },
-  {
-    href: "/word-counter",
-    title: "Word Counter",
-    description: "Count words and characters in your text.",
-    icon: Pilcrow,
-    color: "text-indigo-500",
-    bgColor: "bg-indigo-500/10",
-  },
-  {
-    href: "/case-converter",
-    title: "Case Converter",
-    description: "Switch text between different letter cases.",
-    icon: CaseSensitive,
-    color: "text-green-600",
-    bgColor: "bg-green-600/10",
+    category: "Calculators & Converters",
   },
   {
     href: "/bmi-calculator",
@@ -290,6 +162,7 @@ const tools: Tool[] = [
     icon: ScanSearch,
     color: "text-blue-600",
     bgColor: "bg-blue-600/10",
+    category: "Calculators & Converters",
   },
   {
     href: "/age-calculator",
@@ -298,6 +171,106 @@ const tools: Tool[] = [
     icon: CakeSlice,
     color: "text-pink-500",
     bgColor: "bg-pink-500/10",
+    category: "Calculators & Converters",
+  },
+  {
+    href: "/word-to-pdf",
+    title: "Word to PDF",
+    description: "Effortlessly convert Word documents to PDF.",
+    icon: FileText,
+    color: "text-green-500",
+    bgColor: "bg-green-500/10",
+    category: "File Tools",
+  },
+  {
+    href: "/image-optimizer",
+    title: "Image Optimizer",
+    description: "Reduce image file sizes without losing quality.",
+    icon: ImageIcon,
+    color: "text-yellow-500",
+    bgColor: "bg-yellow-500/10",
+    category: "File Tools",
+  },
+  {
+    href: "/qr-code-generator",
+    title: "QR Code Generator",
+    description: "Create QR codes for URLs, text, and more.",
+    icon: QrCode,
+    color: "text-indigo-500",
+    bgColor: "bg-indigo-500/10",
+    category: "Generators",
+  },
+  {
+    href: "/password-generator",
+    title: "Password Generator",
+    description: "Generate strong, secure, and random passwords.",
+    icon: KeyRound,
+    color: "text-pink-500",
+    bgColor: "bg-pink-500/10",
+    category: "Generators",
+  },
+  {
+    href: "/json-formatter",
+    title: "JSON Formatter",
+    description: "Format and validate your JSON data.",
+    icon: Braces,
+    color: "text-orange-500",
+    bgColor: "bg-orange-500/10",
+    category: "Developer Tools",
+  },
+  {
+    href: "/markdown-editor",
+    title: "Markdown Editor",
+    description: "Write and preview Markdown text in real-time.",
+    icon: FileAxis3d,
+    color: "text-gray-600",
+    bgColor: "bg-gray-600/10",
+    category: "Developer Tools",
+  },
+  {
+    href: "/text-to-speech",
+    title: "Text-to-Speech",
+    description: "Convert written text into spoken audio.",
+    icon: AudioLines,
+    color: "text-teal-500",
+    bgColor: "bg-teal-500/10",
+    category: "Content Tools",
+  },
+  {
+    href: "/color-picker",
+    title: "Color Picker",
+    description: "Select and copy colors with ease.",
+    icon: Palette,
+    color: "text-cyan-500",
+    bgColor: "bg-cyan-500/10",
+    category: "Content Tools",
+  },
+  {
+    href: "/language-translator",
+    title: "Language Translator",
+    description: "Translate text between different languages.",
+    icon: Languages,
+    color: "text-lime-500",
+    bgColor: "bg-lime-500/10",
+    category: "Content Tools",
+  },
+  {
+    href: "/word-counter",
+    title: "Word Counter",
+    description: "Count words and characters in your text.",
+    icon: Pilcrow,
+    color: "text-indigo-500",
+    bgColor: "bg-indigo-500/10",
+    category: "Content Tools",
+  },
+  {
+    href: "/case-converter",
+    title: "Case Converter",
+    description: "Switch text between different letter cases.",
+    icon: CaseSensitive,
+    color: "text-green-600",
+    bgColor: "bg-green-600/10",
+    category: "Content Tools",
   },
   {
     href: "/drawing-pad",
@@ -306,6 +279,61 @@ const tools: Tool[] = [
     icon: Paintbrush,
     color: "text-orange-500",
     bgColor: "bg-orange-500/10",
+    category: "Content Tools",
+  },
+  {
+    href: "/calendar",
+    title: "Calendar",
+    description: "Keep track of your schedule and events.",
+    icon: Calendar,
+    color: "text-red-500",
+    bgColor: "bg-red-500/10",
+    category: "Productivity",
+  },
+  {
+    href: "/alarm",
+    title: "Alarm & Timer",
+    description: "Set alarms and run countdown timers.",
+    icon: BellRing,
+    color: "text-red-600",
+    bgColor: "bg-red-600/10",
+    category: "Productivity",
+  },
+  {
+    href: "/daily-diary",
+    title: "Daily Diary",
+    description: "Keep a private journal of your thoughts.",
+    icon: BookText,
+    color: "text-stone-500",
+    bgColor: "bg-stone-500/10",
+    category: "Productivity",
+  },
+  {
+    href: "/link-saver",
+    title: "Link Saver",
+    description: "Save and organize your important links.",
+    icon: Link2,
+    color: "text-violet-500",
+    bgColor: "bg-violet-500/10",
+    category: "Productivity",
+  },
+  {
+    href: "/expense-tracker",
+    title: "Expense Tracker",
+    description: "Track your daily expenses and manage budget.",
+    icon: Wallet,
+    color: "text-green-500",
+    bgColor: "bg-green-500/10",
+    category: "Productivity",
+  },
+  {
+    href: "/pomodoro-timer",
+    title: "Pomodoro Timer",
+    description: "Boost your focus with this classic timer.",
+    icon: Clock,
+    color: "text-red-500",
+    bgColor: "bg-red-500/10",
+    category: "Productivity",
   },
   {
     href: "/to-do-list",
@@ -314,7 +342,22 @@ const tools: Tool[] = [
     icon: ListTodo,
     color: "text-green-500",
     bgColor: "bg-green-500/10",
+    category: "Productivity",
   },
+  {
+    href: "/tic-tac-toe",
+    title: "Tic-Tac-Toe",
+    description: "Play a classic game of Tic-Tac-Toe.",
+    icon: Gamepad2,
+    color: "text-emerald-500",
+    bgColor: "bg-emerald-500/10",
+    category: "Games",
+  },
+];
+
+const toolCategories = [
+  "All Categories",
+  ...Array.from(new Set(tools.map((tool) => tool.category))),
 ];
 
 const AiSuggestion = ({ query }: { query: string }) => {
@@ -390,6 +433,7 @@ const AiSuggestion = ({ query }: { query: string }) => {
 export default function DashboardPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [activeTab, setActiveTab] = useState("all");
+  const [selectedCategory, setSelectedCategory] = useState("All Categories");
   const [favorites, setFavorites] = useState<string[]>([]);
   const { toast } = useToast();
   
@@ -436,10 +480,20 @@ export default function DashboardPage() {
 
 
   const filteredTools = useMemo(() => {
-    let toolsToShow = activeTab === 'favorites' 
-        ? tools.filter(tool => favorites.includes(tool.href))
-        : tools;
+    let toolsToShow = tools;
 
+    if (activeTab === "favorites") {
+      toolsToShow = toolsToShow.filter((tool) =>
+        favorites.includes(tool.href)
+      );
+    }
+
+    if (selectedCategory !== "All Categories") {
+      toolsToShow = toolsToShow.filter(
+        (tool) => tool.category === selectedCategory
+      );
+    }
+    
     if (searchTerm) {
         return toolsToShow.filter(
           (tool) =>
@@ -447,9 +501,10 @@ export default function DashboardPage() {
             tool.description.toLowerCase().includes(searchTerm.toLowerCase())
         );
     }
+
     return toolsToShow;
 
-  }, [searchTerm, activeTab, favorites]);
+  }, [searchTerm, activeTab, favorites, selectedCategory]);
 
   return (
     <div className="flex flex-col gap-8">
@@ -462,15 +517,29 @@ export default function DashboardPage() {
         </p>
       </div>
 
-      <div className="relative">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-white/80" />
-        <Input
-          type="search"
-          placeholder="Search for a tool"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full pl-12 py-6 text-base text-white placeholder:text-white/80 bg-gradient-to-r from-primary to-accent shadow-lg border-0 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-white/80"
-        />
+      <div className="space-y-4">
+        <div className="relative">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-white/80" />
+          <Input
+            type="search"
+            placeholder="Search for a tool"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="w-full pl-12 py-6 text-base text-white placeholder:text-white/80 bg-gradient-to-r from-primary to-accent shadow-lg border-0 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-white/80"
+          />
+        </div>
+        <Select value={selectedCategory} onValueChange={setSelectedCategory}>
+          <SelectTrigger className="w-full sm:w-64 mx-auto">
+            <SelectValue placeholder="Filter by category" />
+          </SelectTrigger>
+          <SelectContent>
+            {toolCategories.map((category) => (
+              <SelectItem key={category} value={category}>
+                {category}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
       
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
@@ -521,8 +590,10 @@ export default function DashboardPage() {
         searchTerm ? <AiSuggestion query={searchTerm} /> : (
             <Card className="text-center py-12">
                 <CardHeader>
-                    <CardTitle>No Favorites Yet!</CardTitle>
-                    <CardDescription>Click the heart icon on any tool to add it to your favorites.</CardDescription>
+                    <CardTitle>No Tools Found</CardTitle>
+                    <CardDescription>
+                      {activeTab === 'favorites' ? "You haven't added any favorites yet." : `No tools found in the "${selectedCategory}" category.`}
+                    </CardDescription>
                 </CardHeader>
             </Card>
         )
