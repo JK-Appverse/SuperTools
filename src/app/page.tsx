@@ -61,8 +61,7 @@ import {
   Target,
   BrainCircuit,
   SpellCheck,
-  BookOpen,
-  Flag,
+  BookCopy,
 } from "lucide-react";
 import { suggestTool } from "@/ai/flows/tool-suggester";
 import { useToast } from "@/hooks/use-toast";
@@ -90,12 +89,12 @@ const tools: Tool[] = [
     category: "AI Tools",
   },
   {
-    href: "/goal-achiever",
-    title: "Goal Achiever",
-    description: "Let AI create a step-by-step plan for your goals.",
-    icon: Flag,
-    color: "text-blue-500",
-    bgColor: "bg-blue-500/10",
+    href: "/homework-helper",
+    title: "Homework Helper",
+    description: "Get answers to questions by photo or text.",
+    icon: BookCopy,
+    color: "text-indigo-500",
+    bgColor: "bg-indigo-500/10",
     category: "AI Tools",
   },
   {

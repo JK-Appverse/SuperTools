@@ -50,8 +50,7 @@ import {
   Target,
   BrainCircuit,
   SpellCheck,
-  BookOpen,
-  Flag,
+  BookCopy,
 } from "lucide-react";
 
 const menuItems = [
@@ -68,7 +67,7 @@ const menuItems = [
   { href: "/drawing-pad", label: "Drawing Pad", icon: Paintbrush },
   { href: "/expense-tracker", label: "Expense Tracker", icon: Wallet },
   { href: "/fitness-coach", label: "AI Fitness Coach", icon: HeartPulse },
-  { href: "/goal-achiever", label: "Goal Achiever", icon: Flag },
+  { href: "/homework-helper", label: "Homework Helper", icon: BookCopy },
   { href: "/grocery-list", label: "AI Grocery List", icon: ShoppingCart },
   { href: "/guess-the-number", label: "Guess The Number", icon: Target },
   { href: "/image-optimizer", label: "Image Optimizer", icon: ImageIcon },

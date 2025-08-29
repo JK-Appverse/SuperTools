@@ -12,7 +12,7 @@ import '@/ai/flows/tool-suggester.ts';
 import '@/ai/flows/recipe-suggester.ts';
 import '@/ai/flows/wish-enhancer.ts';
 import '@/ai/flows/fitness-coach.ts';
-import '@/ai/flows/goal-achiever.ts';
+import '@/ai/flows/homework-helper.ts';
     
 
     
