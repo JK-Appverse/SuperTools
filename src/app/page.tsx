@@ -48,7 +48,7 @@ import {
   ScanSearch,
   Pilcrow,
   FileAxis3d,
-  Birthday,
+  CakeSlice,
   Link2,
   Paintbrush,
 } from "lucide-react";
@@ -303,7 +303,7 @@ const tools: Tool[] = [
     href: "/age-calculator",
     title: "Age Calculator",
     description: "Find out your exact age from your birth date.",
-    icon: Birthday,
+    icon: CakeSlice,
     color: "text-pink-500",
     bgColor: "bg-pink-500/10",
   },

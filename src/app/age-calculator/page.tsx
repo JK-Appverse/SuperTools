@@ -12,7 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Birthday } from "lucide-react";
+import { CakeSlice } from "lucide-react";
 import { differenceInYears, differenceInMonths, differenceInDays } from 'date-fns';
 
 export default function AgeCalculatorPage() {
@@ -48,7 +48,7 @@ export default function AgeCalculatorPage() {
   return (
     <Card className="max-w-2xl mx-auto">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2"><Birthday/> Age Calculator</CardTitle>
+        <CardTitle className="flex items-center gap-2"><CakeSlice/> Age Calculator</CardTitle>
         <CardDescription>
           Enter your date of birth to calculate your exact age.
         </CardDescription>

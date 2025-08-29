@@ -43,7 +43,7 @@ import {
   Pilcrow,
   CaseSensitive,
   ScanSearch,
-  Birthday,
+  CakeSlice,
   Link2,
   Paintbrush,
 } from "lucide-react";
@@ -79,7 +79,7 @@ const menuItems = [
   { href: "/word-counter", label: "Word Counter", icon: Pilcrow },
   { href: "/case-converter", label: "Case Converter", icon: CaseSensitive },
   { href: "/bmi-calculator", label: "BMI Calculator", icon: ScanSearch },
-  { href: "/age-calculator", label: "Age Calculator", icon: Birthday },
+  { href: "/age-calculator", label: "Age Calculator", icon: CakeSlice },
   { href: "/url-shortener", label: "URL Shortener", icon: Link2 },
   { href: "/random-number-generator", label: "Random Number Gen", icon: Gamepad2 },
   { href: "/drawing-pad", label: "Drawing Pad", icon: Paintbrush },
