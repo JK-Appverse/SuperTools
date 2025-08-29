@@ -18,7 +18,7 @@ import {
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Trash2, Bell, TimerIcon, Play, Pause, RefreshCw, Upload } from "lucide-react";
+import { Trash2, Bell, TimerIcon, Play, Pause, RefreshCw, Upload, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 
@@ -44,6 +44,7 @@ export default function AlarmPage() {
   const [timerDuration, setTimerDuration] = useState(300);
   const [timerRemaining, setTimerRemaining] = useState(300);
   const [isTimerActive, setIsTimerActive] = useState(false);
+  const [isClient, setIsClient] = useState(false);
 
   const timerIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -51,6 +52,7 @@ export default function AlarmPage() {
   const { toast } = useToast();
 
   useEffect(() => {
+    setIsClient(true);
     try {
       const savedAlarms = localStorage.getItem("alarms");
       if (savedAlarms) {
@@ -67,6 +69,7 @@ export default function AlarmPage() {
   }, []);
 
   useEffect(() => {
+    if (!isClient) return;
     try {
       // Don't save blob URLs in localStorage
       const savableAlarms = alarms.map(({ sound, ...rest }) => rest);
@@ -74,7 +77,7 @@ export default function AlarmPage() {
     } catch (error) {
       console.error("Failed to save alarms to localStorage", error);
     }
-  }, [alarms]);
+  }, [alarms, isClient]);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -200,6 +203,14 @@ export default function AlarmPage() {
     return `${hours.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
   };
 
+  if (!isClient) {
+    return (
+        <Card className="max-w-2xl mx-auto flex items-center justify-center p-12">
+             <Loader2 className="w-12 h-12 animate-spin text-primary" />
+        </Card>
+    )
+  }
+
   return (
     <Card className="max-w-2xl mx-auto">
       <CardHeader>
@@ -317,3 +328,5 @@ export default function AlarmPage() {
     </Card>
   );
 }
+
+    
