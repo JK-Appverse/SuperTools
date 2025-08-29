@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { Scale, ArrowRightLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const conversionConfig = {
   Length: {
