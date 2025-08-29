@@ -23,36 +23,40 @@ const homeworkHelperFlow = ai.defineFlow(
     if (!input.questionText && !input.imageDataUri) {
       throw new Error('Either a question text or an image URI must be provided.');
     }
+    
+    // Constructing the full prompt string manually.
+    let fullPrompt = `
+You are an expert tutor and problem solver. A student needs help with a question.
+Your task is to provide a clear, concise answer and a detailed, step-by-step explanation for the given question.
+The final response MUST be in the following language: ${input.language}.
 
-    const prompt = `
-      You are an expert tutor and problem solver. A student needs help with a question.
-      Your task is to provide a clear, concise answer and a detailed, step-by-step explanation for the given question.
-      The final response MUST be in the following language: {{language}}.
+The user's question is provided below, either as text, an image, or both.
+`;
+    
+    if (input.questionText) {
+        fullPrompt += `\nQuestion from text:\n"${input.questionText}"`;
+    }
 
-      The user's question is provided below, either as text, an image, or both.
-      
-      {{#if questionText}}
-      Question from text:
-      "{{questionText}}"
-      {{/if}}
+    // Note: The media part will be added separately in the generate call.
+    if (input.imageDataUri) {
+        fullPrompt += `\nQuestion from image is attached.`;
+    }
+    
+    fullPrompt += `
+First, provide the direct answer. Then, provide a detailed explanation of how to get that answer.
+Ensure your entire response (both answer and explanation) is in ${input.language}.
+Structure the response according to the provided JSON schema.
+`;
 
-      {{#if imageDataUri}}
-      Question from image:
-      {{media url=imageDataUri}}
-      {{/if}}
-
-      First, provide the direct answer. Then, provide a detailed explanation of how to get that answer.
-      Ensure your entire response (both answer and explanation) is in {{language}}.
-      Structure the response according to the provided JSON schema.
-    `;
+    // Build the prompt parts for the generate call
+    const promptParts = [];
+    promptParts.push({ text: fullPrompt });
+    if(input.imageDataUri) {
+      promptParts.push({ media: { url: input.imageDataUri } });
+    }
 
     const { output } = await ai.generate({
-      prompt: prompt,
-      input: {
-        questionText: input.questionText,
-        imageDataUri: input.imageDataUri,
-        language: input.language,
-      },
+      prompt: promptParts,
       output: {
         schema: HomeworkHelperOutputSchema,
       },
