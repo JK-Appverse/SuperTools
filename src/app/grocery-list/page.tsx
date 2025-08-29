@@ -9,17 +9,26 @@ import {
   CardTitle,
   CardDescription,
 } from "@/components/ui/card";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
 import {
   Trash2,
   Plus,
   Wand2,
   Loader2,
   ShoppingCart,
-  Pencil,
-  Check,
-  X,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { suggestGroceryItems } from "@/ai/flows/grocery-suggester";
@@ -28,10 +37,9 @@ import { cn } from "@/lib/utils";
 type GroceryItem = {
   id: string;
   name: string;
-  price: number;
+  checked: boolean;
+  price?: number;
 };
-
-type EditingItem = GroceryItem | null;
 
 const getInitialItems = (): GroceryItem[] => {
   if (typeof window === 'undefined') {
@@ -49,10 +57,10 @@ const getInitialItems = (): GroceryItem[] => {
 export default function GroceryListPage() {
   const [items, setItems] = useState<GroceryItem[]>(getInitialItems);
   const [newItemName, setNewItemName] = useState("");
-  const [newItemPrice, setNewItemPrice] = useState("");
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [isSuggesting, setIsSuggesting] = useState(false);
-  const [editingItem, setEditingItem] = useState<EditingItem>(null);
+  const [itemToPrice, setItemToPrice] = useState<GroceryItem | null>(null);
+  const [currentPrice, setCurrentPrice] = useState('');
   const { toast } = useToast();
 
   useEffect(() => {
@@ -64,57 +72,75 @@ export default function GroceryListPage() {
   }, [items]);
 
   const totalCost = useMemo(() => {
-    return items.reduce((total, item) => total + item.price, 0);
+    return items.reduce((total, item) => total + (item.price || 0), 0);
   }, [items]);
 
   const handleAddItem = () => {
-    const price = parseFloat(newItemPrice);
-    if (newItemName.trim() && !isNaN(price) && price >= 0) {
+    if (newItemName.trim()) {
       const newItem: GroceryItem = {
         id: crypto.randomUUID(),
         name: newItemName.trim(),
-        price: price,
+        checked: false,
       };
       setItems((prev) => [...prev, newItem]);
       setNewItemName("");
-      setNewItemPrice("");
     } else {
       toast({
         variant: "destructive",
         title: "Invalid Item",
-        description: "Please enter a valid name and price.",
+        description: "Please enter a valid name.",
       });
     }
   };
 
   const handleDeleteItem = (id: string) => {
     setItems((prev) => prev.filter((item) => item.id !== id));
+    toast({
+        title: "Item Removed",
+        description: "The item has been removed from your list."
+    })
   };
   
-  const handleEditItem = (item: GroceryItem) => {
-    setEditingItem({ ...item });
-  };
+  const handleCheckChange = (itemId: string, isChecked: boolean) => {
+    const item = items.find(i => i.id === itemId);
+    if (!item) return;
 
-  const handleUpdateItem = () => {
-    if (!editingItem) return;
-    
-    const price = typeof editingItem.price === 'string' ? parseFloat(editingItem.price) : editingItem.price;
-
-    if (editingItem.name.trim() && !isNaN(price) && price >= 0) {
-      setItems(items.map(item => item.id === editingItem.id ? { ...editingItem, price } : item));
-      setEditingItem(null);
-      toast({
-        title: "Item Updated",
-        description: "Your grocery item has been updated.",
-      });
+    if (isChecked) {
+        // Open the price dialog
+        setItemToPrice(item);
     } else {
-       toast({
-        variant: "destructive",
-        title: "Invalid Update",
-        description: "Please enter a valid name and price.",
-      });
+        // Un-check the item and remove its price
+        setItems(items.map(i => i.id === itemId ? { ...i, checked: false, price: undefined } : i));
     }
-  };
+  }
+
+  const handleSavePrice = () => {
+    if (!itemToPrice) return;
+    
+    const price = parseFloat(currentPrice);
+    if (isNaN(price) || price < 0) {
+        toast({ variant: "destructive", title: "Invalid Price", description: "Please enter a valid price."});
+        return;
+    }
+    
+    setItems(items.map(i => i.id === itemToPrice.id ? { ...i, checked: true, price: price } : i));
+    
+    toast({
+        title: "Price Saved!",
+        description: `Price for ${itemToPrice.name} has been saved.`,
+    });
+    
+    closePriceDialog();
+  }
+  
+  const closePriceDialog = () => {
+    if (itemToPrice && !items.find(i => i.id === itemToPrice.id)?.price) {
+        // If user closes dialog without saving a price, mark as checked but no price
+         setItems(items.map(i => i.id === itemToPrice.id ? { ...i, checked: true } : i));
+    }
+    setItemToPrice(null);
+    setCurrentPrice('');
+  }
 
   const handleGetSuggestions = async () => {
     setIsSuggesting(true);
@@ -146,17 +172,14 @@ export default function GroceryListPage() {
     const newItem: GroceryItem = {
       id: crypto.randomUUID(),
       name: name,
-      price: 0,
+      checked: false,
     };
     setItems(prev => [...prev, newItem]);
     setSuggestions(prev => prev.filter(s => s !== name));
-    toast({
-        title: "Item Added!",
-        description: `${name} has been added to your list. You can edit its price.`,
-    });
   }
 
   return (
+    <>
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
       <div className="lg:col-span-2 space-y-8">
         <Card>
@@ -165,27 +188,20 @@ export default function GroceryListPage() {
               <ShoppingCart className="w-6 h-6" /> My Grocery List
             </CardTitle>
             <CardDescription>
-              Add, edit, and manage your shopping items. Your list is saved automatically.
+              Add items, check them off, and track your total cost.
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="flex flex-col sm:flex-row gap-2 mb-4">
+            <div className="flex gap-2 mb-4">
               <Input
                 value={newItemName}
                 onChange={(e) => setNewItemName(e.target.value)}
                 placeholder="Item name (e.g., Milk)"
-              />
-              <Input
-                type="number"
-                value={newItemPrice}
-                onChange={(e) => setNewItemPrice(e.target.value)}
-                placeholder="Price"
-                className="w-full sm:w-24"
                 onKeyDown={(e) => e.key === "Enter" && handleAddItem()}
               />
-              <Button onClick={handleAddItem} className="w-full sm:w-auto" aria-label="Add item">
-                <Plus className="h-4 w-4 sm:mr-2" />
-                <span className="hidden sm:inline">Add Item</span>
+              <Button onClick={handleAddItem} className="w-auto" aria-label="Add item">
+                <Plus className="mr-2 h-4 w-4" />
+                <span>Add Item</span>
               </Button>
             </div>
             <div className="space-y-2 max-h-96 overflow-y-auto pr-2">
@@ -193,44 +209,34 @@ export default function GroceryListPage() {
                 items.map((item) => (
                   <div
                     key={item.id}
-                    className="flex items-center justify-between p-3 bg-muted rounded-md"
+                    className="flex items-center justify-between p-2 bg-muted rounded-md"
                   >
-                    {editingItem && editingItem.id === item.id ? (
-                      <>
-                        <Input
-                           value={editingItem.name}
-                           onChange={(e) => setEditingItem({...editingItem, name: e.target.value})}
-                           className="h-8 flex-grow"
+                    <div className="flex items-center gap-3">
+                        <Checkbox 
+                            id={`item-${item.id}`}
+                            checked={item.checked} 
+                            onCheckedChange={(checked) => handleCheckChange(item.id, !!checked)}
                         />
-                        <Input
-                           type="number"
-                           value={editingItem.price}
-                           onChange={(e) => setEditingItem({...editingItem, price: parseFloat(e.target.value) || 0})}
-                           className="h-8 w-20 mx-2"
-                        />
-                        <Button onClick={handleUpdateItem} size="icon" className="h-8 w-8 mr-1">
-                          <Check className="h-4 w-4" />
-                        </Button>
-                        <Button onClick={() => setEditingItem(null)} variant="ghost" size="icon" className="h-8 w-8">
-                          <X className="h-4 w-4" />
-                        </Button>
-                      </>
-                    ) : (
-                      <>
-                        <p className="font-medium">{item.name}</p>
-                        <div className="flex items-center gap-2 sm:gap-4">
-                          <p className="text-sm text-foreground font-semibold w-16 text-right">
+                        <Label 
+                          htmlFor={`item-${item.id}`}
+                          className={cn(
+                            "font-medium cursor-pointer",
+                             item.checked && "line-through text-muted-foreground"
+                          )}
+                        >
+                            {item.name}
+                        </Label>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {item.price !== undefined && (
+                        <p className="text-sm text-foreground font-semibold w-16 text-right">
                             ${item.price.toFixed(2)}
-                          </p>
-                          <Button variant="ghost" size="icon" onClick={() => handleEditItem(item)} aria-label="Edit item">
-                              <Pencil className="h-4 w-4 text-blue-500"/>
-                          </Button>
-                          <Button variant="ghost" size="icon" onClick={() => handleDeleteItem(item.id)} aria-label="Delete item">
-                            <Trash2 className="h-4 w-4 text-destructive" />
-                          </Button>
-                        </div>
-                      </>
-                    )}
+                        </p>
+                      )}
+                      <Button variant="ghost" size="icon" onClick={() => handleDeleteItem(item.id)} aria-label="Delete item">
+                        <Trash2 className="h-4 w-4 text-destructive" />
+                      </Button>
+                    </div>
                   </div>
                 ))
               ) : (
@@ -298,5 +304,32 @@ export default function GroceryListPage() {
         </CardContent>
       </Card>
     </div>
+
+    <AlertDialog open={!!itemToPrice} onOpenChange={(open) => !open && closePriceDialog()}>
+        <AlertDialogContent>
+            <AlertDialogHeader>
+                <AlertDialogTitle>Enter Price for "{itemToPrice?.name}"</AlertDialogTitle>
+                <AlertDialogDescription>
+                    You've checked this item. Enter its price to add it to the total cost.
+                </AlertDialogDescription>
+            </AlertDialogHeader>
+            <div className="py-2">
+                <Input 
+                    type="number"
+                    value={currentPrice}
+                    onChange={(e) => setCurrentPrice(e.target.value)}
+                    placeholder="Enter price..."
+                    autoFocus
+                />
+            </div>
+            <AlertDialogFooter>
+                <AlertDialogCancel onClick={closePriceDialog}>No, Thanks</AlertDialogCancel>
+                <AlertDialogAction onClick={handleSavePrice}>Save Price</AlertDialogAction>
+            </AlertDialogFooter>
+        </AlertDialogContent>
+    </AlertDialog>
+    </>
   );
 }
+
+    
