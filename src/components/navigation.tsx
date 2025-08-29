@@ -37,7 +37,6 @@ import {
   HeartPulse,
   Wallet,
   Scale,
-  BookOpen,
   FileAxis3d,
   Clock,
   Pilcrow,
@@ -46,6 +45,7 @@ import {
   CakeSlice,
   Link2,
   Paintbrush,
+  ListTodo,
 } from "lucide-react";
 
 const menuItems = [
@@ -73,7 +73,7 @@ const menuItems = [
   { href: "/fitness-coach", label: "AI Fitness Coach", icon: HeartPulse },
   { href: "/expense-tracker", label: "Expense Tracker", icon: Wallet },
   { href: "/unit-converter", label: "Unit Converter", icon: Scale },
-  { href: "/ai-story-generator", label: "AI Story Generator", icon: BookOpen },
+  { href: "/to-do-list", label: "To-Do List", icon: ListTodo },
   { href: "/markdown-editor", label: "Markdown Editor", icon: FileAxis3d },
   { href: "/pomodoro-timer", label: "Pomodoro Timer", icon: Clock },
   { href: "/word-counter", label: "Word Counter", icon: Pilcrow },
@@ -125,3 +125,5 @@ export default function Navigation() {
     </>
   );
 }
+
+    

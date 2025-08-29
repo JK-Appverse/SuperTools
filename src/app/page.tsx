@@ -41,7 +41,6 @@ import {
   HeartPulse,
   Wallet,
   Scale,
-  BookOpen,
   type LucideIcon,
   Clock,
   CaseSensitive,
@@ -51,6 +50,7 @@ import {
   CakeSlice,
   Link2,
   Paintbrush,
+  ListTodo,
 } from "lucide-react";
 import { suggestTool } from "@/ai/flows/tool-suggester";
 import { useToast } from "@/hooks/use-toast";
@@ -252,14 +252,6 @@ const tools: Tool[] = [
     bgColor: "bg-blue-500/10",
   },
   {
-    href: "/ai-story-generator",
-    title: "AI Story Generator",
-    description: "Generate short stories from a simple prompt.",
-    icon: BookOpen,
-    color: "text-yellow-600",
-    bgColor: "bg-yellow-600/10",
-  },
-  {
     href: "/markdown-editor",
     title: "Markdown Editor",
     description: "Write and preview Markdown text in real-time.",
@@ -330,6 +322,14 @@ const tools: Tool[] = [
     icon: Paintbrush,
     color: "text-orange-500",
     bgColor: "bg-orange-500/10",
+  },
+  {
+    href: "/to-do-list",
+    title: "To-Do List",
+    description: "Organize your tasks and stay productive.",
+    icon: ListTodo,
+    color: "text-green-500",
+    bgColor: "bg-green-500/10",
   },
 ];
 
@@ -546,3 +546,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    
