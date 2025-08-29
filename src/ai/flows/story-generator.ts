@@ -21,13 +21,13 @@ const storyGeneratorFlow = ai.defineFlow(
   },
   async (input) => {
     const prompt = `
-      You are a master storyteller. A user wants a story.
+      You are a master storyteller. A user wants a story in {{language}}.
       Their prompt is: "{{prompt}}".
       The genre is: {{genre}}.
       The desired length is: {{length}}.
 
-      Write a captivating story based on these details. The story should have a clear beginning, middle, and end.
-      Give it an interesting title.
+      Write a captivating story in the requested language. The story should have a clear beginning, middle, and end.
+      Give it an interesting title in the same language.
       Ensure the response is structured according to the provided JSON schema.
     `;
 
@@ -37,6 +37,7 @@ const storyGeneratorFlow = ai.defineFlow(
         prompt: input.prompt,
         genre: input.genre,
         length: input.length,
+        language: input.language || 'English',
       },
       output: {
         schema: StoryGeneratorOutputSchema,

@@ -26,11 +26,13 @@ import { Label } from "@/components/ui/label";
 
 const genres = ["Fantasy", "Sci-Fi", "Mystery", "Adventure", "Humor", "Thriller"];
 const lengths = ["Short (2-3 paragraphs)", "Medium (4-6 paragraphs)", "Long (7+ paragraphs)"];
+const languages = ["English", "Hindi", "Spanish", "French"];
 
 export default function AiStoryGeneratorPage() {
   const [prompt, setPrompt] = useState("A brave knight and a wise dragon on a quest to find a hidden treasure.");
   const [genre, setGenre] = useState("Fantasy");
   const [length, setLength] = useState("Short (2-3 paragraphs)");
+  const [language, setLanguage] = useState("English");
   const [result, setResult] = useState<{title: string, story: string} | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const { toast } = useToast();
@@ -39,7 +41,7 @@ export default function AiStoryGeneratorPage() {
     setIsGenerating(true);
     setResult(null);
     try {
-      const generatedResult = await generateStory({ prompt, genre, length });
+      const generatedResult = await generateStory({ prompt, genre, length, language });
       setResult(generatedResult);
     } catch (error) {
       console.error("Story generation failed:", error);
@@ -75,7 +77,7 @@ export default function AiStoryGeneratorPage() {
               className="h-24"
             />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
              <div>
                 <Label htmlFor="genre">Genre</Label>
                 <Select onValueChange={setGenre} defaultValue={genre}>
@@ -88,6 +90,13 @@ export default function AiStoryGeneratorPage() {
                 <Select onValueChange={setLength} defaultValue={length}>
                   <SelectTrigger id="length"><SelectValue /></SelectTrigger>
                   <SelectContent>{lengths.map(l => <SelectItem key={l} value={l}>{l}</SelectItem>)}</SelectContent>
+                </Select>
+            </div>
+            <div>
+                <Label htmlFor="language">Language</Label>
+                <Select onValueChange={setLanguage} defaultValue={language}>
+                  <SelectTrigger id="language"><SelectValue /></SelectTrigger>
+                  <SelectContent>{languages.map(l => <SelectItem key={l} value={l}>{l}</SelectItem>)}</SelectContent>
                 </Select>
             </div>
           </div>
