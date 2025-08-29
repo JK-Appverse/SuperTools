@@ -57,6 +57,10 @@ import {
   CakeSlice,
   Paintbrush,
   ListTodo,
+  Hand,
+  Target,
+  BrainCircuit,
+  SpellCheck,
 } from "lucide-react";
 import { suggestTool } from "@/ai/flows/tool-suggester";
 import { useToast } from "@/hooks/use-toast";
@@ -173,6 +177,15 @@ const tools: Tool[] = [
     bgColor: "bg-pink-500/10",
     category: "Calculators & Converters",
   },
+   {
+    href: "/tic-tac-toe",
+    title: "Tic-Tac-Toe",
+    description: "Play a classic game of Tic-Tac-Toe.",
+    icon: Gamepad2,
+    color: "text-emerald-500",
+    bgColor: "bg-emerald-500/10",
+    category: "Games",
+  },
   {
     href: "/word-to-pdf",
     title: "Word to PDF",
@@ -208,6 +221,15 @@ const tools: Tool[] = [
     color: "text-pink-500",
     bgColor: "bg-pink-500/10",
     category: "Generators",
+  },
+    {
+    href: "/rock-paper-scissors",
+    title: "Rock Paper Scissors",
+    description: "Play the classic game against the computer.",
+    icon: Hand,
+    color: "text-cyan-500",
+    bgColor: "bg-cyan-500/10",
+    category: "Games",
   },
   {
     href: "/json-formatter",
@@ -246,6 +268,15 @@ const tools: Tool[] = [
     category: "Content Tools",
   },
   {
+    href: "/guess-the-number",
+    title: "Guess The Number",
+    description: "A fun number guessing game to test your luck.",
+    icon: Target,
+    color: "text-lime-600",
+    bgColor: "bg-lime-600/10",
+    category: "Games",
+  },
+  {
     href: "/language-translator",
     title: "Language Translator",
     description: "Translate text between different languages.",
@@ -273,6 +304,15 @@ const tools: Tool[] = [
     category: "Content Tools",
   },
   {
+    href: "/memory-game",
+    title: "Memory Game",
+    description: "Test your memory by matching pairs of cards.",
+    icon: BrainCircuit,
+    color: "text-amber-500",
+    bgColor: "bg-amber-500/10",
+    category: "Games",
+  },
+  {
     href: "/drawing-pad",
     title: "Drawing Pad",
     description: "A simple canvas to sketch your ideas.",
@@ -298,6 +338,15 @@ const tools: Tool[] = [
     color: "text-red-600",
     bgColor: "bg-red-600/10",
     category: "Productivity",
+  },
+  {
+    href: "/word-scramble",
+    title: "Word Scramble",
+    description: "Unscramble the letters to find the hidden word.",
+    icon: SpellCheck,
+    color: "text-teal-500",
+    bgColor: "bg-teal-500/10",
+    category: "Games",
   },
   {
     href: "/daily-diary",
@@ -343,15 +392,6 @@ const tools: Tool[] = [
     color: "text-green-500",
     bgColor: "bg-green-500/10",
     category: "Productivity",
-  },
-  {
-    href: "/tic-tac-toe",
-    title: "Tic-Tac-Toe",
-    description: "Play a classic game of Tic-Tac-Toe.",
-    icon: Gamepad2,
-    color: "text-emerald-500",
-    bgColor: "bg-emerald-500/10",
-    category: "Games",
   },
 ];
 
@@ -502,7 +542,8 @@ export default function DashboardPage() {
         );
     }
 
-    return toolsToShow;
+    // Sort tools to ensure consistent order
+    return toolsToShow.sort((a, b) => a.title.localeCompare(b.title));
 
   }, [searchTerm, activeTab, favorites, selectedCategory]);
 

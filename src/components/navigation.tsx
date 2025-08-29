@@ -46,45 +46,61 @@ import {
   Link2,
   Paintbrush,
   ListTodo,
+  Hand,
+  Target,
+  BrainCircuit,
+  SpellCheck,
 } from "lucide-react";
 
 const menuItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/ai-image-enhancer", label: "AI Image Enhancer", icon: Sparkles },
+  { href: "/age-calculator", label: "Age Calculator", icon: CakeSlice },
+  { href: "/alarm", label: "Alarm & Timer", icon: BellRing },
+  { href: "/bmi-calculator", label: "BMI Calculator", icon: ScanSearch },
   { href: "/calculator", label: "Calculator", icon: Calculator },
   { href: "/calendar", label: "Calendar", icon: Calendar },
-  { href: "/word-to-pdf", label: "Word to PDF", icon: FileText },
-  { href: "/image-optimizer", label: "Image Optimizer", icon: ImageIcon },
-  { href: "/ai-image-enhancer", label: "AI Image Enhancer", icon: Sparkles },
-  { href: "/qr-code-generator", label: "QR Code Generator", icon: QrCode },
-  { href: "/password-generator", label: "Password Generator", icon: KeyRound },
-  { href: "/json-formatter", label: "JSON Formatter", icon: Braces },
-  { href: "/text-to-speech", label: "Text-to-Speech", icon: AudioLines },
-  { href: "/color-picker", label: "Color Picker", icon: Palette },
-  { href: "/language-translator", label: "Language Translator", icon: Languages },
-  { href: "/quote-generator", label: "Quote Generator", icon: Quote },
-  { href: "/joke-generator", label: "Joke Generator", icon: Smile },
-  { href: "/tic-tac-toe", label: "Tic-Tac-Toe", icon: Gamepad2 },
-  { href: "/grocery-list", label: "AI Grocery List", icon: ShoppingCart },
-  { href: "/alarm", label: "Alarm & Timer", icon: BellRing },
-  { href: "/daily-diary", label: "Daily Diary", icon: BookText },
-  { href: "/link-saver", label: "Link Saver", icon: Link2 },
-  { href: "/recipe-suggester", label: "AI Chef", icon: ChefHat },
-  { href: "/wish-enhancer", label: "Wish Enhancer", icon: PartyPopper },
-  { href: "/fitness-coach", label: "AI Fitness Coach", icon: HeartPulse },
-  { href: "/expense-tracker", label: "Expense Tracker", icon: Wallet },
-  { href: "/unit-converter", label: "Unit Converter", icon: Scale },
-  { href: "/to-do-list", label: "To-Do List", icon: ListTodo },
-  { href: "/markdown-editor", label: "Markdown Editor", icon: FileAxis3d },
-  { href: "/pomodoro-timer", label: "Pomodoro Timer", icon: Clock },
-  { href: "/word-counter", label: "Word Counter", icon: Pilcrow },
   { href: "/case-converter", label: "Case Converter", icon: CaseSensitive },
-  { href: "/bmi-calculator", label: "BMI Calculator", icon: ScanSearch },
-  { href: "/age-calculator", label: "Age Calculator", icon: CakeSlice },
+  { href: "/color-picker", label: "Color Picker", icon: Palette },
+  { href: "/daily-diary", label: "Daily Diary", icon: BookText },
   { href: "/drawing-pad", label: "Drawing Pad", icon: Paintbrush },
+  { href: "/expense-tracker", label: "Expense Tracker", icon: Wallet },
+  { href: "/fitness-coach", label: "AI Fitness Coach", icon: HeartPulse },
+  { href: "/grocery-list", label: "AI Grocery List", icon: ShoppingCart },
+  { href: "/guess-the-number", label: "Guess The Number", icon: Target },
+  { href: "/image-optimizer", label: "Image Optimizer", icon: ImageIcon },
+  { href: "/joke-generator", label: "Joke Generator", icon: Smile },
+  { href: "/json-formatter", label: "JSON Formatter", icon: Braces },
+  { href: "/language-translator", label: "Language Translator", icon: Languages },
+  { href: "/link-saver", label: "Link Saver", icon: Link2 },
+  { href: "/markdown-editor", label: "Markdown Editor", icon: FileAxis3d },
+  { href: "/memory-game", label: "Memory Game", icon: BrainCircuit },
+  { href: "/password-generator", label: "Password Generator", icon: KeyRound },
+  { href: "/pomodoro-timer", label: "Pomodoro Timer", icon: Clock },
+  { href: "/qr-code-generator", label: "QR Code Generator", icon: QrCode },
+  { href: "/quote-generator", label: "Quote Generator", icon: Quote },
+  { href: "/recipe-suggester", label: "AI Chef", icon: ChefHat },
+  { href: "/rock-paper-scissors", label: "Rock Paper Scissors", icon: Hand },
+  { href: "/text-to-speech", label: "Text-to-Speech", icon: AudioLines },
+  { href: "/tic-tac-toe", label: "Tic-Tac-Toe", icon: Gamepad2 },
+  { href: "/to-do-list", label: "To-Do List", icon: ListTodo },
+  { href: "/unit-converter", label: "Unit Converter", icon: Scale },
+  { href: "/wish-enhancer", label: "Wish Enhancer", icon: PartyPopper },
+  { href: "/word-counter", label: "Word Counter", icon: Pilcrow },
+  { href: "/word-scramble", label: "Word Scramble", icon: SpellCheck },
+  { href: "/word-to-pdf", label: "Word to PDF", icon: FileText },
 ];
 
 export default function Navigation() {
   const pathname = usePathname();
+
+  // Sort menu items alphabetically by label, keeping Dashboard at the top
+  const sortedMenuItems = [
+    menuItems.find(item => item.href === "/")!,
+    ...menuItems
+      .filter(item => item.href !== "/")
+      .sort((a, b) => a.label.localeCompare(b.label))
+  ];
 
   return (
     <>
@@ -104,7 +120,7 @@ export default function Navigation() {
       </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>
-          {menuItems.map((item) => (
+          {sortedMenuItems.map((item) => (
             <SidebarMenuItem key={item.href}>
               <SidebarMenuButton
                 asChild

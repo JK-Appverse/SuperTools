@@ -83,10 +83,12 @@ export default function TicTacToePage() {
               />
             ))}
           </div>
+          {/* This logic can be improved to draw a line with CSS transforms, but for simplicity, an SVG is used. */}
           {winnerInfo && (
             <svg
               className="absolute top-0 left-0 w-full h-full pointer-events-none"
               viewBox="0 0 100 100"
+              style={{'--stroke-dashoffset': 0} as React.CSSProperties}
             >
               <line
                 x1={winnerInfo.x1}
@@ -138,3 +140,16 @@ function calculateWinner(squares: SquareValue[]) {
   }
   return null;
 }
+
+// Add this to your tailwind.config.ts to animate the line
+/*
+keyframes: {
+    'draw-line': {
+        '0%': { 'stroke-dasharray': '1000', 'stroke-dashoffset': '1000' },
+        '100%': { 'stroke-dasharray': '1000', 'stroke-dashoffset': '0' },
+    },
+},
+animation: {
+    'draw-line': 'draw-line 0.5s ease-out forwards',
+},
+*/
