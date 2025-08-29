@@ -50,11 +50,13 @@ import {
   Target,
   BrainCircuit,
   SpellCheck,
+  BookOpen,
 } from "lucide-react";
 
 const menuItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
   { href: "/ai-image-enhancer", label: "AI Image Enhancer", icon: Sparkles },
+  { href: "/ai-story-generator", label: "AI Story Generator", icon: BookOpen },
   { href: "/age-calculator", label: "Age Calculator", icon: CakeSlice },
   { href: "/alarm", label: "Alarm & Timer", icon: BellRing },
   { href: "/bmi-calculator", label: "BMI Calculator", icon: ScanSearch },

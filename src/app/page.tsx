@@ -61,6 +61,7 @@ import {
   Target,
   BrainCircuit,
   SpellCheck,
+  BookOpen,
 } from "lucide-react";
 import { suggestTool } from "@/ai/flows/tool-suggester";
 import { useToast } from "@/hooks/use-toast";
@@ -85,6 +86,15 @@ const tools: Tool[] = [
     icon: Sparkles,
     color: "text-purple-500",
     bgColor: "bg-purple-500/10",
+    category: "AI Tools",
+  },
+    {
+    href: "/ai-story-generator",
+    title: "AI Story Generator",
+    description: "Generate creative stories from a simple prompt.",
+    icon: BookOpen,
+    color: "text-cyan-500",
+    bgColor: "bg-cyan-500/10",
     category: "AI Tools",
   },
   {
@@ -551,7 +561,7 @@ export default function DashboardPage() {
     <div className="flex flex-col gap-8">
        <div className="text-center py-4">
         <div className="text-4xl font-extrabold tracking-tight lg:text-5xl bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent animate-gradient">
-          30+ AI & Daily Use Tools
+          40+ AI & Daily Use Tools
         </div>
         <p className="text-muted-foreground mt-2 text-lg">
           Completely Free. Built for You.
@@ -642,5 +652,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    
