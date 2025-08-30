@@ -69,6 +69,7 @@ import {
   Brain,
   Edit,
   FolderArchive,
+  ScanLine,
 } from "lucide-react";
 import { suggestTool } from "@/ai/flows/tool-suggester";
 import { useToast } from "@/hooks/use-toast";
@@ -86,6 +87,15 @@ interface Tool {
 }
 
 const tools: Tool[] = [
+   {
+    href: "/doc-scanner",
+    title: "Doc Scanner",
+    description: "Capture documents with your camera and convert to PDF.",
+    icon: ScanLine,
+    color: "text-teal-500",
+    bgColor: "bg-teal-500/10",
+    category: "Productivity",
+  },
    {
     href: "/document-saver",
     title: "Document Saver",
