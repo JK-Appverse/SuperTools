@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo } from "react";
@@ -8,17 +9,20 @@ import {
   CardHeader,
   CardTitle,
   CardDescription,
+  CardFooter
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { FileUp, FileDown, Loader2, Sparkles, Wand2, Edit } from "lucide-react";
+import { FileUp, FileDown, Loader2, Sparkles, Wand2, Edit, Trash2, SlidersHorizontal, Camera, Crop } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { enhanceImage } from "@/ai/flows/enhance-image";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Separator } from "@/components/ui/separator";
 
 export default function ProImageEditorPage() {
   const [file, setFile] = useState<File | null>(null);
-  const [isEnhancing, setIsEnhancing] = useState(false);
-  const [enhancedImageUri, setEnhancedImageUri] = useState<string | null>(null);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [editedImageUri, setEditedImageUri] = useState<string | null>(null);
   const { toast } = useToast();
 
   const originalImageUri = useMemo(
@@ -29,45 +33,39 @@ export default function ProImageEditorPage() {
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       setFile(e.target.files[0]);
-      setEnhancedImageUri(null);
+      setEditedImageUri(null);
     }
   };
 
   const handleEnhance = async () => {
-    if (!file) return;
+    if (!originalImageUri) return;
 
-    setIsEnhancing(true);
-    setEnhancedImageUri(null);
-
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = async () => {
-      try {
-        const base64Image = reader.result as string;
-        const result = await enhanceImage({ imageUri: base64Image });
-        setEnhancedImageUri(result.enhancedImageUri);
-        toast({
-          title: "Success!",
-          description: "Your image has been enhanced.",
-        });
-      } catch (error) {
-        console.error("Image enhancement failed:", error);
-        toast({
-          variant: "destructive",
-          title: "Enhancement Failed",
-          description: "Something went wrong. Please try another image.",
-        });
-      } finally {
-        setIsEnhancing(false);
-      }
-    };
+    setIsProcessing(true);
+    try {
+      const result = await enhanceImage({ imageUri: originalImageUri });
+      setEditedImageUri(result.enhancedImageUri);
+      toast({
+        title: "Success!",
+        description: "Your image has been enhanced with AI.",
+      });
+    } catch (error) {
+      console.error("Image enhancement failed:", error);
+      toast({
+        variant: "destructive",
+        title: "Enhancement Failed",
+        description: "Something went wrong. Please try another image.",
+      });
+    } finally {
+      setIsProcessing(false);
+    }
   };
   
   const handleDownload = () => {
-    if(enhancedImageUri) {
+    const uriToDownload = editedImageUri || originalImageUri;
+    if(uriToDownload) {
         const link = document.createElement('a');
-        link.href = enhancedImageUri;
-        link.download = `edited-${file?.name}`;
+        link.href = uriToDownload;
+        link.download = `edited-${file?.name || 'image.png'}`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -76,12 +74,15 @@ export default function ProImageEditorPage() {
   
   const reset = () => {
     setFile(null);
-    setEnhancedImageUri(null);
-    setIsEnhancing(false);
+    setEditedImageUri(null);
+    setIsProcessing(false);
+    if (originalImageUri) {
+      URL.revokeObjectURL(originalImageUri);
+    }
   };
 
   return (
-    <Card className="max-w-4xl mx-auto">
+    <Card className="max-w-5xl mx-auto">
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><Edit /> Pro Image Editor</CardTitle>
         <CardDescription>
@@ -101,43 +102,56 @@ export default function ProImageEditorPage() {
         )}
 
         {originalImageUri && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                    <h3 className="font-semibold mb-2 text-center">Original</h3>
-                    <div className="relative w-full aspect-square rounded-lg overflow-hidden border">
-                        <Image src={originalImageUri} alt="Original" layout="fill" objectFit="contain" />
-                    </div>
-                </div>
-                <div>
-                    <h3 className="font-semibold mb-2 text-center">Edited</h3>
-                    <div className="relative w-full aspect-square rounded-lg overflow-hidden border bg-muted flex items-center justify-center">
-                        {isEnhancing && <Loader2 className="w-8 h-8 animate-spin text-primary" />}
-                        {enhancedImageUri && <Image src={enhancedImageUri} alt="Enhanced" layout="fill" objectFit="contain" />}
-                        {!isEnhancing && !enhancedImageUri && <Wand2 className="w-12 h-12 text-muted-foreground/50" />}
-                    </div>
-                </div>
+          <div className="space-y-4">
+            <div className="relative w-full h-[50vh] rounded-lg overflow-hidden border bg-muted flex items-center justify-center">
+              {isProcessing && <Loader2 className="w-8 h-8 animate-spin text-primary absolute z-10" />}
+              <Image 
+                src={editedImageUri || originalImageUri} 
+                alt="Image Preview" 
+                layout="fill" 
+                objectFit="contain" 
+                className={isProcessing ? 'opacity-50' : ''}
+              />
             </div>
-        )}
+            
+            <Tabs defaultValue="enhance" className="w-full">
+              <TabsList className="grid w-full grid-cols-4">
+                <TabsTrigger value="enhance"><Wand2 className="mr-2"/>Enhance</TabsTrigger>
+                <TabsTrigger value="filters" disabled><Camera className="mr-2"/>Filters</TabsTrigger>
+                <TabsTrigger value="adjust" disabled><SlidersHorizontal className="mr-2"/>Adjust</TabsTrigger>
+                <TabsTrigger value="crop" disabled><Crop className="mr-2"/>Crop</TabsTrigger>
+              </TabsList>
+              
+              <TabsContent value="enhance" className="mt-4 p-4 border rounded-lg">
+                <div className="flex flex-col items-center space-y-4">
+                  <p className="text-sm text-muted-foreground">Use AI to automatically improve image quality, sharpness, and colors.</p>
+                  <Button onClick={handleEnhance} disabled={isProcessing}>
+                    {isProcessing ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Sparkles className="mr-2 h-4 w-4" />}
+                    Enhance with AI
+                  </Button>
+                </div>
+              </TabsContent>
+               <TabsContent value="filters" className="mt-4 text-center text-muted-foreground">Coming Soon!</TabsContent>
+               <TabsContent value="adjust" className="mt-4 text-center text-muted-foreground">Coming Soon!</TabsContent>
+               <TabsContent value="crop" className="mt-4 text-center text-muted-foreground">Coming Soon!</TabsContent>
 
-        {originalImageUri && !isEnhancing && !enhancedImageUri && (
-            <Button onClick={handleEnhance} className="w-full" disabled={isEnhancing}>
-                <Sparkles className="mr-2 h-4 w-4" />
-                {isEnhancing ? 'Enhancing...' : 'Enhance Image with AI'}
-            </Button>
-        )}
-        
-        {enhancedImageUri && (
-            <div className="flex flex-col sm:flex-row gap-2">
-                <Button onClick={handleDownload} className="w-full">
-                    <FileDown className="mr-2 h-4 w-4" />
-                    Download Edited Image
-                </Button>
-                <Button onClick={reset} className="w-full" variant="outline">
-                    Edit Another Image
-                </Button>
-            </div>
+            </Tabs>
+          </div>
         )}
       </CardContent>
+      {originalImageUri && (
+        <CardFooter className="flex-col sm:flex-row gap-2 pt-6 border-t">
+          <Button onClick={reset} variant="destructive" className="w-full">
+            <Trash2 className="mr-2 h-4 w-4" />
+            Remove Image
+          </Button>
+          <Button onClick={handleDownload} className="w-full">
+              <FileDown className="mr-2 h-4 w-4" />
+              Download Image
+          </Button>
+        </CardFooter>
+      )}
     </Card>
   );
 }
+
