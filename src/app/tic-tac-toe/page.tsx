@@ -20,7 +20,7 @@ const Square = ({ value, onSquareClick, isWinning }: { value: SquareValue; onSqu
   return (
     <button
       className={cn(
-        "w-16 h-16 sm:w-24 sm:h-24 border-2 border-primary rounded-lg flex items-center justify-center text-3xl sm:text-4xl font-bold transition-all duration-200",
+        "w-20 h-20 sm:w-24 sm:h-24 border-2 border-primary rounded-lg flex items-center justify-center text-3xl sm:text-4xl font-bold transition-all duration-200",
         "hover:bg-primary/10",
         isWinning ? "bg-primary/20" : "",
         value === "X" ? "text-blue-500" : "text-red-500"

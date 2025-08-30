@@ -68,7 +68,7 @@ export default function AgeCalculatorPage() {
         {age && (
             <div className="pt-4 text-center border-t">
                 <h3 className="text-lg font-semibold mb-2">Your Age Is</h3>
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div className="p-4 bg-muted rounded-lg">
                         <p className="text-3xl font-bold text-primary">{age.years}</p>
                         <p className="text-muted-foreground">Years</p>

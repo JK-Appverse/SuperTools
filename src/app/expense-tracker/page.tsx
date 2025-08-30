@@ -109,7 +109,7 @@ export default function ExpenseTrackerPage() {
             value={expenseAmount}
             onChange={(e) => setExpenseAmount(e.target.value)}
             placeholder="Amount"
-            className="w-full sm:w-32"
+            className="sm:w-32"
             onKeyDown={(e) => e.key === "Enter" && handleAddExpense()}
           />
           <Button onClick={handleAddExpense} className="w-full sm:w-auto">

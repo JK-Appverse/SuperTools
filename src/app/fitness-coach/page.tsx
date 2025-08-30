@@ -76,7 +76,7 @@ export default function FitnessCoachPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-          <div>
+          <div className="grid gap-1.5">
             <Label htmlFor="goal-select">Your Goal</Label>
             <Select onValueChange={setGoal} defaultValue={goal} disabled={isGenerating}>
               <SelectTrigger id="goal-select">
@@ -89,7 +89,7 @@ export default function FitnessCoachPage() {
               </SelectContent>
             </Select>
           </div>
-          <div>
+          <div className="grid gap-1.5">
             <Label htmlFor="level-select">Fitness Level</Label>
             <Select onValueChange={setLevel} defaultValue={level} disabled={isGenerating}>
               <SelectTrigger id="level-select">
@@ -102,7 +102,7 @@ export default function FitnessCoachPage() {
               </SelectContent>
             </Select>
           </div>
-          <div>
+          <div className="grid gap-1.5">
             <Label htmlFor="days-select">Days per Week</Label>
             <Select onValueChange={setDays} defaultValue={days} disabled={isGenerating}>
               <SelectTrigger id="days-select">
@@ -115,7 +115,7 @@ export default function FitnessCoachPage() {
               </SelectContent>
             </Select>
           </div>
-           <div>
+           <div className="grid gap-1.5">
             <Label htmlFor="language-select">Language</Label>
             <Select onValueChange={setLanguage} defaultValue={language} disabled={isGenerating}>
               <SelectTrigger id="language-select">

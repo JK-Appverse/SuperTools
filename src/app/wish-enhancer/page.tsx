@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -22,6 +23,7 @@ import { Loader2, Copy, Wand2, PartyPopper } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { enhanceWish } from "@/ai/flows/wish-enhancer";
 import { Separator } from "@/components/ui/separator";
+import { Label } from "@/components/ui/label";
 
 const tones = ["Heart-touching", "Funny", "Formal", "Poetic", "Casual"];
 const languages = ["English", "Hindi", "Spanish", "French"];
@@ -86,8 +88,8 @@ export default function WishEnhancerPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="col-span-1 md:col-span-2">
-            <label htmlFor="wish-text" className="text-sm font-medium">Your Simple Wish</label>
+          <div className="col-span-1 md:col-span-2 grid gap-1.5">
+            <Label htmlFor="wish-text">Your Simple Wish</Label>
             <Input
               id="wish-text"
               value={wishText}
@@ -95,8 +97,8 @@ export default function WishEnhancerPage() {
               placeholder="e.g., Happy Anniversary"
             />
           </div>
-          <div>
-            <label htmlFor="tone-select" className="text-sm font-medium">Select Tone</label>
+          <div className="grid gap-1.5">
+            <Label htmlFor="tone-select">Select Tone</Label>
             <Select onValueChange={setTone} defaultValue={tone} disabled={isGenerating}>
               <SelectTrigger id="tone-select">
                 <SelectValue placeholder="Select Tone" />
@@ -110,8 +112,8 @@ export default function WishEnhancerPage() {
               </SelectContent>
             </Select>
           </div>
-          <div>
-            <label htmlFor="language-select" className="text-sm font-medium">Select Language</label>
+          <div className="grid gap-1.5">
+            <Label htmlFor="language-select">Select Language</Label>
             <Select onValueChange={setLanguage} defaultValue={language} disabled={isGenerating}>
               <SelectTrigger id="language-select">
                 <SelectValue placeholder="Select Language" />

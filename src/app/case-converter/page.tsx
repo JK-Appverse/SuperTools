@@ -47,7 +47,7 @@ export default function CaseConverterPage() {
           <Button onClick={toCapitalizedCase} variant="outline">Capitalized Case</Button>
           <Button onClick={toAlternatingCase} variant="outline">aLtErNaTiNg cAsE</Button>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-col sm:flex-row gap-2">
             <Button onClick={copyToClipboard} className="flex-grow"><Copy className="mr-2"/> Copy</Button>
             <Button onClick={clearText} variant="destructive" className="flex-grow"><Trash2 className="mr-2"/> Clear</Button>
         </div>

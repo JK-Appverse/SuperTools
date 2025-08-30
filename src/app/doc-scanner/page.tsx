@@ -162,9 +162,9 @@ export default function DocScannerPage() {
             muted
           />
         </div>
-        <div className="flex items-center gap-2">
-            <Button onClick={() => { stopCameraStream(); setMode('initial');}} variant="outline" size="icon">
-                <ArrowLeft className="h-5 w-5"/>
+        <div className="flex flex-col sm:flex-row items-center gap-2">
+            <Button onClick={() => { stopCameraStream(); setMode('initial');}} variant="outline">
+                <ArrowLeft className="h-5 w-5 mr-2"/> Back
             </Button>
             <Button onClick={handleCapture} className="w-full">
               <Camera className="mr-2 h-4 w-4" />
