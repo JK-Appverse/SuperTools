@@ -186,14 +186,14 @@ export default function DictionaryPage() {
                     </TabsContent>
                     <TabsContent value="details" className="mt-4 space-y-4">
                         <div>
-                            <h3 className="font-semibold mb-2">Synonyms (समानार्थी)</h3>
+                            <h3 className="font-semibold mb-2 text-lg">Synonyms (समानार्थी)</h3>
                             <div className="flex flex-wrap gap-2">
                                 {result.synonyms.map(s => <Badge key={s} variant="secondary">{s}</Badge>)}
                             </div>
                         </div>
                         <Separator/>
                          <div>
-                            <h3 className="font-semibold mb-2">Antonyms (विलोम)</h3>
+                            <h3 className="font-semibold mb-2 text-lg">Antonyms (विलोम)</h3>
                             <div className="flex flex-wrap gap-2">
                                 {result.antonyms.map(s => <Badge key={s} variant="outline">{s}</Badge>)}
                             </div>
