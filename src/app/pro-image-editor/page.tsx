@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef } from "react";
 import Image from "next/image";
 import {
   Card,
@@ -13,36 +13,52 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { FileUp, FileDown, Loader2, Sparkles, Wand2, Edit, Trash2, SlidersHorizontal, Camera, Crop, Type, Sticker } from "lucide-react";
+import { FileUp, FileDown, Loader2, Sparkles, Wand2, Edit, Trash2, SlidersHorizontal, Camera, Crop, Type, Sticker, RotateCcw } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { enhanceImage } from "@/ai/flows/enhance-image";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
+import { cn } from "@/lib/utils";
+
+const filters = [
+    { name: 'None', style: {} },
+    { name: 'Grayscale', style: { filter: 'grayscale(100%)' } },
+    { name: 'Sepia', style: { filter: 'sepia(100%)' } },
+    { name: 'Invert', style: { filter: 'invert(100%)' } },
+    { name: 'Vintage', style: { filter: 'sepia(60%) contrast(110%) brightness(90%)' } },
+    { name: 'Cool', style: { filter: 'saturate(150%) contrast(120%)' } },
+]
 
 export default function ProImageEditorPage() {
   const [file, setFile] = useState<File | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [editedImageUri, setEditedImageUri] = useState<string | null>(null);
+  const [activeFilter, setActiveFilter] = useState('None');
   const { toast } = useToast();
+  
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const originalImageUri = useMemo(
     () => (file ? URL.createObjectURL(file) : null),
     [file]
   );
+  
+  const displayImageUri = editedImageUri || originalImageUri;
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       setFile(e.target.files[0]);
       setEditedImageUri(null);
+      setActiveFilter('None');
     }
   };
 
   const handleEnhance = async () => {
-    if (!originalImageUri) return;
+    if (!displayImageUri) return;
 
     setIsProcessing(true);
     try {
-      const result = await enhanceImage({ imageUri: originalImageUri });
+      const result = await enhanceImage({ imageUri: displayImageUri });
       setEditedImageUri(result.enhancedImageUri);
       toast({
         title: "Success!",
@@ -61,7 +77,7 @@ export default function ProImageEditorPage() {
   };
   
   const handleDownload = () => {
-    const uriToDownload = editedImageUri || originalImageUri;
+    const uriToDownload = displayImageUri;
     if(uriToDownload) {
         const link = document.createElement('a');
         link.href = uriToDownload;
@@ -72,21 +88,28 @@ export default function ProImageEditorPage() {
     }
   };
   
-  const reset = () => {
+  const resetAll = () => {
     setFile(null);
     setEditedImageUri(null);
+    setActiveFilter('None');
     setIsProcessing(false);
     if (originalImageUri) {
       URL.revokeObjectURL(originalImageUri);
     }
   };
+  
+  const resetToOriginal = () => {
+      setEditedImageUri(null);
+      setActiveFilter('None');
+      toast({ title: "Edits Reset", description: "All changes have been reverted."})
+  }
 
   return (
     <Card className="max-w-5xl mx-auto">
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><Edit /> Pro Image Editor</CardTitle>
         <CardDescription>
-          Enhance, filter, crop, and edit your images with powerful tools.
+          Upload an image to start editing with a suite of powerful tools.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
@@ -104,50 +127,73 @@ export default function ProImageEditorPage() {
         {originalImageUri && (
           <div className="space-y-4">
             <div className="relative w-full h-[50vh] rounded-lg overflow-hidden border bg-muted flex items-center justify-center">
-              {isProcessing && <Loader2 className="w-8 h-8 animate-spin text-primary absolute z-10" />}
-              <Image 
-                src={editedImageUri || originalImageUri} 
-                alt="Image Preview" 
-                layout="fill" 
-                objectFit="contain" 
-                className={isProcessing ? 'opacity-50' : ''}
-              />
+              {isProcessing && <Loader2 className="w-8 h-8 animate-spin text-primary absolute z-20" />}
+               {displayImageUri && 
+                  <Image 
+                    src={displayImageUri} 
+                    alt="Image Preview" 
+                    fill
+                    className={cn(
+                        "object-contain transition-all",
+                        isProcessing ? 'opacity-50' : '',
+                    )}
+                    style={filters.find(f => f.name === activeFilter)?.style}
+                  />
+               }
+               <div className="absolute top-2 right-2 z-10 flex gap-2">
+                 <Button onClick={handleEnhance} disabled={isProcessing} size="sm" variant="secondary" className="bg-black/50 text-white hover:bg-black/70">
+                    {isProcessing ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Sparkles className="mr-2 h-4 w-4" />}
+                    Enhance
+                  </Button>
+                  <Button onClick={resetToOriginal} disabled={!editedImageUri} size="sm" variant="secondary" className="bg-black/50 text-white hover:bg-black/70">
+                    <RotateCcw className="mr-2 h-4 w-4" />
+                    Reset
+                  </Button>
+               </div>
             </div>
             
-            <Tabs defaultValue="enhance" className="w-full">
-              <ScrollArea className="w-full whitespace-nowrap rounded-md">
-                <TabsList className="inline-flex h-auto">
-                    <TabsTrigger value="enhance"><Wand2 className="sm:mr-2"/>Enhance</TabsTrigger>
-                    <TabsTrigger value="filters" disabled><Camera className="sm:mr-2"/>Filters</TabsTrigger>
+            <Tabs defaultValue="filters" className="w-full">
+              <ScrollArea className="w-full whitespace-nowrap rounded-md border">
+                <TabsList className="inline-flex h-auto p-1">
+                    <TabsTrigger value="filters"><Camera className="sm:mr-2"/>Filters</TabsTrigger>
                     <TabsTrigger value="adjust" disabled><SlidersHorizontal className="sm:mr-2"/>Adjust</TabsTrigger>
                     <TabsTrigger value="crop" disabled><Crop className="sm:mr-2"/>Crop</TabsTrigger>
                     <TabsTrigger value="text" disabled><Type className="sm:mr-2"/>Text</TabsTrigger>
                     <TabsTrigger value="stickers" disabled><Sticker className="sm:mr-2"/>Stickers</TabsTrigger>
+                    <TabsTrigger value="bg_remover" disabled><Wand2 className="sm:mr-2"/>BG Remover</TabsTrigger>
                 </TabsList>
                 <ScrollBar orientation="horizontal" />
               </ScrollArea>
               
-              <TabsContent value="enhance" className="mt-4 p-4 border rounded-lg">
-                <div className="flex flex-col items-center space-y-4">
-                  <p className="text-sm text-muted-foreground text-center">Use AI to automatically improve image quality, sharpness, and colors.</p>
-                  <Button onClick={handleEnhance} disabled={isProcessing}>
-                    {isProcessing ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Sparkles className="mr-2 h-4 w-4" />}
-                    Enhance with AI
-                  </Button>
-                </div>
-              </TabsContent>
-               <TabsContent value="filters" className="mt-4 text-center text-muted-foreground p-4 border rounded-lg">Coming Soon!</TabsContent>
+               <TabsContent value="filters" className="mt-4">
+                 <ScrollArea className="w-full whitespace-nowrap">
+                    <div className="flex space-x-4 pb-4">
+                    {filters.map(filter => (
+                        <div key={filter.name} className="flex flex-col items-center gap-2" onClick={() => setActiveFilter(filter.name)}>
+                            <Button variant={activeFilter === filter.name ? 'secondary' : 'ghost'} className="h-auto p-0">
+                               <div className="w-20 h-20 rounded-md overflow-hidden bg-muted">
+                                  <Image src={originalImageUri} alt={filter.name} width={80} height={80} className="object-cover w-full h-full" style={filter.style}/>
+                               </div>
+                            </Button>
+                            <span className="text-xs font-medium">{filter.name}</span>
+                        </div>
+                    ))}
+                    </div>
+                    <ScrollBar orientation="horizontal" />
+                 </ScrollArea>
+               </TabsContent>
                <TabsContent value="adjust" className="mt-4 text-center text-muted-foreground p-4 border rounded-lg">Coming Soon!</TabsContent>
                <TabsContent value="crop" className="mt-4 text-center text-muted-foreground p-4 border rounded-lg">Coming Soon!</TabsContent>
                <TabsContent value="text" className="mt-4 text-center text-muted-foreground p-4 border rounded-lg">Coming Soon!</TabsContent>
                <TabsContent value="stickers" className="mt-4 text-center text-muted-foreground p-4 border rounded-lg">Coming Soon!</TabsContent>
+               <TabsContent value="bg_remover" className="mt-4 text-center text-muted-foreground p-4 border rounded-lg">Coming Soon!</TabsContent>
             </Tabs>
           </div>
         )}
       </CardContent>
       {originalImageUri && (
         <CardFooter className="flex-col sm:flex-row gap-2 pt-6 border-t">
-          <Button onClick={reset} variant="destructive" className="w-full">
+          <Button onClick={resetAll} variant="destructive" className="w-full">
             <Trash2 className="mr-2 h-4 w-4" />
             Remove Image
           </Button>
@@ -160,3 +206,4 @@ export default function ProImageEditorPage() {
     </Card>
   );
 }
+
