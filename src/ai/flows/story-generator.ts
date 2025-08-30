@@ -13,14 +13,11 @@ import {
   StoryGeneratorOutputSchema,
 } from './story-generator.schema';
 
-const storyGeneratorFlow = ai.defineFlow(
-  {
-    name: 'storyGeneratorFlow',
-    inputSchema: StoryGeneratorInputSchema,
-    outputSchema: StoryGeneratorOutputSchema,
-  },
-  async (input) => {
-    const prompt = `
+const storyPrompt = ai.definePrompt({
+  name: 'storyPrompt',
+  input: { schema: StoryGeneratorInputSchema },
+  output: { schema: StoryGeneratorOutputSchema },
+  prompt: `
       You are an expert creative writer who writes short stories in multiple languages.
       A user has provided a single word or short prompt: "{{prompt}}".
       The user wants a short, imaginative story, in the {{language}} language.
@@ -28,25 +25,20 @@ const storyGeneratorFlow = ai.defineFlow(
       You MUST write the story and the title strictly in the user's chosen language: {{language}}.
       The story should be short, around 4-6 paragraphs.
       The response must be structured according to the JSON schema.
+  `,
+  config: {
+    temperature: 0.8,
+  },
+});
 
-      Word/Prompt: "{{prompt}}"
-      Language: {{language}}
-    `;
-
-    const { output } = await ai.generate({
-      prompt: prompt,
-      input: {
-        prompt: input.prompt,
-        language: input.language,
-      },
-      output: {
-        schema: StoryGeneratorOutputSchema,
-      },
-      config: {
-        temperature: 0.8,
-      },
-    });
-
+const storyGeneratorFlow = ai.defineFlow(
+  {
+    name: 'storyGeneratorFlow',
+    inputSchema: StoryGeneratorInputSchema,
+    outputSchema: StoryGeneratorOutputSchema,
+  },
+  async (input) => {
+    const { output } = await storyPrompt(input);
     return output!;
   }
 );
