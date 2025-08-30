@@ -56,11 +56,12 @@ import {
   Banknote,
   Bird,
   Brain,
+  Edit,
 } from "lucide-react";
 
 const menuItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/ai-image-enhancer", label: "AI Image Enhancer", icon: Sparkles },
+  { href: "/pro-image-editor", label: "Pro Image Editor", icon: Edit },
   { href: "/ai-story-generator", label: "AI Story Generator", icon: BookOpen },
   { href: "/age-calculator", label: "Age Calculator", icon: CakeSlice },
   { href: "/alarm", label: "Alarm & Timer", icon: BellRing },

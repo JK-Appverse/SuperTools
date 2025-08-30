@@ -67,6 +67,7 @@ import {
   Banknote,
   Bird,
   Brain,
+  Edit,
 } from "lucide-react";
 import { suggestTool } from "@/ai/flows/tool-suggester";
 import { useToast } from "@/hooks/use-toast";
@@ -85,10 +86,10 @@ interface Tool {
 
 const tools: Tool[] = [
   {
-    href: "/ai-image-enhancer",
-    title: "AI Image Enhancer",
-    description: "Upgrade your images with the power of AI.",
-    icon: Sparkles,
+    href: "/pro-image-editor",
+    title: "Pro Image Editor",
+    description: "Enhance, filter, crop, and edit your images.",
+    icon: Edit,
     color: "text-purple-500",
     bgColor: "bg-purple-500/10",
     category: "AI Tools",
