@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useMemo, useRef } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import Image from "next/image";
 import {
   Card,
@@ -13,12 +13,14 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { FileUp, FileDown, Loader2, Sparkles, Wand2, Edit, Trash2, SlidersHorizontal, Camera, Crop, Type, Sticker, RotateCcw } from "lucide-react";
+import { FileUp, FileDown, Loader2, Sparkles, Wand2, Edit, Trash2, SlidersHorizontal, Camera, Crop, Type, Sticker, RotateCcw, Check } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { enhanceImage } from "@/ai/flows/enhance-image";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
+import { Label } from "@/components/ui/label";
+import { Slider } from "@/components/ui/slider";
 
 const filters = [
     { name: 'None', style: {} },
@@ -29,15 +31,30 @@ const filters = [
     { name: 'Cool', style: { filter: 'saturate(150%) contrast(120%)' } },
 ]
 
+type Adjustments = {
+    brightness: number;
+    contrast: number;
+    saturate: number;
+}
+
+const defaultAdjustments: Adjustments = {
+    brightness: 100,
+    contrast: 100,
+    saturate: 100,
+};
+
 export default function ProImageEditorPage() {
   const [file, setFile] = useState<File | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [editedImageUri, setEditedImageUri] = useState<string | null>(null);
   const [activeFilter, setActiveFilter] = useState('None');
-  const { toast } = useToast();
-  
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [adjustments, setAdjustments] = useState<Adjustments>(defaultAdjustments);
+  const [stagedAdjustments, setStagedAdjustments] = useState<Adjustments>(defaultAdjustments);
 
+  const { toast } = useToast();
+  const imageRef = useRef<HTMLImageElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  
   const originalImageUri = useMemo(
     () => (file ? URL.createObjectURL(file) : null),
     [file]
@@ -48,8 +65,7 @@ export default function ProImageEditorPage() {
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       setFile(e.target.files[0]);
-      setEditedImageUri(null);
-      setActiveFilter('None');
+      resetAllEdits();
     }
   };
 
@@ -77,32 +93,84 @@ export default function ProImageEditorPage() {
   };
   
   const handleDownload = () => {
-    const uriToDownload = displayImageUri;
-    if(uriToDownload) {
-        const link = document.createElement('a');
-        link.href = uriToDownload;
-        link.download = `edited-${file?.name || 'image.png'}`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-    }
+    applyAllEditsToCanvas(true);
+    const canvas = canvasRef.current;
+    if(!canvas) return;
+
+    const uriToDownload = canvas.toDataURL('image/png');
+
+    const link = document.createElement('a');
+    link.href = uriToDownload;
+    link.download = `edited-${file?.name || 'image.png'}`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
   
   const resetAll = () => {
     setFile(null);
-    setEditedImageUri(null);
-    setActiveFilter('None');
-    setIsProcessing(false);
     if (originalImageUri) {
       URL.revokeObjectURL(originalImageUri);
     }
+    resetAllEdits();
   };
   
+  const resetAllEdits = () => {
+    setEditedImageUri(null);
+    setActiveFilter('None');
+    setAdjustments(defaultAdjustments);
+    setStagedAdjustments(defaultAdjustments);
+    setIsProcessing(false);
+  }
+
   const resetToOriginal = () => {
-      setEditedImageUri(null);
-      setActiveFilter('None');
+      resetAllEdits();
       toast({ title: "Edits Reset", description: "All changes have been reverted."})
   }
+
+  const applyAllEditsToCanvas = (forDownload = false) => {
+    const canvas = canvasRef.current;
+    const image = imageRef.current;
+
+    if (canvas && image) {
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+            canvas.width = image.naturalWidth;
+            canvas.height = image.naturalHeight;
+
+            const filterStyle = filters.find(f => f.name === activeFilter)?.style.filter || 'none';
+            const adjustmentStyle = `brightness(${adjustments.brightness}%) contrast(${adjustments.contrast}%) saturate(${adjustments.saturate}%)`;
+            
+            ctx.filter = `${filterStyle} ${adjustmentStyle}`;
+            ctx.drawImage(image, 0, 0);
+
+            if (!forDownload) {
+              setEditedImageUri(canvas.toDataURL());
+            }
+        }
+    }
+  };
+  
+  const applyStagedChanges = () => {
+      setAdjustments(stagedAdjustments);
+      toast({ title: "Adjustments Applied", description: "Your changes have been saved to the image." });
+  }
+
+  // Generate the dynamic style for the image preview
+  const previewStyle: React.CSSProperties = {
+    filter: `
+      ${filters.find(f => f.name === activeFilter)?.style.filter || ''}
+      brightness(${stagedAdjustments.brightness}%)
+      contrast(${stagedAdjustments.contrast}%)
+      saturate(${stagedAdjustments.saturate}%)
+    `.trim(),
+  };
+
+  useEffect(() => {
+    applyAllEditsToCanvas();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeFilter, adjustments]);
+
 
   return (
     <Card className="max-w-5xl mx-auto">
@@ -130,22 +198,25 @@ export default function ProImageEditorPage() {
               {isProcessing && <Loader2 className="w-8 h-8 animate-spin text-primary absolute z-20" />}
                {displayImageUri && 
                   <Image 
-                    src={displayImageUri} 
+                    ref={imageRef}
+                    src={originalImageUri} // Always use original for manipulations
                     alt="Image Preview" 
                     fill
                     className={cn(
                         "object-contain transition-all",
                         isProcessing ? 'opacity-50' : '',
                     )}
-                    style={filters.find(f => f.name === activeFilter)?.style}
+                    style={previewStyle}
+                    crossOrigin="anonymous"
                   />
                }
+               <canvas ref={canvasRef} className="hidden" />
                <div className="absolute top-2 right-2 z-10 flex gap-2">
                  <Button onClick={handleEnhance} disabled={isProcessing} size="sm" variant="secondary" className="bg-black/50 text-white hover:bg-black/70">
                     {isProcessing ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Sparkles className="mr-2 h-4 w-4" />}
                     Enhance
                   </Button>
-                  <Button onClick={resetToOriginal} disabled={!editedImageUri} size="sm" variant="secondary" className="bg-black/50 text-white hover:bg-black/70">
+                  <Button onClick={resetToOriginal} disabled={!editedImageUri && activeFilter === 'None' && JSON.stringify(adjustments) === JSON.stringify(defaultAdjustments)} size="sm" variant="secondary" className="bg-black/50 text-white hover:bg-black/70">
                     <RotateCcw className="mr-2 h-4 w-4" />
                     Reset
                   </Button>
@@ -156,7 +227,7 @@ export default function ProImageEditorPage() {
               <ScrollArea className="w-full whitespace-nowrap rounded-md border">
                 <TabsList className="inline-flex h-auto p-1">
                     <TabsTrigger value="filters"><Camera className="sm:mr-2"/>Filters</TabsTrigger>
-                    <TabsTrigger value="adjust" disabled><SlidersHorizontal className="sm:mr-2"/>Adjust</TabsTrigger>
+                    <TabsTrigger value="adjust"><SlidersHorizontal className="sm:mr-2"/>Adjust</TabsTrigger>
                     <TabsTrigger value="crop" disabled><Crop className="sm:mr-2"/>Crop</TabsTrigger>
                     <TabsTrigger value="text" disabled><Type className="sm:mr-2"/>Text</TabsTrigger>
                     <TabsTrigger value="stickers" disabled><Sticker className="sm:mr-2"/>Stickers</TabsTrigger>
@@ -169,12 +240,10 @@ export default function ProImageEditorPage() {
                  <ScrollArea className="w-full whitespace-nowrap">
                     <div className="flex space-x-4 pb-4">
                     {filters.map(filter => (
-                        <div key={filter.name} className="flex flex-col items-center gap-2" onClick={() => setActiveFilter(filter.name)}>
-                            <Button variant={activeFilter === filter.name ? 'secondary' : 'ghost'} className="h-auto p-0">
-                               <div className="w-20 h-20 rounded-md overflow-hidden bg-muted">
-                                  <Image src={originalImageUri} alt={filter.name} width={80} height={80} className="object-cover w-full h-full" style={filter.style}/>
-                               </div>
-                            </Button>
+                        <div key={filter.name} className="flex flex-col items-center gap-2 cursor-pointer" onClick={() => setActiveFilter(filter.name)}>
+                           <div className={cn("w-20 h-20 rounded-md overflow-hidden bg-muted border-2", activeFilter === filter.name ? 'border-primary' : 'border-transparent')}>
+                              <Image src={originalImageUri} alt={filter.name} width={80} height={80} className="object-cover w-full h-full" style={filter.style}/>
+                           </div>
                             <span className="text-xs font-medium">{filter.name}</span>
                         </div>
                     ))}
@@ -182,7 +251,25 @@ export default function ProImageEditorPage() {
                     <ScrollBar orientation="horizontal" />
                  </ScrollArea>
                </TabsContent>
-               <TabsContent value="adjust" className="mt-4 text-center text-muted-foreground p-4 border rounded-lg">Coming Soon!</TabsContent>
+                <TabsContent value="adjust" className="mt-4 p-2 border rounded-lg">
+                    <div className="space-y-4">
+                        <div className="grid gap-2">
+                           <Label htmlFor="brightness">Brightness</Label>
+                           <Slider id="brightness" value={[stagedAdjustments.brightness]} onValueChange={(v) => setStagedAdjustments(s => ({...s, brightness: v[0]}))} min={0} max={200} step={1} />
+                        </div>
+                        <div className="grid gap-2">
+                           <Label htmlFor="contrast">Contrast</Label>
+                           <Slider id="contrast" value={[stagedAdjustments.contrast]} onValueChange={(v) => setStagedAdjustments(s => ({...s, contrast: v[0]}))} min={0} max={200} step={1} />
+                        </div>
+                        <div className="grid gap-2">
+                           <Label htmlFor="saturation">Saturation</Label>
+                           <Slider id="saturation" value={[stagedAdjustments.saturate]} onValueChange={(v) => setStagedAdjustments(s => ({...s, saturate: v[0]}))} min={0} max={200} step={1} />
+                        </div>
+                    </div>
+                    <div className="flex justify-end mt-4">
+                        <Button onClick={applyStagedChanges} size="sm"><Check className="mr-2"/>Apply Adjustments</Button>
+                    </div>
+                </TabsContent>
                <TabsContent value="crop" className="mt-4 text-center text-muted-foreground p-4 border rounded-lg">Coming Soon!</TabsContent>
                <TabsContent value="text" className="mt-4 text-center text-muted-foreground p-4 border rounded-lg">Coming Soon!</TabsContent>
                <TabsContent value="stickers" className="mt-4 text-center text-muted-foreground p-4 border rounded-lg">Coming Soon!</TabsContent>
@@ -206,4 +293,3 @@ export default function ProImageEditorPage() {
     </Card>
   );
 }
-
