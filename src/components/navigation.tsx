@@ -123,12 +123,12 @@ export default function Navigation() {
         <Link
           href="/"
           className="flex items-center gap-2.5"
-          aria-label="ToolSuite Home"
+          aria-label="SuperKit Home"
         >
-          <FolderKanban className="h-7 w-7 text-primary" />
+          <Sparkles className="h-7 w-7 text-primary" />
           <div className="group-data-[collapsible=icon]:hidden">
             <h2 className="text-lg font-bold tracking-tighter text-foreground">
-              ToolSuite
+              SuperKit
             </h2>
           </div>
         </Link>

@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import ToolSuiteLayout from "@/components/layout/tool-suite-layout";
 
 export const metadata: Metadata = {
-  title: "ToolSuite",
+  title: "SuperKit",
   description: "A versatile suite of tools to boost your productivity.",
 };
 
