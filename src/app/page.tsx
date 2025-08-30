@@ -68,6 +68,7 @@ import {
   Bird,
   Brain,
   Edit,
+  FolderArchive,
 } from "lucide-react";
 import { suggestTool } from "@/ai/flows/tool-suggester";
 import { useToast } from "@/hooks/use-toast";
@@ -85,14 +86,14 @@ interface Tool {
 }
 
 const tools: Tool[] = [
-  {
-    href: "/pro-image-editor",
-    title: "Pro Image Editor",
-    description: "Enhance, filter, crop, and edit your images.",
-    icon: Edit,
-    color: "text-purple-500",
-    bgColor: "bg-purple-500/10",
-    category: "AI Tools",
+   {
+    href: "/document-saver",
+    title: "Document Saver",
+    description: "Securely save and manage your important documents.",
+    icon: FolderArchive,
+    color: "text-blue-500",
+    bgColor: "bg-blue-500/10",
+    category: "Productivity",
   },
   {
     href: "/homework-helper",
