@@ -13,11 +13,11 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { FileUp, FileDown, Loader2, Sparkles, Wand2, Edit, Trash2, SlidersHorizontal, Camera, Crop } from "lucide-react";
+import { FileUp, FileDown, Loader2, Sparkles, Wand2, Edit, Trash2, SlidersHorizontal, Camera, Crop, Type, Sticker } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { enhanceImage } from "@/ai/flows/enhance-image";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Separator } from "@/components/ui/separator";
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 
 export default function ProImageEditorPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -115,26 +115,32 @@ export default function ProImageEditorPage() {
             </div>
             
             <Tabs defaultValue="enhance" className="w-full">
-              <TabsList className="grid w-full grid-cols-4">
-                <TabsTrigger value="enhance"><Wand2 className="mr-2"/>Enhance</TabsTrigger>
-                <TabsTrigger value="filters" disabled><Camera className="mr-2"/>Filters</TabsTrigger>
-                <TabsTrigger value="adjust" disabled><SlidersHorizontal className="mr-2"/>Adjust</TabsTrigger>
-                <TabsTrigger value="crop" disabled><Crop className="mr-2"/>Crop</TabsTrigger>
-              </TabsList>
+              <ScrollArea className="w-full whitespace-nowrap rounded-md">
+                <TabsList className="inline-flex h-auto">
+                    <TabsTrigger value="enhance"><Wand2 className="sm:mr-2"/>Enhance</TabsTrigger>
+                    <TabsTrigger value="filters" disabled><Camera className="sm:mr-2"/>Filters</TabsTrigger>
+                    <TabsTrigger value="adjust" disabled><SlidersHorizontal className="sm:mr-2"/>Adjust</TabsTrigger>
+                    <TabsTrigger value="crop" disabled><Crop className="sm:mr-2"/>Crop</TabsTrigger>
+                    <TabsTrigger value="text" disabled><Type className="sm:mr-2"/>Text</TabsTrigger>
+                    <TabsTrigger value="stickers" disabled><Sticker className="sm:mr-2"/>Stickers</TabsTrigger>
+                </TabsList>
+                <ScrollBar orientation="horizontal" />
+              </ScrollArea>
               
               <TabsContent value="enhance" className="mt-4 p-4 border rounded-lg">
                 <div className="flex flex-col items-center space-y-4">
-                  <p className="text-sm text-muted-foreground">Use AI to automatically improve image quality, sharpness, and colors.</p>
+                  <p className="text-sm text-muted-foreground text-center">Use AI to automatically improve image quality, sharpness, and colors.</p>
                   <Button onClick={handleEnhance} disabled={isProcessing}>
                     {isProcessing ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Sparkles className="mr-2 h-4 w-4" />}
                     Enhance with AI
                   </Button>
                 </div>
               </TabsContent>
-               <TabsContent value="filters" className="mt-4 text-center text-muted-foreground">Coming Soon!</TabsContent>
-               <TabsContent value="adjust" className="mt-4 text-center text-muted-foreground">Coming Soon!</TabsContent>
-               <TabsContent value="crop" className="mt-4 text-center text-muted-foreground">Coming Soon!</TabsContent>
-
+               <TabsContent value="filters" className="mt-4 text-center text-muted-foreground p-4 border rounded-lg">Coming Soon!</TabsContent>
+               <TabsContent value="adjust" className="mt-4 text-center text-muted-foreground p-4 border rounded-lg">Coming Soon!</TabsContent>
+               <TabsContent value="crop" className="mt-4 text-center text-muted-foreground p-4 border rounded-lg">Coming Soon!</TabsContent>
+               <TabsContent value="text" className="mt-4 text-center text-muted-foreground p-4 border rounded-lg">Coming Soon!</TabsContent>
+               <TabsContent value="stickers" className="mt-4 text-center text-muted-foreground p-4 border rounded-lg">Coming Soon!</TabsContent>
             </Tabs>
           </div>
         )}
@@ -154,4 +160,3 @@ export default function ProImageEditorPage() {
     </Card>
   );
 }
-
