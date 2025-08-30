@@ -46,6 +46,7 @@ const defaultAdjustments: Adjustments = {
 export default function ProImageEditorPage() {
   const [file, setFile] = useState<File | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [processingMessage, setProcessingMessage] = useState("Processing...");
   const [editedImageUri, setEditedImageUri] = useState<string | null>(null);
   const [activeFilter, setActiveFilter] = useState('None');
   const [adjustments, setAdjustments] = useState<Adjustments>(defaultAdjustments);
@@ -69,22 +70,26 @@ export default function ProImageEditorPage() {
     }
   };
 
-  const handleEnhance = async () => {
+  const handleAiAction = async (action: 'enhance' | 'remove_bg') => {
     if (!displayImageUri) return;
 
     setIsProcessing(true);
+    setProcessingMessage(action === 'enhance' ? "Enhancing with AI..." : "Removing background...");
     try {
-      const result = await enhanceImage({ imageUri: displayImageUri });
+      const result = await enhanceImage({ 
+        imageUri: displayImageUri,
+        task: action
+      });
       setEditedImageUri(result.enhancedImageUri);
       toast({
         title: "Success!",
-        description: "Your image has been enhanced with AI.",
+        description: `Your image has been processed.`,
       });
     } catch (error) {
-      console.error("Image enhancement failed:", error);
+      console.error(`Image processing failed for action: ${action}`, error);
       toast({
         variant: "destructive",
-        title: "Enhancement Failed",
+        title: "Processing Failed",
         description: "Something went wrong. Please try another image.",
       });
     } finally {
@@ -195,7 +200,12 @@ export default function ProImageEditorPage() {
         {originalImageUri && (
           <div className="space-y-4">
             <div className="relative w-full h-[50vh] rounded-lg overflow-hidden border bg-muted flex items-center justify-center">
-              {isProcessing && <Loader2 className="w-8 h-8 animate-spin text-primary absolute z-20" />}
+              {isProcessing && 
+                <div className="absolute z-20 flex flex-col items-center gap-2 text-white bg-black/50 p-4 rounded-lg">
+                  <Loader2 className="w-8 h-8 animate-spin" />
+                  <p>{processingMessage}</p>
+                </div>
+              }
                {displayImageUri && 
                   <Image 
                     ref={imageRef}
@@ -212,13 +222,9 @@ export default function ProImageEditorPage() {
                }
                <canvas ref={canvasRef} className="hidden" />
                <div className="absolute top-2 right-2 z-10 flex gap-2">
-                 <Button onClick={handleEnhance} disabled={isProcessing} size="sm" variant="secondary" className="bg-black/50 text-white hover:bg-black/70">
-                    {isProcessing ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Sparkles className="mr-2 h-4 w-4" />}
-                    Enhance
-                  </Button>
-                  <Button onClick={resetToOriginal} disabled={!editedImageUri && activeFilter === 'None' && JSON.stringify(adjustments) === JSON.stringify(defaultAdjustments)} size="sm" variant="secondary" className="bg-black/50 text-white hover:bg-black/70">
+                 <Button onClick={resetToOriginal} disabled={!editedImageUri && activeFilter === 'None' && JSON.stringify(adjustments) === JSON.stringify(defaultAdjustments)} size="sm" variant="secondary" className="bg-black/50 text-white hover:bg-black/70">
                     <RotateCcw className="mr-2 h-4 w-4" />
-                    Reset
+                    Reset Edits
                   </Button>
                </div>
             </div>
@@ -228,10 +234,10 @@ export default function ProImageEditorPage() {
                 <TabsList className="inline-flex h-auto p-1">
                     <TabsTrigger value="filters"><Camera className="sm:mr-2"/>Filters</TabsTrigger>
                     <TabsTrigger value="adjust"><SlidersHorizontal className="sm:mr-2"/>Adjust</TabsTrigger>
+                    <TabsTrigger value="bg_remover"><Wand2 className="sm:mr-2"/>BG Remover</TabsTrigger>
                     <TabsTrigger value="crop" disabled><Crop className="sm:mr-2"/>Crop</TabsTrigger>
                     <TabsTrigger value="text" disabled><Type className="sm:mr-2"/>Text</TabsTrigger>
                     <TabsTrigger value="stickers" disabled><Sticker className="sm:mr-2"/>Stickers</TabsTrigger>
-                    <TabsTrigger value="bg_remover" disabled><Wand2 className="sm:mr-2"/>BG Remover</TabsTrigger>
                 </TabsList>
                 <ScrollBar orientation="horizontal" />
               </ScrollArea>
@@ -251,7 +257,7 @@ export default function ProImageEditorPage() {
                     <ScrollBar orientation="horizontal" />
                  </ScrollArea>
                </TabsContent>
-                <TabsContent value="adjust" className="mt-4 p-2 border rounded-lg">
+                <TabsContent value="adjust" className="mt-4 p-4 border rounded-lg">
                     <div className="space-y-4">
                         <div className="grid gap-2">
                            <Label htmlFor="brightness">Brightness</Label>
@@ -270,10 +276,20 @@ export default function ProImageEditorPage() {
                         <Button onClick={applyStagedChanges} size="sm"><Check className="mr-2"/>Apply Adjustments</Button>
                     </div>
                 </TabsContent>
+                <TabsContent value="bg_remover" className="mt-4 p-4 border rounded-lg text-center space-y-4">
+                  <p className="text-sm text-muted-foreground">This AI tool will automatically remove the background from your image.</p>
+                  <Button onClick={() => handleAiAction('remove_bg')} disabled={isProcessing}>
+                    {isProcessing ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Wand2 className="mr-2 h-4 w-4" />}
+                    Remove Background
+                  </Button>
+                  <Button className="ml-2" onClick={() => handleAiAction('enhance')} disabled={isProcessing}>
+                    {isProcessing ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Sparkles className="mr-2 h-4 w-4" />}
+                    Auto Enhance
+                  </Button>
+                </TabsContent>
                <TabsContent value="crop" className="mt-4 text-center text-muted-foreground p-4 border rounded-lg">Coming Soon!</TabsContent>
                <TabsContent value="text" className="mt-4 text-center text-muted-foreground p-4 border rounded-lg">Coming Soon!</TabsContent>
                <TabsContent value="stickers" className="mt-4 text-center text-muted-foreground p-4 border rounded-lg">Coming Soon!</TabsContent>
-               <TabsContent value="bg_remover" className="mt-4 text-center text-muted-foreground p-4 border rounded-lg">Coming Soon!</TabsContent>
             </Tabs>
           </div>
         )}

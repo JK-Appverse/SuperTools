@@ -1,13 +1,13 @@
+
 'use server';
 
 /**
  * @fileOverview AI-powered image and document enhancer flow.
  *
  * This file defines a Genkit flow for enhancing images and documents using AI.
- * It takes an image as input, enhances its quality by increasing resolution and
- * sharpness, and attempts to crop it to the document's edges if it is one.
+ * It can enhance quality, remove backgrounds, and other tasks.
  *
- * @exports enhanceImage - The main function to enhance an image or document.
+ * @exports enhanceImage - The main function to process an image.
  * @exports EnhanceImageInput - The input type for the enhanceImage function.
  * @exports EnhanceImageOutput - The output type for the enhanceImage function.
  */
@@ -21,14 +21,14 @@ const EnhanceImageInputSchema = z.object({
     .describe(
       "The image to enhance, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'"
     ),
-  isDocument: z.boolean().optional().describe('A flag to indicate if the image is a document, to apply specific enhancements like cropping.')
+  task: z.enum(['enhance', 'remove_bg']).optional().describe('The specific task to perform. "enhance" improves quality, "remove_bg" removes the background.')
 });
 export type EnhanceImageInput = z.infer<typeof EnhanceImageInputSchema>;
 
 const EnhanceImageOutputSchema = z.object({
   enhancedImageUri: z
     .string()
-    .describe('The enhanced image as a data URI.'),
+    .describe('The processed image as a data URI.'),
 });
 export type EnhanceImageOutput = z.infer<typeof EnhanceImageOutputSchema>;
 
@@ -48,9 +48,17 @@ const enhanceImageFlow = ai.defineFlow(
       throw new Error('Could not determine content type from image URI.');
     }
 
-    const promptText = input.isDocument
-      ? 'This is an image of a document. Enhance it by making the text sharp and clear, removing shadows, and cropping the image to the document\'s edges. The final image should look like a clean, flat scan.'
-      : 'Enhance this image, increasing its resolution and sharpness. The result should be a clear and detailed image.';
+    let promptText;
+    switch (input.task) {
+        case 'remove_bg':
+            promptText = "Remove the background from this image. The main subject should be perfectly isolated. The output must be a transparent PNG."
+            break;
+        case 'enhance':
+        default:
+            promptText = 'Enhance this image, increasing its resolution and sharpness. The result should be a clear and detailed image.';
+            break;
+    }
+
 
     const { media } = await ai.generate({
       prompt: [
@@ -64,7 +72,7 @@ const enhanceImageFlow = ai.defineFlow(
     });
 
     if (!media?.url) {
-      throw new Error('Image enhancement failed to return an image.');
+      throw new Error('Image processing failed to return an image.');
     }
 
     return { enhancedImageUri: media.url };
