@@ -19,7 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Loader2, Wand2, BookOpen } from "lucide-react";
+import { Loader2, Wand2, BookOpen, Copy, Share2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { generateStory } from "@/ai/flows/story-generator";
 import { StoryGeneratorOutput } from "@/ai/flows/story-generator.schema";
@@ -60,6 +60,42 @@ export default function AiStoryGeneratorPage() {
       });
     } finally {
       setIsGenerating(false);
+    }
+  };
+
+  const handleCopyToClipboard = () => {
+    if (!story) return;
+    const storyText = `${story.title}\n\n${story.story}`;
+    navigator.clipboard.writeText(storyText);
+    toast({
+      title: "Copied to Clipboard!",
+      description: "The story has been copied.",
+    });
+  };
+
+  const handleShare = async () => {
+    if (!story) return;
+    const storyText = `${story.title}\n\n${story.story}`;
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: story.title,
+          text: storyText,
+        });
+      } catch (error) {
+        console.error("Error sharing story:", error);
+        toast({
+          variant: "destructive",
+          title: "Sharing Failed",
+          description: "Could not share the story.",
+        });
+      }
+    } else {
+      toast({
+        variant: "destructive",
+        title: "Not Supported",
+        description: "Your browser does not support the Web Share API.",
+      });
     }
   };
 
@@ -138,6 +174,18 @@ export default function AiStoryGeneratorPage() {
               {story.story}
             </div>
           </CardContent>
+          <CardFooter className="flex-col sm:flex-row gap-2">
+            <Button onClick={handleCopyToClipboard} variant="outline" className="w-full">
+              <Copy className="mr-2 h-4 w-4" />
+              Copy Story
+            </Button>
+            {typeof navigator !== 'undefined' && navigator.share && (
+              <Button onClick={handleShare} className="w-full">
+                <Share2 className="mr-2 h-4 w-4" />
+                Share Story
+              </Button>
+            )}
+          </CardFooter>
         </Card>
       )}
     </div>
