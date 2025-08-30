@@ -10,6 +10,12 @@ import {
   CardDescription,
   CardFooter,
 } from "@/components/ui/card";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -23,6 +29,7 @@ import { getDefinition } from "@/ai/flows/dictionary";
 import { DictionaryOutput } from "@/ai/flows/dictionary.schema";
 import { textToSpeech } from "@/ai/flows/text-to-speech";
 import { Separator } from "@/components/ui/separator";
+import { Badge } from "@/components/ui/badge";
 
 export default function DictionaryPage() {
   const [word, setWord] = useState("");
@@ -48,7 +55,16 @@ export default function DictionaryPage() {
 
     try {
       const response = await getDefinition({ word: word.trim() });
-      setResult(response);
+      if (response.definition.english.toLowerCase().includes('not found')) {
+         toast({
+            variant: "destructive",
+            title: "Word not found",
+            description: `Could not find a definition for "${response.word}".`,
+         });
+         setResult(null);
+      } else {
+        setResult(response);
+      }
     } catch (error) {
       console.error("Failed to get definition:", error);
       toast({
@@ -90,7 +106,7 @@ export default function DictionaryPage() {
             AI-Powered Dictionary
           </CardTitle>
           <CardDescription>
-            Look up any English word to get its definition, part of speech, and an example sentence.
+            Get definitions, translations, synonyms, antonyms, and more for any English word.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -124,15 +140,15 @@ export default function DictionaryPage() {
         <Card className="max-w-2xl mx-auto">
             <CardHeader>
                 <div className="flex justify-between items-center">
-                    <CardTitle className="text-4xl capitalize">{result.word}</CardTitle>
+                    <div>
+                        <CardTitle className="text-4xl capitalize">{result.word}</CardTitle>
+                        <CardDescription className="italic">{result.partOfSpeech}</CardDescription>
+                    </div>
                     <Button onClick={handleListen} variant="outline" size="icon" disabled={isListening}>
                       {isListening ? <Loader2 className="h-5 w-5 animate-spin" /> : <Volume2 className="h-5 w-5" />}
                       <span className="sr-only">Listen to pronunciation</span>
                     </Button>
                 </div>
-                 <CardDescription className="italic">{result.partOfSpeech}</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
                  {audioDataUri && (
                     <div className="pt-2">
                         <audio controls autoPlay src={audioDataUri} className="w-full h-10">
@@ -140,15 +156,45 @@ export default function DictionaryPage() {
                         </audio>
                     </div>
                 )}
-                <div>
-                    <h3 className="font-semibold mb-1">Definition</h3>
-                    <p>{result.definition}</p>
-                </div>
-                 <Separator/>
-                <div>
-                    <h3 className="font-semibold mb-1">Example</h3>
-                    <p className="italic">"{result.example}"</p>
-                </div>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                 <Tabs defaultValue="definition" className="w-full">
+                    <TabsList className="grid w-full grid-cols-2">
+                        <TabsTrigger value="definition">Definition</TabsTrigger>
+                        <TabsTrigger value="details">Synonyms/Antonyms</TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="definition" className="mt-4 space-y-4">
+                       <div>
+                            <h3 className="font-semibold mb-1 text-lg">English Definition</h3>
+                            <p>{result.definition.english}</p>
+                        </div>
+                        <Separator/>
+                        <div>
+                            <h3 className="font-semibold mb-1 text-lg">Hindi Definition</h3>
+                            <p>{result.definition.hindi}</p>
+                        </div>
+                         <Separator/>
+                        <div>
+                            <h3 className="font-semibold mb-1 text-lg">Example</h3>
+                            <p className="italic">"{result.example}"</p>
+                        </div>
+                    </TabsContent>
+                    <TabsContent value="details" className="mt-4 space-y-4">
+                        <div>
+                            <h3 className="font-semibold mb-2">Synonyms</h3>
+                            <div className="flex flex-wrap gap-2">
+                                {result.synonyms.map(s => <Badge key={s} variant="secondary">{s}</Badge>)}
+                            </div>
+                        </div>
+                        <Separator/>
+                         <div>
+                            <h3 className="font-semibold mb-2">Antonyms</h3>
+                            <div className="flex flex-wrap gap-2">
+                                {result.antonyms.map(s => <Badge key={s} variant="outline">{s}</Badge>)}
+                            </div>
+                        </div>
+                    </TabsContent>
+                 </Tabs>
             </CardContent>
         </Card>
       )}
