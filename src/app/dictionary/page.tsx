@@ -161,7 +161,7 @@ export default function DictionaryPage() {
                  <Tabs defaultValue="definition" className="w-full">
                     <TabsList className="grid w-full grid-cols-2">
                         <TabsTrigger value="definition">Definition</TabsTrigger>
-                        <TabsTrigger value="details">Synonyms/Antonyms</TabsTrigger>
+                        <TabsTrigger value="details">Anto/Syno</TabsTrigger>
                     </TabsList>
                     <TabsContent value="definition" className="mt-4 space-y-4">
                        <div>
