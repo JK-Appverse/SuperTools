@@ -13,6 +13,7 @@ import '@/ai/flows/recipe-suggester.ts';
 import '@/ai/flows/wish-enhancer.ts';
 import '@/ai/flows/fitness-coach.ts';
 import '@/ai/flows/homework-helper.ts';
+import '@/ai/flows/story-generator.ts';
     
 
     
