@@ -123,12 +123,12 @@ export default function Navigation() {
         <Link
           href="/"
           className="flex items-center gap-2.5"
-          aria-label="SuperKit Home"
+          aria-label="Super Tools Home"
         >
-          <Sparkles className="h-7 w-7 text-primary" />
+          <LayoutDashboard className="h-7 w-7 text-primary" />
           <div className="group-data-[collapsible=icon]:hidden">
             <h2 className="text-lg font-bold tracking-tighter text-foreground">
-              SuperKit
+              Super Tools
             </h2>
           </div>
         </Link>

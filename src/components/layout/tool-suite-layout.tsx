@@ -1,8 +1,9 @@
+
 "use client";
 
 import { ReactNode, useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, Sparkles, Share2 } from "lucide-react";
+import { Menu, LayoutDashboard, Share2 } from "lucide-react";
 
 import {
   SidebarProvider,
@@ -30,8 +31,8 @@ function MobileHeader() {
   return (
     <header className="flex h-14 items-center justify-between border-b bg-background px-4 md:hidden">
       <Link href="/" className="flex items-center gap-2 font-bold">
-        <Sparkles className="h-6 w-6 text-primary" />
-        <span>SuperKit</span>
+        <LayoutDashboard className="h-6 w-6 text-primary" />
+        <span>Super Tools</span>
       </Link>
       <SidebarTrigger>
         <Menu className="h-6 w-6" />
@@ -54,7 +55,7 @@ export default function ToolSuiteLayout({ children }: { children: ReactNode }) {
   const handleShare = async () => {
     try {
       await navigator.share({
-        title: "SuperKit - 50+ AI & Daily Use Tools",
+        title: "Super Tools - 50+ AI & Daily Use Tools",
         text: "Check out this awesome collection of free AI and daily use tools!",
         url: window.location.origin,
       });
