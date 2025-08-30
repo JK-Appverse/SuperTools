@@ -63,6 +63,10 @@ import {
   SpellCheck,
   BookCopy,
   BookOpen,
+  Cloud,
+  Banknote,
+  Bird,
+  Brain,
 } from "lucide-react";
 import { suggestTool } from "@/ai/flows/tool-suggester";
 import { useToast } from "@/hooks/use-toast";
@@ -179,6 +183,15 @@ const tools: Tool[] = [
     bgColor: "bg-blue-500/10",
     category: "Calculators & Converters",
   },
+    {
+    href: "/currency-converter",
+    title: "Currency Converter",
+    description: "Convert between different world currencies.",
+    icon: Banknote,
+    color: "text-emerald-600",
+    bgColor: "bg-emerald-600/10",
+    category: "Calculators & Converters",
+  },
   {
     href: "/bmi-calculator",
     title: "BMI Calculator",
@@ -204,6 +217,24 @@ const tools: Tool[] = [
     icon: Gamepad2,
     color: "text-emerald-500",
     bgColor: "bg-emerald-500/10",
+    category: "Games",
+  },
+  {
+    href: "/flappy-bird",
+    title: "Flappy Bird",
+    description: "A fun and challenging classic arcade game.",
+    icon: Bird,
+    color: "text-sky-400",
+    bgColor: "bg-sky-400/10",
+    category: "Games",
+  },
+  {
+    href: "/sudoku",
+    title: "Sudoku",
+    description: "A logic-based number-placement puzzle.",
+    icon: Brain,
+    color: "text-purple-600",
+    bgColor: "bg-purple-600/10",
     category: "Games",
   },
   {
@@ -357,6 +388,15 @@ const tools: Tool[] = [
     icon: BellRing,
     color: "text-red-600",
     bgColor: "bg-red-600/10",
+    category: "Productivity",
+  },
+  {
+    href: "/weather",
+    title: "Weather App",
+    description: "Check the current weather forecast.",
+    icon: Cloud,
+    color: "text-blue-400",
+    bgColor: "bg-blue-400/10",
     category: "Productivity",
   },
   {
