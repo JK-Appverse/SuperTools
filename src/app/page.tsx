@@ -88,6 +88,15 @@ interface Tool {
 
 const tools: Tool[] = [
    {
+    href: "/photo-magic",
+    title: "Photo Magic",
+    description: "Edit photos with filters, text, and AI enhancement.",
+    icon: Edit,
+    color: "text-purple-500",
+    bgColor: "bg-purple-500/10",
+    category: "AI Tools",
+  },
+   {
     href: "/doc-scanner",
     title: "Doc Scanner",
     description: "Capture documents with your camera and convert to PDF.",
@@ -151,10 +160,10 @@ const tools: Tool[] = [
     category: "AI Tools",
   },
   {
-    href: "/quote-generator",
-    title: "Quote Generator",
-    description: "Get inspired with random AI-generated quotes.",
-    icon: Quote,
+    href: "/motivation-generator",
+    title: "Motivation Generator",
+    description: "Get inspired with AI-generated motivational quotes.",
+    icon: BrainCircuit,
     color: "text-rose-500",
     bgColor: "bg-rose-500/10",
     category: "AI Tools",
