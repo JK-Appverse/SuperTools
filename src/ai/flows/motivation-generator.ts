@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -19,7 +20,11 @@ const motivationGeneratorFlow = ai.defineFlow(
     outputSchema: MotivationGeneratorOutputSchema,
   },
   async (input) => {
-    const prompt = `Generate a short, impactful, and original motivational quote in ${input.language || 'English'}. Also, provide a fictional author name and a single emoji that represents the theme of the quote (e.g., 💪, 🔥, ✨).`;
+    const prompt = `
+      Generate a short, impactful, and original motivational quote in ${input.language || 'English'}.
+      The quote should be on a random motivational topic such as courage, perseverance, hard work, positivity, or self-belief. Avoid focusing only on dreams.
+      Also, provide a fictional author name and a single emoji that represents the theme of the quote (e.g., 💪, 🔥, ✨, 🚀, 💡).
+    `;
 
     const { output } = await ai.generate({
       prompt: prompt,
